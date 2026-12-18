@@ -128,3 +128,16 @@ for i in IND:
                 if x is not None: sr[y]=x
             if sr: RSER.setdefault(id,{})[rs]=sr
 REG=[dict(slug=a,name=b,council=c,members=m) for a,b,c,m in REGIONS]
+# India figure for per capita income (review fix): the RBI state tables carry no all-India row, so India is the
+# population-weighted average of the states and UTs with data. Marked as our calculation in the note.
+for _id in ('pcnsdp','pcnsdp_k'):
+    _ind=next(i for i in IND if i['id']==_id)
+    if _ind['india'] is None:
+        _ks=[k for k in VAL[_id] if VAL['pop'].get(k)]
+        _ind['india']=round(sum(VAL[_id][k]*VAL['pop'][k] for k in _ks)/sum(VAL['pop'][k] for k in _ks))
+        _ind['note']+=' The India figure is the population-weighted average of states and UTs with data (our calculation), not the official all-India per capita NNI.'
+        _ser={}
+        for y in {y for k in _ks for y in SER[_id].get(k,{})}:
+            _kk=[k for k in _ks if SER[_id].get(k,{}).get(y) is not None and SER['pop'].get(k,{}).get(y)]
+            if len(_kk)>=25: _ser[y]=round(sum(SER[_id][k][y]*SER['pop'][k][y] for k in _kk)/sum(SER['pop'][k][y] for k in _kk))
+        if _ser: SER[_id]['india']=_ser

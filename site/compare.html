@@ -36,8 +36,8 @@
   </div></section>
   <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:8px 0 14px"><h2 style="margin:0" id="dtitle"></h2><span class="viewtog" id="vt"><button data-m="dash">Dashboard</button><button data-m="detail">Charts for each measure</button></span></div>
   <div id="dashv" class="dash">
-    <div class="card span12"><h3>Scorecard</h3><p class="small muted">Each cell is the state's figure, coloured by where it stands among all states and UTs. Blue is better than most, orange is worse than most.</p><div id="heat"></div></div>
-    <div class="card span12"><h3>Sector by sector</h3><p class="small muted">Average position of each state across the measures in a sector, from 0 (worst of all states) to 100 (best). The dashed line is the middle. Hover a dot for details.</p><div id="secdots"></div></div>
+    <div class="card span12"><h3>Scorecard</h3><p class="small muted">Each cell is the state's figure, coloured by where it stands among all states and UTs. Blue is better than most, orange is worse than most. <b id="heatyr"></b></p><div id="heat"></div></div>
+    <div class="card span12"><h3>Sector by sector</h3><p class="small muted">Average position of each state across the measures in a sector, from 0 (worst of all states) to 100 (best), using the latest figures. It is a ranking, not a performance score: 50 means the middle of all states. The dashed line is the middle. Hover a dot for details.</p><div id="secdots"></div></div>
   </div>
   <div id="out"></div>
 </main>
@@ -157,11 +157,13 @@
   /* ---------- timelines: one line chart per key measure ---------- */
   const TDEF = ['pop', 'pcnsdp', 'imr', 'mmr', 'w_sec', 'pcnsdp_k', 'ur_urban', 'tfr', 'power_pc'];
   const hasSeries = id => D.series[id] && Object.values(D.series[id]).some(o => Object.keys(o).length > 1);
-  let tlist = (SOI.qs('t') || TDEF.join(',')).split(',').filter(id => D.indBy[id] && hasSeries(id)), tmode = SOI.qs('tm') || 'abs';
+  const tdef = () => [...new Set([...D.indicators.filter(i => sector !== 'all' && i.sector === sector && hasSeries(i.id)).map(i => i.id), ...TDEF])].slice(0, Math.max(9, D.indicators.filter(i => i.sector === sector && hasSeries(i.id)).length));
+  let tcustom = !!SOI.qs('t'), tlist = (SOI.qs('t') || tdef().join(',')).split(',').filter(id => D.indBy[id] && hasSeries(id)), tmode = SOI.qs('tm') || 'abs';
   document.getElementById('tmode').onclick = e => { const b = e.target.closest('button'); if (b) { tmode = b.dataset.m; render(); } };
-  document.getElementById('tadd').onchange = e => { if (e.target.value) { tlist.push(e.target.value); render(); } };
-  document.getElementById('tgrid').onclick = e => { const b = e.target.closest('.tx'); if (b) { tlist = tlist.filter(x => x !== b.dataset.id); render(); } };
+  document.getElementById('tadd').onchange = e => { if (e.target.value) { tlist.push(e.target.value); tcustom = true; render(); } };
+  document.getElementById('tgrid').onclick = e => { const b = e.target.closest('.tx'); if (b) { tlist = tlist.filter(x => x !== b.dataset.id); tcustom = true; render(); } };
   function timelines() {
+    if (!tcustom) tlist = tdef();
     const grid = document.getElementById('tgrid'); grid.innerHTML = '';
     document.querySelectorAll('#tmode button').forEach(b => b.classList.toggle('on', b.dataset.m === tmode));
     const avail = D.indicators.filter(i => hasSeries(i.id) && !tlist.includes(i.id));
@@ -193,13 +195,14 @@
     });
   }
   function render() {
-    SOI.setQs({ s: sel.join(','), sector, from: y0 !== 2011 ? y0 : '', to: y1 !== 2026 ? y1 : '', view: view !== 'all' ? view : '', mode: mode !== 'dash' ? mode : '', t: tlist.join(',') !== TDEF.join(',') ? tlist.join(',') : '', tm: tmode !== 'abs' ? tmode : '', a: '', b: '' });
+    SOI.setQs({ s: sel.join(','), sector, from: y0 !== 2011 ? y0 : '', to: y1 !== 2026 ? y1 : '', view: view !== 'all' ? view : '', mode: mode !== 'dash' ? mode : '', t: tcustom ? tlist.join(',') : '', tm: tmode !== 'abs' ? tmode : '', a: '', b: '' });
     chips(); tabs(); document.querySelectorAll('#view button').forEach(b => b.classList.toggle('on', b.dataset.v === view));
     highlights(); timelines(); mapOptions(); drawMap(); leader();
     document.getElementById('dtitle').textContent = sector === 'all' ? T('all') : T(sector);
     document.querySelectorAll('#vt button').forEach(b => b.classList.toggle('on', b.dataset.m === mode));
     document.getElementById('dashv').hidden = mode !== 'dash'; document.getElementById('out').hidden = mode === 'dash';
-    if (mode === 'dash') { document.getElementById('heat').innerHTML = sel.length ? DASH.heat(inds(), sel) : '<p class="muted">Choose states above.</p>';
+    document.getElementById('heatyr').textContent = y1 < 2026 ? `Figures are for ${y1}, or the latest year before it; the year is under each measure.` : 'Figures are the latest published; the year is under each measure. Set an end year above to see an earlier year.';
+    if (mode === 'dash') { document.getElementById('heat').innerHTML = sel.length ? DASH.heat(inds(), sel, y1 < 2026 ? y1 : null) : '<p class="muted">Choose states above.</p>';
       const sd = document.getElementById('secdots'); sd.innerHTML = sel.length ? DASH.sectorDots(sel, D.secOrder.filter(x => D.indicators.some(i => i.sector === x && i.dir !== 0)), sd.clientWidth) : ''; }
     else cards();
     SOI.applyLang();

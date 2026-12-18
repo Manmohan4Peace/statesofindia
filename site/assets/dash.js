@@ -13,16 +13,37 @@ const DASH = (() => {
     return ps.length ? { s: ps.reduce((a, b) => a + b) / ps.length * 100, n: ps.length } : null;
   }
 
-  // Heatmap: rows = measures, columns = states; cell colour = position among all states.
-  function heat(inds, sel) {
+  // Values of a measure at a chosen end year: for each state the latest figure in or before that year.
+  function at(ind, y) {
+    const Dd = D(), cy = SOI.yx(ind.year);
+    if (y == null || (cy != null && cy <= y + .99)) return { v: k => SOI.val(ind.id, k), year: ind.year, all: Dd.values[ind.id] || {}, india: ind.india };
+    const pick = (ser) => { const pts = Object.entries(ser || {}).filter(([yy, v]) => v != null && SOI.yx(yy) != null && SOI.yx(yy) <= y + .99).sort((a, b) => SOI.yx(a[0]) - SOI.yx(b[0])); return pts.length ? pts[pts.length - 1] : null; };
+    const S = Dd.series[ind.id] || {}, R = Dd.rseries[ind.id] || {}, all = {}, yrs = {};
+    Object.keys(S).forEach(k => { if (k === 'india') return; const p = pick(S[k]); if (p) { all[k] = p[1]; yrs[p[0]] = (yrs[p[0]] || 0) + 1; } });
+    const year = Object.entries(yrs).sort((a, b) => b[1] - a[1])[0]?.[0] || null;
+    const ip = pick(S.india);
+    return { v: k => SOI.isRegion(k) ? pick(R[k])?.[1] ?? null : all[k] ?? null, year, all, india: ip ? ip[1] : null };
+  }
+  function pctIn(ind, v, all) {
+    if (v == null || ind.dir === 0) return null; const vs = Object.values(all); if (vs.length < 2) return null;
+    const beat = vs.filter(x => ind.dir === 1 ? v > x : v < x).length, tie = vs.filter(x => x === v).length;
+    return Math.min(1, Math.max(0, (beat + Math.max(0, tie - 1) / 2) / (vs.length - 1)));
+  }
+  function rankIn(ind, k, all) {
+    if (all[k] == null || ind.dir === 0) return null; const ks = Object.keys(all).sort((a, b) => (ind.dir === 1 ? -1 : 1) * (all[a] - all[b]));
+    return { r: ks.filter(x => ind.dir === 1 ? all[x] > all[k] : all[x] < all[k]).length + 1, n: ks.length };
+  }
+  // Heatmap: rows = measures, columns = states; cell colour = position among all states (at the chosen end year if given).
+  function heat(inds, sel, y) {
     let h = `<div class="heatwrap"><table class="heat"><thead><tr><th>Measure</th>${sel.map((k, i) => `<th class="st"><span style="border-color:${PAL[i]}">${esc(SOI.name(k))}</span></th>`).join('')}<th class="st"><span style="border-color:#5B6478">${T('india')}</span></th></tr></thead><tbody>`;
     let last = null;
     inds.forEach(ind => {
       if (ind.sector !== last) { last = ind.sector; h += `<tr class="sec"><td colspan="${sel.length + 2}">${esc(T(ind.sector))}</td></tr>`; }
-      h += `<tr><td class="m"><a href="indicator.html?id=${ind.id}">${esc(ind.label)}</a><span>${esc(ind.unit)} · ${esc(ind.year)}</span></td>` +
-        sel.map(k => { const v = SOI.val(ind.id, k), p = pct(ind.id, k), r = SOI.isRegion(k) ? null : SOI.rank(ind.id, k);
+      const A = at(ind, y);
+      h += `<tr><td class="m"><a href="indicator.html?id=${ind.id}">${esc(ind.label)}</a><span>${esc(ind.unit)} · ${A.year ? esc(A.year) : 'no figure for ' + y + ' or earlier'}</span></td>` +
+        sel.map(k => { const v = A.v(k), p = pctIn(ind, v, A.all), r = SOI.isRegion(k) ? null : rankIn(ind, k, A.all);
           return `<td class="c" style="background:${heatColor(p)};color:${ink(p)}" title="${esc(SOI.name(k))}: ${r ? 'rank ' + r.r + ' of ' + r.n : p != null ? 'better than ' + Math.round(p * 100) + '% of states' : ''}">${v == null ? '–' : show(v, ind)}${r ? `<small>#${r.r}</small>` : ''}</td>`; }).join('') +
-        `<td class="c india">${ind.india != null ? show(ind.india, ind) : '–'}</td></tr>`;
+        `<td class="c india">${A.india != null ? show(A.india, ind) : '–'}</td></tr>`;
     });
     return h + `</tbody></table></div><div class="heatkey"><span>Worse than most states</span>${HEAT.map(c => `<i style="background:${c}"></i>`).join('')}<span>Better than most</span><span class="muted">· light = middle of the pack · beige = neither better nor worse, or no data · #n = rank among all states</span></div>`;
   }
@@ -70,19 +91,26 @@ const DASH = (() => {
     if (!DIDX) DIDX = await (await fetch('data/districts/index.json')).json();
     const G = DCACHE[slug] || (DCACHE[slug] = await (await fetch(`data/districts/${slug}.json`)).json());
     const inds = DIDX.indicators.filter(i => G.values[i.id]);
-    let cur = opts.ind && G.values[opts.ind] ? opts.ind : (G.values.mpi_h ? 'mpi_h' : inds[0]?.id), pick = null;
+    let cur = opts.ind && G.values[opts.ind] ? opts.ind : (G.values.mpi_h ? 'mpi_h' : inds[0]?.id), pick = opts.district && G.districts[opts.district] ? opts.district : null;
     const themes = [...new Set(inds.map(i => i.theme))];
     host.innerHTML = `<div class="dx"><div class="dx-bar">${opts.onBack ? '<button class="btn ghost dx-back">← India</button>' : ''}<b class="dx-t">${esc(SOI.name(slug))}: districts</b>
       <select class="dx-sel" aria-label="District measure">${themes.map(t => `<optgroup label="${esc(t)}">${inds.filter(i => i.theme === t).map(i => `<option value="${i.id}"${i.id === cur ? ' selected' : ''}>${esc(i.label)}</option>`).join('')}</optgroup>`).join('')}</select>
-      ${opts.link ? `<a class="btn" href="state.html?s=${slug}">${T('nav_know')} →</a>` : ''}</div>
+      <button class="btn ghost dx-csv">Download CSV</button>${opts.link ? `<a class="btn" href="state.html?s=${slug}#districts">${T('nav_know')} →</a>` : ''}</div>
       <div class="dx-body"><div class="dx-map"></div><div class="dx-side"></div></div><p class="tiny muted dx-note">${esc(DIDX.note)}</p></div>`;
     const mapEl = host.querySelector('.dx-map'), side = host.querySelector('.dx-side');
     if (host.clientWidth && host.clientWidth < 760) host.querySelector('.dx-body').style.gridTemplateColumns = '1fr';
     if (opts.onBack) host.querySelector('.dx-back').onclick = opts.onBack;
     host.querySelector('.dx-sel').onchange = e => { cur = e.target.value; draw(); };
+    host.querySelector('.dx-csv').onclick = () => {
+      const rows = [['district', 'state', 'district code (Census 2011)', ...inds.flatMap(i => [`${i.label} (${i.unit})`, 'year'])]];
+      Object.entries(G.districts).forEach(([id, g]) => rows.push([g.n, SOI.name(slug), id, ...inds.flatMap(i => { const x = (G.values[i.id] || {})[id]; return x ? [x[0], x[1]] : ['', '']; })]));
+      SOI.csv(rows, `statesofindia-districts-${slug}.csv`);
+    };
     const rankIn = (id, d) => { const ind = DIDX.indicators.find(i => i.id === id), v = G.values[id] || {}, ks = Object.keys(v).filter(k => v[k][0] != null);
       if (v[d] == null) return null; const srt = ks.sort((a, b) => (ind.dir === -1 ? 1 : -1) * (v[a][0] - v[b][0])); return { r: srt.indexOf(d) + 1, n: ks.length, p: ks.length > 1 ? 1 - srt.indexOf(d) / (ks.length - 1) : null }; };
-    const fmtv = (v, ind) => v == null ? '–' : (Math.abs(v) >= 100 ? Math.round(v).toLocaleString('en-IN') : (+v).toLocaleString('en-IN', { maximumFractionDigits: 1 })) + (ind.unit === '%' ? '%' : '');
+    const fmtv = (v, ind) => v == null ? '–' : (Math.abs(v) >= 100 ? Math.round(v).toLocaleString('en-IN') : (+v).toLocaleString('en-IN', { maximumFractionDigits: 1 })) + (ind.unit.startsWith('%') ? '%' : '');
+    const unitOf = ind => ind.unit === '%' ? '' : ind.unit.startsWith('% of') ? ind.unit.slice(2) : ind.unit;
+    const chgTxt = (i, x) => { const ch = x[0] - x[2]; return `${ch > 0 ? '+' : ch < 0 ? '−' : ''}${Math.abs(ch).toFixed(1)}${i.unit.startsWith('%') ? ' pts' : ''} since ${x[3]}`; };
     function draw() {
       const ind = DIDX.indicators.find(i => i.id === cur), v = G.values[cur] || {};
       const ks = Object.keys(v), vs = ks.map(k => v[k][0]).sort((a, b) => a - b);
@@ -92,21 +120,22 @@ const DASH = (() => {
       mapEl.innerHTML = svg + `</svg><div class="heatkey"><span>${ind.dir === 0 ? 'Lower' : 'Worse'}</span>${(ind.dir === 0 ? ['#cce3fd', '#6aabf1', '#2370cd', '#0e3d7e'] : HEAT).map(c => `<i style="background:${c}"></i>`).join('')}<span>${ind.dir === 0 ? 'Higher' : 'Better'}</span><span class="muted">· within ${esc(SOI.name(slug))}</span></div>`;
       if (!pick) { const srt = ks.sort((a, b) => (ind.dir === -1 ? 1 : -1) * (v[a][0] - v[b][0]));
         const li = arr => arr.map(d => `<button class="dx-row" data-d="${d}"><span>${esc(G.districts[d]?.n || d)}</span><b>${fmtv(v[d][0], ind)}</b></button>`).join('');
-        side.innerHTML = `<div class="tiny muted" style="font-weight:800;text-transform:uppercase">${esc(ind.label)} · ${esc(v[ks[0]]?.[1] || '')}</div><div class="dx-sub">${ind.dir === 0 ? 'Highest' : 'Best'}</div>${li(srt.slice(0, 5))}<div class="dx-sub">${ind.dir === 0 ? 'Lowest' : 'Furthest behind'}</div>${li(srt.slice(-5).reverse())}<p class="tiny muted">${ks.length} districts with data. Click a district for its profile.</p>`;
+        side.innerHTML = `<div class="tiny muted" style="font-weight:800;text-transform:uppercase">${esc(ind.label)} · ${esc(v[ks[0]]?.[1] || '')}</div><div class="dx-sub">${ind.dir === 0 ? 'Highest' : 'Best'}</div>${li(srt.slice(0, 5))}<div class="dx-sub">${ind.dir === 0 ? 'Lowest' : 'Furthest behind'}</div>${li(srt.slice(-5).reverse())}${unitOf(ind) ? `<p class="tiny muted" style="margin:6px 0 0">Unit: ${esc(unitOf(ind))}</p>` : ''}${ind.note ? `<p class="tiny muted" style="margin:6px 0 0">${esc(ind.note)}</p>` : ''}<p class="tiny muted">${ks.length} districts with data. Click a district for its profile.</p>`;
       } else profile(pick);
     }
     function profile(d) {
       const g = G.districts[d]; let h = `<div class="dx-sub" style="margin-top:0">District profile</div><h3 style="margin:2px 0 8px">${esc(g.n)}</h3><div class="dx-prof">`;
       themes.forEach(t => { const list = inds.filter(i => i.theme === t && G.values[i.id][d]); if (!list.length) return;
         h += `<div class="dx-th">${esc(t)}</div>` + list.map(i => { const x = G.values[i.id][d], r = rankIn(i.id, d), ch = x.length > 2 ? x[0] - x[2] : null, g2 = ch == null || i.dir === 0 ? '' : (ch * i.dir > 0 ? 'good' : ch * i.dir < 0 ? 'bad' : 'flat');
-          return `<div class="dx-p"><span>${esc(i.label)}</span><b style="background:${i.dir ? heatColor(r.p) : '#F3EEE4'};color:${i.dir && (r.p < 2 / 7 || r.p >= 5 / 7) ? '#fff' : '#16203A'}">${fmtv(x[0], i)}</b><small>${r.r}/${r.n}${ch != null ? ` <span class="badge ${g2}">${ch > 0 ? '+' : ''}${(+ch).toFixed(1)}</span>` : ''}</small></div>`; }).join(''); });
-      side.innerHTML = h + `</div><button class="btn ghost dx-clear" style="margin-top:10px">All districts</button><p class="tiny muted">Rank is within ${esc(SOI.name(slug))} (1 = best). Badges show change since the previous survey round.</p>`;
-      side.querySelector('.dx-clear').onclick = () => { pick = null; draw(); };
+          return `<div class="dx-p"><span>${esc(i.label)}${unitOf(i) ? ` <small class="muted">(${esc(unitOf(i))})</small>` : ''}</span><b style="background:${i.dir ? heatColor(r.p) : '#F3EEE4'};color:${i.dir && (r.p < 2 / 7 || r.p >= 5 / 7) ? '#fff' : '#16203A'}">${fmtv(x[0], i)}</b><small>${i.dir ? `${r.r}/${r.n}` : 'context'}${ch != null ? ` <span class="badge ${g2}">${chgTxt(i, x)}</span>` : ''}</small></div>`; }).join(''); });
+      side.innerHTML = h + `</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn ghost dx-clear">All districts</button><button class="btn ghost dx-share">Copy link</button></div><p class="tiny muted">Rank is within ${esc(SOI.name(slug))} (1 = best). Badges show the change since the earlier survey round, with its year. "Context" measures are not ranked as better or worse.</p>`;
+      side.querySelector('.dx-clear').onclick = () => { pick = null; draw(); if (opts.onPick) opts.onPick(null); };
+      side.querySelector('.dx-share').onclick = async e => { const u = new URL(`state.html?s=${slug}&d=${d}#districts`, location.href).href; try { await navigator.clipboard.writeText(u); e.target.textContent = 'Copied'; } catch { prompt('Copy this link', u); } };
     }
     mapEl.onmousemove = e => { const p = e.target.closest('.dd'); if (!p) return SOI.tip(e, null); const ind = DIDX.indicators.find(i => i.id === cur), x = (G.values[cur] || {})[p.dataset.d], r = rankIn(cur, p.dataset.d);
       SOI.tip(e, `<b>${esc(G.districts[p.dataset.d].n)}</b><br>${esc(ind.label)}: ${x ? fmtv(x[0], ind) + ' (' + x[1] + ')' : 'no data'}${r ? `<br><span style="opacity:.8">${r.r} of ${r.n} districts</span>` : ''}`); };
     mapEl.onmouseleave = e => SOI.tip(e, null);
-    const choose = d => { pick = d; draw(); };
+    const choose = d => { pick = d; draw(); if (opts.onPick) opts.onPick(d); };
     mapEl.onclick = e => { const p = e.target.closest('.dd'); if (p) choose(p.dataset.d); };
     mapEl.onkeydown = e => { const p = e.target.closest('.dd'); if (p && e.key === 'Enter') choose(p.dataset.d); };
     side.onclick = e => { const b = e.target.closest('.dx-row'); if (b) choose(b.dataset.d); };

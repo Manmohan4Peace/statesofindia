@@ -53,5 +53,5 @@ for s,gm in geoms.items():
     c=gm.representative_point(); cx,cy=P(c.x,c.y)
     b=gm.bounds; x0,y1=P(b[0],b[1]); x1,y0=P(b[2],b[3])
     res[s]=dict(d=d,c=[round(cx),round(cy)],bb=[round(x0),round(y0),round(x1),round(y1)])
-json.dump(dict(w=W,h=round(H),note='External boundary of India as per the Survey of India (outline from DataMeet, CC BY 4.0). State lines from Census 2011 districts (SHRUG via MapTheGap, CC BY-NC-SA 4.0), adjusted to today\'s states; they are approximate and not to scale.',states=res),open(OUT+'map.json','w'),separators=(',',':'))
+json.dump(dict(w=W,h=round(H),proj=dict(minx=minx,maxy=maxy,sx=sx,lat0=22),note='External boundary of India as per the Survey of India (outline from DataMeet, CC BY 4.0). State lines from Census 2011 districts (SHRUG via MapTheGap, CC BY-NC-SA 4.0), adjusted to today\'s states; they are approximate and not to scale.',states=res),open(OUT+'map.json','w'),separators=(',',':'))
 print(len(res),os.path.getsize(OUT+'map.json'),round(H))

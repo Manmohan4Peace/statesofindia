@@ -33,7 +33,12 @@
 <script>
 (async () => {
   const D = await SOI.load(); SOI.header('indicators');
-  const id = D.indBy[SOI.qs('id')] ? SOI.qs('id') : 'pcnsdp', ind = D.indBy[id], vals = D.values[id];
+  if (!D.indBy[SOI.qs('id')]) {
+    document.getElementById('title').textContent = 'Measure not found';
+    document.querySelector('main').innerHTML = `<section><div class="card"><p>This measure is not on StatesOfIndia. The link may be mistyped, or the measure may have been renamed.</p><p><a class="btn" href="indicators.html">See all measures →</a></p></div></section>`;
+    document.title = 'Measure not found · StatesOfIndia'; SOI.applyLang(); return;
+  }
+  const id = SOI.qs('id'), ind = D.indBy[id], vals = D.values[id];
   document.title = `${ind.label} · StatesOfIndia`;
   document.getElementById('crumb').innerHTML = `<a href="indicators.html">Indicators</a> · ${SOI.esc(ind.pillar)} · ${SOI.esc(ind.sector)}`;
   document.getElementById('title').textContent = ind.label;

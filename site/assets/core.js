@@ -253,7 +253,7 @@ const SOI = (() => {
     const tiny = s => { const b = M.states[s].bb; return (b[2] - b[0]) * (b[3] - b[1]) < 260; };
     let s = `<svg class="chart map" viewBox="0 0 ${M.w} ${M.h}" role="img" aria-label="Map of India coloured by ${esc(ind.label)}">`;
     Object.entries(M.states).forEach(([k, g]) => {
-      const c = vals[k] == null ? '#EEE9DF' : SEQ[q(vals[k])], on = sel.includes(k);
+      const c = vals[k] == null ? '#EEE9DF' : SEQ[ind.dir === -1 ? SEQ.length - 1 - q(vals[k]) : q(vals[k])], on = sel.includes(k);
       s += `<g class="st" data-k="${k}" tabindex="0" role="button" aria-label="${esc(DATA.stateBy[k].name)}"><path d="${g.d}" fill="${c}" stroke="${on ? '#14274E' : '#fff'}" stroke-width="${on ? 3 : 1}"/>`;
       if (tiny(k)) s += `<circle cx="${g.c[0]}" cy="${g.c[1]}" r="9" fill="${c}" stroke="${on ? '#14274E' : '#5B6478'}" stroke-width="${on ? 3 : 1}"/>`;
       s += '</g>';
@@ -261,8 +261,8 @@ const SOI = (() => {
     sel.forEach((k, i) => { const g = M.states[k]; if (g) s += `<g pointer-events="none"><circle cx="${g.c[0]}" cy="${g.c[1]}" r="13" fill="${PAL[i]}" stroke="#fff" stroke-width="3"/><text x="${g.c[0]}" y="${g.c[1] + 5}" font-size="14" font-weight="800" text-anchor="middle" fill="#fff">${i + 1}</text></g>`; });
     s += '</svg>';
     const lo = sorted[0], hi = sorted[sorted.length - 1];
-    host.innerHTML = s + `<div class="maplegend"><span>${show(lo, ind)}</span>${SEQ.map(c => `<i style="background:${c}"></i>`).join('')}<span>${show(hi, ind)}</span>
-      <span class="muted">${ind.dir === 0 ? 'darker = higher' : ind.dir === 1 ? 'darker = higher = better' : 'darker = higher = worse'}; grey = no data</span></div>
+    host.innerHTML = s + `<div class="maplegend"><span>${show(ind.dir === -1 ? hi : lo, ind)}</span>${SEQ.map(c => `<i style="background:${c}"></i>`).join('')}<span>${show(ind.dir === -1 ? lo : hi, ind)}</span>
+      <span class="muted">${ind.dir === 0 ? 'darker = higher (neither better nor worse)' : ind.dir === 1 ? 'darker = better (higher is better)' : 'darker = better (lower is better)'}; grey = no data</span></div>
       <p class="tiny muted">${esc(M.note)}</p>`;
     host.onmousemove = e => { const g = e.target.closest('.st'); if (!g) return tip(e, null); const k = g.dataset.k, rk = rank(indId, k);
       tip(e, `<b>${esc(DATA.stateBy[k].name)}</b><br>${show(vals[k], ind)} ${esc(unit(ind))}${rk ? `<br><span style="opacity:.8">${T('rank')} ${rk.r} of ${rk.n}</span>` : ''}`); };
@@ -283,15 +283,32 @@ const SOI = (() => {
   }
 
   function header(active) {
-    const items = [['index.html', 'nav_home', 'home'], ['compare.html', 'nav_compare', 'compare'], ['state.html', 'nav_know', 'state'], ['indicators.html', 'nav_ind', 'indicators'], ['data.html', 'nav_data', 'data']];
+    const items = [['index.html', 'nav_home', 'home'], ['compare.html', 'nav_compare', 'compare'], ['state.html', 'nav_know', 'state'], ['indicators.html', 'nav_ind', 'indicators'], ['districts.html', 'nav_dist', 'districts'], ['data.html', 'nav_data', 'data']];
     const h = el('header', { class: 'site-head' });
     h.innerHTML = `<div class="wrap"><a class="brand" href="index.html" aria-label="StatesOfIndia home"><img src="assets/logo.svg" alt="StatesOfIndia"></a>
       <button class="menu-btn" aria-label="Menu">☰</button>
       <nav class="nav">${items.map(([u, t, k]) => `<a href="${u}" class="${k === active ? 'on' : ''}" data-t="${t}"></a>`).join('')}</nav>
+      <div class="gsearch"><input type="search" id="gsq" placeholder="Search state or district" aria-label="Find a state or district" autocomplete="off"><div class="gsres" id="gsres" hidden></div></div>
       <label class="lang"><span class="sr">Language</span><select id="lang-sel" aria-label="Language">${SOI_LANGS.map(([c, n, en]) => `<option value="${c}"${c === LANG ? ' selected' : ''}>${n}${c === 'en' ? '' : ' · ' + en}</option>`).join('')}</select></label></div>
       <div id="lang-note" class="lang-note" hidden></div>`;
     h.querySelector('.menu-btn').onclick = () => h.querySelector('.nav').classList.toggle('open');
     h.querySelector('#lang-sel').onchange = e => setLang(e.target.value);
+    // find any state or district by name
+    let NAMES = null; const q = h.querySelector('#gsq'), res = h.querySelector('#gsres');
+    const norm = x => x.toLowerCase().normalize('NFKD').replace(/[^a-z0-9 ]/g, '');
+    q.addEventListener('focus', async () => { if (!NAMES) NAMES = await (await fetch('data/districts/names.json')).json(); });
+    q.addEventListener('input', async () => {
+      if (!NAMES) NAMES = await (await fetch('data/districts/names.json')).json();
+      const t = norm(q.value.trim()); if (t.length < 2) { res.hidden = true; return; }
+      const hit = n => { const a = norm(n); return a.startsWith(t) ? 0 : a.includes(' ' + t) ? 1 : a.includes(t) ? 2 : -1; };
+      const st = DATA.states.map(x => [hit(x.name), x.name, 'State or UT', `state.html?s=${x.slug}`]).filter(x => x[0] >= 0);
+      const ds = Object.entries(NAMES).map(([id, [n, sl]]) => [hit(n), n, 'District, ' + (DATA.stateBy[sl]?.name || sl), `state.html?s=${sl}&d=${id}#districts`]).filter(x => x[0] >= 0);
+      const all = [...st, ...ds].sort((a, b) => a[0] - b[0] || a[1].localeCompare(b[1])).slice(0, 9);
+      res.innerHTML = all.length ? all.map(x => `<a href="${x[3]}"><b>${esc(x[1])}</b><small>${esc(x[2])}</small></a>`).join('') : '<p class="tiny muted" style="margin:6px 10px">No match. Districts follow Census 2011 boundaries; a newer district is inside its parent district.</p>';
+      res.hidden = false;
+    });
+    q.addEventListener('keydown', e => { if (e.key === 'Enter') { const a = res.querySelector('a'); if (a) location.href = a.href; } if (e.key === 'Escape') res.hidden = true; });
+    document.addEventListener('click', e => { if (!e.target.closest('.gsearch')) res.hidden = true; });
     document.body.prepend(h);
     const f = el('footer', { class: 'site-foot' });
     f.innerHTML = `<div class="wrap cols">

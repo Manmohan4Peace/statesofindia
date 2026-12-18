@@ -39,21 +39,27 @@
     }
     return null;
   }
+  // translate a phrase, or failing that its parts "a · b", "a: b", "a (b)", one level at a time
+  function deep(d, core, lvl) {
+    let out = look(d, core);
+    if (out != null || lvl > 2) return out;
+    const sub = p => look(d, p) ?? (LET.test(p) ? deep(d, p, lvl + 1) : p);
+    for (const sep of [' · ', ' — ', ' | ', '; ', ': ', ', ']) if (core.includes(sep)) {
+      const parts = core.split(sep).map(p => p.trim() ? sub(p) : p);
+      if (parts.some(p => p == null)) continue; return parts.join(sep);
+    }
+    if (core.startsWith('· ')) { const r = sub(core.slice(2)); return r == null ? null : '· ' + r; }
+    const pw = core.match(/^\(([^()]*)\)$/); if (pw) { const r = sub(pw[1]); return r == null ? null : `(${r})`; }
+    const pm = core.match(/^(.*?) \(([^()]*)\)$/);
+    if (pm) { const a = sub(pm[1]), b = sub(pm[2]); if (a != null && b != null) return `${a} (${b})`; }
+    return null;
+  }
   function tr(s, d) {
     d = d || DICT[lang];
     if (!d || !LET.test(s)) return s;
     const m = s.match(/^(\s*)([\s\S]*?)(\s*)$/), core = m[2].replace(/\s+/g, ' ');
     if (!core) return s;
-    let out = look(d, core);
-    if (out == null) {
-      // try the parts of "a · b", "a: b", "a (b)" one by one
-      for (const sep of [' · ', ' — ', ' | ', ': ', ', ']) if (core.includes(sep)) {
-        const parts = core.split(sep).map(p => look(d, p) ?? (LET.test(p) ? null : p));
-        if (parts.some(p => p == null)) continue; out = parts.join(sep); break;
-      }
-      const pm = out == null && core.match(/^(.*?) \(([^()]*)\)$/);
-      if (pm) { const a = look(d, pm[1]), b = look(d, pm[2]) ?? (LET.test(pm[2]) ? null : pm[2]); if (a != null && b != null) out = `${a} (${b})`; }
-    }
+    let out = deep(d, core, 0);
     if (out == null && core.endsWith('…')) out = look(d, core.slice(0, -1).trim());
     if (out == null) { missing.add(norm(core).key); return s; }
     return m[1] + out + m[3];

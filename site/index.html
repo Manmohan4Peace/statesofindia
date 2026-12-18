@@ -138,10 +138,11 @@
   const PILC = { Social: '#00b894', Economic: '#f47230', Political: '#6a4ce2', Infrastructure: '#257de0', Demography: '#ee7fac' };
   let curSec = 'Health';
   const secRank = sec => D.states.map(st => ({ k: st.slug, sc: DASH.sectorScore(sec, st.slug) })).filter(x => x.sc && x.sc.n >= Math.min(2, D.indicators.filter(i => i.sector === sec && i.dir).length)).sort((a, b) => b.sc.s - a.sc.s);
+  const nd = sec => D.indicators.filter(i => i.sector === sec && i.dir).length, thin = sec => nd(sec) > 0 && nd(sec) < 3;
   function sectors() {
     document.getElementById('sectors').innerHTML = D.secOrder.map(s => { const pil = D.sectors.find(x => x.id === s).pillar, r = secRank(s), c = PILC[pil];
-      return `<button class="sectile${s === curSec ? ' on' : ''}" data-s="${esc(s)}" style="--c:${c}"><span class="pil">${esc(T(pil))}</span><b>${esc(T(s))}</b><span class="cnt">${counts[s]} measures</span>
-        ${r.length ? `<span class="ll"><span>▲ ${esc(D.stateBy[r[0].k].name)}</span><span>▼ ${esc(D.stateBy[r[r.length - 1].k].name)}</span></span>` : '<span class="ll"><span>Context measures</span></span>'}</button>`; }).join('');
+      return `<button class="sectile${s === curSec ? ' on' : ''}" data-s="${esc(s)}" style="--c:${c}"><span class="pil">${esc(T(pil))}</span><b>${esc(T(s))}</b><span class="cnt">${thin(s) ? `based on ${nd(s)} measure${nd(s) === 1 ? '' : 's'}` : counts[s] + ' measures'}</span>
+        ${thin(s) && r.length ? '<span class="ll"><span>Too few measures to name leaders</span></span>' : r.length ? `<span class="ll"><span>▲ ${esc(D.stateBy[r[0].k].name)}</span><span>▼ ${esc(D.stateBy[r[r.length - 1].k].name)}</span></span>` : '<span class="ll"><span>Context measures</span></span>'}</button>`; }).join('');
     secPanel();
   }
   function secPanel() {
@@ -151,7 +152,7 @@
     const bar = (x, i) => `<a class="srow" href="state.html?s=${x.k}" style="animation-delay:${i * 40}ms"><span class="sn">${esc(D.stateBy[x.k].name)}</span><span class="sb"><i style="width:${x.sc.s}%;background:${DASH.heatColor(x.sc.s / 100)}"></i></span><b>${x.sc.s.toFixed(0)}</b></a>`;
     host.innerHTML = `<div class="sp-head"><div><span class="pil" style="background:${c}">${esc(T(pil))}</span><h2 style="margin:6px 0 0">${esc(T(s))}</h2></div>
       <a class="btn" href="compare.html?s=${sel.join(',')}&sector=${encodeURIComponent(s)}">${T('compare')} ${esc(T(s)).toLowerCase()} →</a></div>
-      ${r.length ? `<div class="sp-cols"><div><div class="dx-sub">Leading</div>${top.map(bar).join('')}</div><div><div class="dx-sub">Furthest behind</div>${bot.map(bar).join('')}</div></div>` : '<p class="muted">This sector holds context measures (higher is neither better nor worse), so states are not scored. Open the measures below.</p>'}
+      ${thin(curSec) && r.length ? `<p class="tiny muted" style="margin:0 0 8px">This sector rests on only ${nd(curSec)} measure${nd(curSec) === 1 ? '' : 's'} so far, so read the order as indicative, not as a sector ranking.</p>` : ''}${r.length ? `<div class="sp-cols"><div><div class="dx-sub">Leading</div>${top.map(bar).join('')}</div><div><div class="dx-sub">Furthest behind</div>${bot.map(bar).join('')}</div></div>` : '<p class="muted">This sector holds context measures (higher is neither better nor worse), so states are not scored. Open the measures below.</p>'}
       ${D.gaps[s] ? `<p class="gapnote" style="margin-top:12px">${esc(D.gaps[s])}</p>` : ''}
       <div class="dx-sub" style="margin-top:14px">Measures in this sector</div><div class="sw">${list.map(i => `<a href="indicator.html?id=${i.id}">${esc(i.label)}</a>`).join('')}</div>`;
   }

@@ -13,7 +13,20 @@ by={}
 for f in g['features']:
     i=f['properties']['id']; s='telangana' if i in TG else 'ladakh' if i in LA else C2S[f['properties']['pc11_state_id']]
     by.setdefault(s,[]).append((i,f['properties']['district_name'],shape(f['geometry']).buffer(0)))
-inds=[dict(id=x['id'],label=x['label'],unit=x['unit'],dir=x['dir'],theme=x.get('theme',''),source=x['source'],years=x.get('years',[])) for x in dd['indicators']]
+inds=[dict(id=x['id'],label=x['label'],unit=x['unit'],dir=x['dir'],theme=x.get('theme',''),source=x['source'],years=x.get('years',[]),note=x.get('note','')) for x in dd['indicators']]
+# Review fixes (18 Dec 2026):
+# - Mission Antyodaya irrigated area can pass 100% of net sown area where land is irrigated in more than one season.
+#   A share cannot pass 100%, so values are capped at 100 and the note says how many districts were capped.
+# - NFHS district sex ratio at birth rests on few births per district and is very noisy: shown as context, not ranked.
+CAP={'irrig':100}
+for i in inds:
+    if i['id']=='irrig':
+        n=sum(1 for v in dd['values']['irrig'].values() if v and any(x is not None and x>100 for x in v.values()))
+        i['label']='Irrigated share of net sown area'
+        i['note']=f'Rural villages only (Mission Antyodaya 2020). In {n} districts the irrigated area reported is larger than the net sown area, because land irrigated in more than one season is counted again; these are shown as 100%.'
+    if i['id']=='h4':
+        i['dir']=0; i['label']='Sex ratio at birth, last five years (girls per 1,000 boys)'; i['unit']='girls per 1,000 boys'
+        i['note']='NFHS district estimates rest on a small number of births and have a large sampling error, so this is shown as context and not ranked as better or worse. The natural ratio is about 943 to 952.'
 total=0
 for s,lst in by.items():
     minx=min(p.bounds[0] for _,_,p in lst); maxx=max(p.bounds[2] for _,_,p in lst); miny=min(p.bounds[1] for _,_,p in lst); maxy=max(p.bounds[3] for _,_,p in lst)
@@ -38,9 +51,36 @@ for s,lst in by.items():
             ser=dd['values'][ind['id']].get(i)
             if not ser: continue
             ys=sorted(y for y in ser if ser[y] is not None)
-            if ys: v[i]=[ser[ys[-1]],ys[-1]]+([ser[ys[0]],ys[0]] if len(ys)>1 else [])
+            cap=lambda x: min(x,CAP[ind['id']]) if ind['id'] in CAP else x
+            if ys: v[i]=[cap(ser[ys[-1]]),ys[-1]]+([cap(ser[ys[0]]),ys[0]] if len(ys)>1 else [])
         if v: vals[ind['id']]=v
     json.dump(dict(w=round(W),h=round(H),districts=ds,values=vals),open(OUT+s+'.json','w'),separators=(',',':'))
     total+=os.path.getsize(OUT+s+'.json')
+# All-India district file, drawn in the projection of site/data/map.json so it sits inside the official outline.
+M=json.load(open(OUT+'../map.json'))['proj']; lat0=math.radians(M['lat0'])
+PN=lambda x,y:(round((x-M['minx'])*math.cos(lat0)*M['sx']),round((M['maxy']-y)*M['sx']))
+nat=dict(districts={},values={})
+for s,lst in by.items():
+    for i,n,p in lst:
+        gs=p.simplify(0.016,preserve_topology=True); polys=[gs] if gs.geom_type=='Polygon' else list(gs.geoms)
+        d=''
+        for q in polys:
+            pts=[]
+            for x,y in q.exterior.coords:
+                pt=PN(x,y)
+                if not pts or pt!=pts[-1]: pts.append(pt)
+            if len(pts)>=3: d+='M'+'L'.join(f'{a:g},{b:g}' for a,b in pts)+'Z'
+        nat['districts'][i]=dict(n=(dd['districts'].get(i,{}).get('n') or n),s=s,d=d)
+    for ind in inds:
+        for i,_,_ in lst:
+            ser=dd['values'][ind['id']].get(i)
+            if not ser: continue
+            ys=sorted(y for y in ser if ser[y] is not None)
+            cap=lambda x: min(x,CAP[ind['id']]) if ind['id'] in CAP else x
+            r=lambda x: round(x,1) if abs(x)<1000 else round(x)
+            if ys: nat['values'].setdefault(ind['id'],{})[i]=[r(cap(ser[ys[-1]])),int(ys[-1])]+([r(cap(ser[ys[0]])),int(ys[0])] if len(ys)>1 else [])
+json.dump(nat,open(OUT+'all.json','w'),separators=(',',':'))
+json.dump({i:[x['n'],x['s']] for i,x in nat['districts'].items()},open(OUT+'names.json','w'),separators=(',',':'),ensure_ascii=False)
+print('all.json',os.path.getsize(OUT+'all.json')//1024,'KB')
 json.dump(dict(indicators=inds,note='District boundaries are Census 2011 (640 districts); districts created since are inside their parent district. Data compiled by MapTheGap from NFHS, NITI Aayog, Economic Census, Mission Antyodaya and the Panchayat Advancement Index (CC BY-NC-SA 4.0).',sources=[[x['name'],x.get('original_url','')] for x in dd['sources'] if x.get('source_id') in ('nfhs','niti_mpi','ec','ma','pai','dmsp','boundaries')]),open(OUT+'index.json','w'),separators=(',',':'))
 print(len(by),'states',total//1024,'KB')

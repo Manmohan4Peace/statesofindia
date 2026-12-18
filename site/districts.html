@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Districts of India · StatesOfIndia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="cmp-head"><div class="wrap">
+  <h1>Districts of India</h1>
+  <p class="muted" style="max-width:820px">All 640 Census 2011 districts on one map, ranked nationally on the measure you choose. Use the hotspot finder to list districts that are behind on several measures at once, then download the list.</p>
+</div></div>
+<main class="wrap">
+  <section style="padding-top:20px">
+    <div class="controls"><div class="line" style="align-items:flex-end">
+      <div style="flex:2;min-width:260px"><label class="k" for="ind">Measure</label><select id="ind" style="width:100%"></select></div>
+      <div style="flex:1;min-width:200px"><label class="k" for="stf">Show</label><select id="stf" style="width:100%"></select></div>
+      <span style="margin-left:auto"><button class="btn ghost" id="share">Copy link</button> <button class="btn ghost" id="dl">Download CSV</button></span>
+    </div></div>
+  </section>
+  <section style="padding-top:18px"><div class="two" style="align-items:start">
+    <div class="card"><div id="nmap"></div><p class="tiny muted" id="mnote" style="margin:8px 0 0"></p></div>
+    <div class="card"><h3 id="ttl" style="margin:0 0 4px"></h3><p class="tiny muted" id="tsub" style="margin:0 0 8px"></p><div id="rank" style="overflow-x:auto"></div></div>
+  </div></section>
+  <section style="padding-top:28px" id="hot">
+    <h2 style="margin:0 0 4px">Find hotspots</h2>
+    <p class="small muted" style="margin:0 0 12px">List the districts that meet every condition you set, for example high child stunting and high child marriage together. Thresholds use the latest survey round for each measure.</p>
+    <div class="card"><div id="conds"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn ghost" id="addc">+ Add a condition</button><button class="btn" id="run">Find districts</button><button class="btn ghost" id="hdl">Download list (CSV)</button></div>
+      <div id="hres" style="margin-top:14px"></div></div>
+  </section>
+  <p class="tiny muted" id="dnote" style="margin-top:18px"></p>
+</main>
+<script src="assets/i18n.js"></script><script src="assets/tr.js"></script><script src="assets/core.js"></script><script src="assets/dash.js"></script>
+<script>
+(async () => {
+  const D = await SOI.load(); SOI.header('districts');
+  const { esc } = SOI;
+  const [IDX, A, M] = await Promise.all([fetch('data/districts/index.json').then(r => r.json()), fetch('data/districts/all.json').then(r => r.json()), SOI.loadMap()]);
+  const IND = Object.fromEntries(IDX.indicators.map(i => [i.id, i]));
+  const themes = [...new Set(IDX.indicators.map(i => i.theme))];
+  const opts = cur => themes.map(t => `<optgroup label="${esc(t)}">${IDX.indicators.filter(i => i.theme === t && A.values[i.id]).map(i => `<option value="${i.id}"${i.id === cur ? ' selected' : ''}>${esc(i.label)}</option>`).join('')}</optgroup>`).join('');
+  let cur = IND[SOI.qs('m')] ? SOI.qs('m') : 'h73', stf = SOI.qs('st') || '', pick = null, showAll = false;
+  const indSel = document.getElementById('ind'), stSel = document.getElementById('stf');
+  stSel.innerHTML = '<option value="">All India</option>' + D.states.filter(s => Object.values(A.districts).some(x => x.s === s.slug)).map(s => `<option value="${s.slug}"${s.slug === stf ? ' selected' : ''}>${esc(s.name)}</option>`).join('');
+  indSel.onchange = () => { cur = indSel.value; showAll = false; draw(); };
+  stSel.onchange = () => { stf = stSel.value; showAll = false; draw(); };
+  const unitOf = i => i.unit === '%' ? '' : i.unit.startsWith('% of') ? i.unit.slice(2) : i.unit;
+  const fmtv = (v, i) => v == null ? '–' : (Math.abs(v) >= 100 ? Math.round(v).toLocaleString('en-IN') : (+v).toLocaleString('en-IN', { maximumFractionDigits: 1 })) + (i.unit.startsWith('%') ? '%' : '');
+  const SEQ = ['#cce3fd', '#9dc8f7', '#6aabf1', '#338ced', '#2370cd', '#1757ac', '#0e3d7e'];
+  // national rank: 1 = best (or highest for context measures)
+  function ranking(id) {
+    const i = IND[id], v = A.values[id] || {}, ks = Object.keys(v).filter(k => v[k][0] != null);
+    ks.sort((a, b) => (i.dir === -1 ? 1 : -1) * (v[a][0] - v[b][0]));
+    const r = {}; ks.forEach((k, n) => r[k] = { r: n + 1, p: ks.length > 1 ? 1 - n / (ks.length - 1) : .5 }); return { ks, r, n: ks.length };
+  }
+  function draw() {
+    SOI.setQs({ m: cur !== 'h73' ? cur : '', st: stf });
+    const i = IND[cur], v = A.values[cur] || {}, R = ranking(cur);
+    const col = id => { const x = R.r[id]; if (!x) return '#EEE9DF'; return i.dir === 0 ? SEQ[Math.min(6, Math.floor((1 - x.p) * 7))] : DASH.heatColor(x.p); };
+    let s = `<svg class="chart dmap" viewBox="0 0 ${M.w} ${M.h}" role="img" aria-label="Districts of India by ${esc(i.label)}">`;
+    Object.values(M.states).forEach(q => s += `<path d="${q.d}" fill="#EEE9DF" stroke="#cfc6b4" stroke-width="1"/>`);
+    Object.entries(A.districts).forEach(([id, g]) => { const dim = stf && g.s !== stf; s += `<path class="dd" data-d="${id}" d="${g.d}" fill="${col(id)}" fill-opacity="${dim ? .18 : 1}" stroke="${id === pick ? '#14274E' : '#fff'}" stroke-width="${id === pick ? 2.5 : .35}"/>`; });
+    Object.values(M.states).forEach(q => s += `<path d="${q.d}" fill="none" stroke="#5B6478" stroke-width=".8" pointer-events="none"/>`);
+    document.getElementById('nmap').innerHTML = s + `</svg><div class="heatkey"><span>${i.dir === 0 ? 'Lower' : 'Worse'}</span>${(i.dir === 0 ? SEQ.filter((_, n) => n % 2 === 0) : ['#B3401E', '#E07B4F', '#F2B48C', '#EDE7DC', '#9DC8F7', '#338ced', '#1757ac']).map(c => `<i style="background:${c}"></i>`).join('')}<span>${i.dir === 0 ? 'Higher' : 'Better'}</span><span class="muted">· compared with all districts in India · grey = no data</span></div>`;
+    document.getElementById('mnote').textContent = (i.note ? i.note + ' ' : '') + 'Click a district to open its profile.';
+    const list = R.ks.filter(k => !stf || A.districts[k].s === stf);
+    document.getElementById('ttl').textContent = i.label + (stf ? ' · ' + SOI.name(stf) : ' · All India');
+    document.getElementById('tsub').textContent = `${unitOf(i) ? 'Unit: ' + unitOf(i) + ' · ' : ''}${i.dir === 1 ? 'higher is better' : i.dir === -1 ? 'lower is better' : 'context measure, not ranked as better or worse'} · ${list.length} districts · rank is among all ${R.n} districts in India`;
+    const rows = (showAll ? list : list.slice(0, 15).concat(list.length > 30 ? list.slice(-15) : list.slice(15))).filter((k, n, a) => a.indexOf(k) === n);
+    let t = `<table class="small rtab"><thead><tr><th class="num">#</th><th>District</th><th>State</th><th class="num">Value</th><th class="num">Year</th></tr></thead><tbody>`;
+    rows.forEach((k, n) => { if (!showAll && list.length > 30 && n === 15) t += `<tr><td colspan="5" class="muted tiny" style="text-align:center">… ${list.length - 30} more …</td></tr>`;
+      t += `<tr data-d="${k}" class="${k === pick ? 'on' : ''}"><td class="num">${R.r[k].r}</td><td><a href="state.html?s=${A.districts[k].s}&d=${k}#districts">${esc(A.districts[k].n)}</a></td><td>${esc(SOI.name(A.districts[k].s))}</td><td class="num"><b>${fmtv(v[k][0], i)}</b></td><td class="num">${v[k][1]}</td></tr>`; });
+    t += '</tbody></table>';
+    if (list.length > 30) t += `<button class="btn ghost" id="more" style="margin-top:8px">${showAll ? 'Show top and bottom 15' : 'Show all ' + list.length}</button>`;
+    document.getElementById('rank').innerHTML = t;
+    const mb = document.getElementById('more'); if (mb) mb.onclick = () => { showAll = !showAll; draw(); };
+    SOI.applyLang();
+  }
+  const mapEl = document.getElementById('nmap');
+  mapEl.onmousemove = e => { const p = e.target.closest('.dd'); if (!p) return SOI.tip(e, null); const i = IND[cur], g = A.districts[p.dataset.d], x = (A.values[cur] || {})[p.dataset.d], r = ranking(cur);
+    SOI.tip(e, `<b>${esc(g.n)}</b>, ${esc(SOI.name(g.s))}<br>${esc(i.label)}: ${x ? fmtv(x[0], i) + ' (' + x[1] + ')' : 'no data'}${r.r[p.dataset.d] ? `<br><span style="opacity:.8">${r.r[p.dataset.d].r} of ${r.n} districts in India</span>` : ''}`); };
+  mapEl.onmouseleave = e => SOI.tip(e, null);
+  mapEl.onclick = e => { const p = e.target.closest('.dd'); if (p) location.href = `state.html?s=${A.districts[p.dataset.d].s}&d=${p.dataset.d}#districts`; };
+  document.getElementById('dl').onclick = () => {
+    const i = IND[cur], v = A.values[cur] || {}, R = ranking(cur);
+    const rows = [['national rank', 'district', 'state', 'district code (Census 2011)', `${i.label} (${i.unit})`, 'year', 'earlier value', 'earlier year', 'source']];
+    R.ks.filter(k => !stf || A.districts[k].s === stf).forEach(k => rows.push([R.r[k].r, A.districts[k].n, SOI.name(A.districts[k].s), k, v[k][0], v[k][1], v[k][2] ?? '', v[k][3] ?? '', i.source]));
+    SOI.csv(rows, `statesofindia-districts-${cur}.csv`);
+  };
+  document.getElementById('share').onclick = async e => { try { await navigator.clipboard.writeText(location.href); e.target.textContent = 'Copied'; } catch { prompt('Copy this link', location.href); } };
+  // hotspot finder
+  let conds = (SOI.qs('h') || 'h73:ge:40,h16:ge:30').split(',').map(x => x.split(':')).filter(x => IND[x[0]]).map(([id, op, t]) => ({ id, op, t: +t }));
+  function drawConds() {
+    document.getElementById('conds').innerHTML = conds.map((c, n) => `<div class="cond" data-n="${n}"><select class="cid">${opts(c.id)}</select><select class="cop"><option value="ge"${c.op === 'ge' ? ' selected' : ''}>at least</option><option value="le"${c.op === 'le' ? ' selected' : ''}>at most</option></select><input class="ct" type="number" step="any" value="${c.t}" aria-label="Threshold"><span class="tiny muted cu">${esc(IND[c.id].unit)}</span>${conds.length > 1 ? '<button class="tx" aria-label="Remove condition">×</button>' : ''}</div>`).join('');
+    SOI.applyLang();
+  }
+  const condsEl = document.getElementById('conds');
+  condsEl.onchange = e => { const r = e.target.closest('.cond'); if (!r) return; const c = conds[+r.dataset.n];
+    c.id = r.querySelector('.cid').value; c.op = r.querySelector('.cop').value; c.t = +r.querySelector('.ct').value; drawConds(); };
+  condsEl.onclick = e => { const b = e.target.closest('.tx'); if (b) { conds.splice(+b.closest('.cond').dataset.n, 1); drawConds(); } };
+  document.getElementById('addc').onclick = () => { if (conds.length < 4) { conds.push({ id: 'mpi_h', op: 'ge', t: 30 }); drawConds(); } };
+  let hits = [];
+  function run() {
+    SOI.setQs({ h: conds.map(c => `${c.id}:${c.op}:${c.t}`).join(',') });
+    hits = Object.keys(A.districts).filter(k => (!stf || A.districts[k].s === stf) && conds.every(c => { const x = (A.values[c.id] || {})[k]; return x && x[0] != null && (c.op === 'ge' ? x[0] >= c.t : x[0] <= c.t); }));
+    const c0 = conds[0], v0 = A.values[c0.id];
+    hits.sort((a, b) => (c0.op === 'ge' ? -1 : 1) * (v0[a][0] - v0[b][0]));
+    const byState = {}; hits.forEach(k => byState[A.districts[k].s] = (byState[A.districts[k].s] || 0) + 1);
+    let h = `<p style="margin:0 0 8px"><b>${hits.length} of ${Object.keys(A.districts).filter(k => !stf || A.districts[k].s === stf).length} districts meet every condition.</b>${hits.length ? ` <span>Most are in:</span> <span>${Object.entries(byState).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([s, n]) => `${esc(SOI.name(s))} (${n})`).join(', ')}</span>` : ''}</p>`;
+    if (hits.length) h += `<div style="overflow-x:auto"><table class="small rtab"><thead><tr><th>District</th><th>State</th>${conds.map(c => `<th class="num">${esc(IND[c.id].label)}</th>`).join('')}</tr></thead><tbody>` +
+      hits.slice(0, 100).map(k => `<tr><td><a href="state.html?s=${A.districts[k].s}&d=${k}#districts">${esc(A.districts[k].n)}</a></td><td>${esc(SOI.name(A.districts[k].s))}</td>${conds.map(c => `<td class="num">${fmtv(A.values[c.id][k][0], IND[c.id])}</td>`).join('')}</tr>`).join('') + '</tbody></table></div>' + (hits.length > 100 ? `<p class="tiny muted">Showing 100 of ${hits.length}. Download the list for all of them.</p>` : '');
+    document.getElementById('hres').innerHTML = h; SOI.applyLang();
+  }
+  document.getElementById('run').onclick = run;
+  document.getElementById('hdl').onclick = () => { if (!hits.length) run();
+    SOI.csv([['district', 'state', 'district code (Census 2011)', ...conds.flatMap(c => [`${IND[c.id].label} (${IND[c.id].unit})`, 'year'])], ...hits.map(k => [A.districts[k].n, SOI.name(A.districts[k].s), k, ...conds.flatMap(c => A.values[c.id][k].slice(0, 2))])], 'statesofindia-hotspots.csv'); };
+  document.getElementById('dnote').textContent = IDX.note;
+  indSel.innerHTML = opts(cur);
+  drawConds(); draw(); run();
+  document.addEventListener('soi-lang', () => { draw(); run(); });
+})();
+</script></body></html>

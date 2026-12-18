@@ -305,3 +305,19 @@ table.heat td.c{animation:pop .4s ease both}
 .tchgs{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.8rem;margin-top:6px;align-items:center}
 .tchg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}
 .tchg b.up{color:#1757ac}.tchg b.dn{color:#B3401E}
+
+/* global search */
+.gsearch{position:relative;margin-left:8px}
+.gsearch input{width:190px;padding:7px 10px;border:1px solid #d9d2c3;border-radius:8px;font:inherit;font-size:.88rem;background:#fff}
+.gsres{position:absolute;right:0;top:calc(100% + 4px);width:300px;max-width:90vw;background:#fff;border:1px solid #e2dccf;border-radius:10px;box-shadow:0 10px 30px rgba(20,39,78,.16);z-index:50;padding:4px}
+.gsres a{display:flex;flex-direction:column;padding:7px 10px;border-radius:7px;text-decoration:none;color:var(--ink,#16203A)}
+.gsres a:hover,.gsres a:focus{background:#F3EEE4}.gsres small{color:var(--slate);font-size:.75rem}
+@media (max-width:900px){.gsearch{order:5;width:100%;margin:6px 0 0}.gsearch input{width:100%}.gsres{left:0;right:auto;width:100%}}
+/* districts page */
+.rtab{width:100%;border-collapse:collapse}.rtab th,.rtab td{padding:5px 8px;border-bottom:1px solid #EEE9DF;text-align:left}.rtab .num{text-align:right;font-variant-numeric:tabular-nums}
+.rtab tr.on td{background:#FFF4E5}.rtab a{color:inherit}
+.cond{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.cond .cid{flex:1;min-width:220px;max-width:100%}.cond .ct{width:90px;padding:7px 8px;border:1px solid #d9d2c3;border-radius:8px;font:inherit}
+.cond .tx{border:0;background:none;color:var(--slate);font-size:1.2rem;cursor:pointer}
+@media (min-width:861px){.site-head .wrap{gap:12px}.nav{flex-wrap:nowrap}.nav a{padding:8px 9px;font-size:.88rem;white-space:nowrap}.gsearch input{width:185px}}
+@media (min-width:861px) and (max-width:1180px){.gsearch input{width:120px}.lang select{max-width:110px}}
+@media (max-width:600px){.cond .cid{min-width:0;flex-basis:100%}.rtab{font-size:.8rem}}

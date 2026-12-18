@@ -32,7 +32,7 @@
       <h3 style="margin-top:14px">Sector scorecard</h3><div id="gauges"></div></div>
     <div class="card span12 reveal"><h2 style="margin-bottom:2px">Biggest strengths and gaps</h2><p class="tiny muted">The six measures where the state is furthest ahead of most states, and the six where it is furthest behind. Bar length is distance from the middle state.</p><div id="sw"></div></div>
   </div></section>
-  <section style="padding-bottom:0"><h2>Explore the state's map</h2><p class="small muted">Districts coloured by the measure you choose. Hover for the figure, click a district for its full profile.</p><div class="card reveal" id="dist"></div></section>
+  <section style="padding-bottom:0" id="districts"><h2>Explore the state's map</h2><p class="small muted">Districts coloured by the measure you choose. Hover for the figure, click a district for its full profile.</p><div class="card reveal" id="dist"></div></section>
   <section style="padding-bottom:0"><h2 data-t="leaders"></h2><div class="leaders reveal" id="leaders"></div><p class="tiny muted" id="lsrc" style="margin-top:8px"></p></section>
   <section style="padding-bottom:0"><h2>Trends at a glance</h2><p class="small muted">Measures with a yearly series. Blue is the state, grey dashes are India, and the shaded fan shows where the trend points by 2030 (80% range).</p><div class="multi" id="multi"></div></section>
   <section style="padding-bottom:0" id="pastsec">
@@ -48,7 +48,7 @@
       <div id="pchart"></div><p class="says" id="ptext"></p>
     </div>
   </section>
-  <section>
+  <section id="profilesec">
     <h2>State profile</h2>
     <div class="sectabs" id="ptabs" style="margin-bottom:12px"></div>
     <div id="profile"></div>
@@ -61,6 +61,7 @@
   const D = await SOI.load(); SOI.header('state');
   const { T, esc, show } = SOI, C = '#257de0';
   let k = SOI.qs('s') || 'bihar'; if (!D.stateBy[k]) k = 'bihar';
+  let firstD = SOI.qs('d'), firstScroll = firstD ? 'districts' : location.hash === '#districts' ? 'districts' : SOI.qs('p') ? 'profilesec' : null;
   let pil = SOI.qs('p') || 'Social', p0 = 2011, p1 = 2026, pid = SOI.qs('m') || 'imr';
   const sel = document.getElementById('sel'); SOI.stateOptions(sel, k); sel.onchange = () => { k = sel.value; render(); };
   const YRS = []; for (let y = 2004; y <= 2026; y++) YRS.push(y);
@@ -149,9 +150,9 @@
   document.getElementById('ptabs').onclick = e => { const b = e.target.closest('button'); if (b) { pil = b.dataset.p; SOI.setQs({ p: pil }); profile(); } };
   function render() {
     const s = D.stateBy[k], P = D.profile.states[k] || {};
-    SOI.setQs({ s: k, p: pil });
+    SOI.setQs({ s: k, p: pil, d: firstD || '' });
     document.getElementById('name').textContent = s.name;
-    document.getElementById('kind').textContent = `${s.type} · ${SOI.GROUPS[s.group]}${P.capital ? ' · Capital: ' + P.capital : ''}`;
+    document.getElementById('kind').textContent = `${s.type}${SOI.GROUPS[s.group] && SOI.GROUPS[s.group] !== s.type + 's' && SOI.GROUPS[s.group] !== 'Union Territories' ? ' · ' + SOI.GROUPS[s.group] : ''}${P.capital ? ' · Capital: ' + P.capital : ''}`;
     document.getElementById('who').innerHTML = [P.cm ? `${T('cm')}: <b>${esc(P.cm)}</b> (${esc(P.cm_party || '')})` : '', P.governor ? `${s.type === 'State' ? T('gov') : T('lg')}: <b>${esc(P.governor)}</b>` : ''].filter(Boolean).join(' · ');
     document.getElementById('tocmp').href = 'compare.html?s=' + k;
     document.title = s.name + ' · Know the state · StatesOfIndia';
@@ -162,7 +163,9 @@
     document.getElementById('sw').innerHTML = DASH.strengths(k, Math.max(560, document.getElementById('sw').clientWidth || 1000));
     DASH.locator(document.getElementById('loc'), k, x => { k = x; sel.value = x; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
     multiples();
-    DASH.districts(document.getElementById('dist'), k, {});
+    DASH.districts(document.getElementById('dist'), k, { district: firstD, onPick: d => SOI.setQs({ d: d || '' }) });
+    if (firstScroll) { const t = document.getElementById(firstScroll); firstScroll = null; setTimeout(() => t && t.scrollIntoView({ behavior: 'smooth', block: 'start' }), 600); }
+    firstD = null;
     SOI.applyLang();
   }
   document.addEventListener('soi-lang', render);
