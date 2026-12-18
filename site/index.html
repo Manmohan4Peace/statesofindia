@@ -45,6 +45,7 @@
         <div id="map"></div><p class="tiny muted">Click a state to see its districts alongside.</p></div></div>
       <div class="card span6 reveal" id="statecard"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px"><h2 style="margin:0">State and its districts</h2><select id="stpick" aria-label="Choose a state to see its districts" style="flex:1;min-width:200px"></select></div><div id="distView"></div></div>
       <div class="card span12 reveal" id="mapside"></div>
+      <div class="card span12 reveal" id="wbpov"></div>
     </div>
   </section>
   <section class="wrap" style="padding-top:0">
@@ -131,6 +132,22 @@
   SP.onchange = () => { drill(SP.value); SOI.map(document.getElementById('map'), ms.value, [SP.value], k2 => drill(k2, true)); };
   const drawMap = () => { SOI.map(document.getElementById('map'), ms.value, [stCur], k => drill(k, true)); side(); };
   ms.onchange = drawMap; drawMap(); drill(stCur);
+
+  // World Bank international poverty lines, India (national only)
+  fetch('data/wb_poverty.json').then(r => r.json()).then(W => {
+    const fy = y => y === 1983 ? '1983' : `${y}-${String((y + 1) % 100).padStart(2, '0')}`;
+    const pts = k => W.lines[k].map(([y, v]) => ({ y: fy(y), x: y + .5, v }));
+    const a = W.lines['3.00'], b = W.lines['4.20'], la = a[a.length - 1], lb = b[b.length - 1];
+    const el = document.getElementById('wbpov');
+    el.innerHTML = `<div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start"><div style="flex:1;min-width:260px;max-width:420px">
+      <span class="pill" style="background:#E3ECF8;color:#14274E">India · World Bank</span><h3 style="margin-top:8px">Poverty on the World Bank's international lines</h3>
+      <div class="tiles" style="margin-top:10px"><div class="t"><div class="k">Below $3.00 a day</div><div class="v">${la[1]}%</div><div class="r">${fy(la[0])} · was ${a[a.length - 3][1]}% in ${fy(a[a.length - 3][0])}</div></div>
+      <div class="t"><div class="k">Below $4.20 a day</div><div class="v">${lb[1]}%</div><div class="r">${fy(lb[0])} · was ${b[b.length - 3][1]}% in ${fy(b[b.length - 3][0])}</div></div></div>
+      <p class="tiny muted" style="margin-top:10px">${esc(W.note)}</p><p class="tiny muted">Source: <a href="${W.url}" target="_blank" rel="noopener">${esc(W.source)}</a>. For states, see <a href="indicator.html?id=mpi">multidimensional poverty</a>.</p></div>
+      <div style="flex:2;min-width:300px" id="wbchart"></div></div>`;
+    document.getElementById('wbchart').appendChild(SOI.lines({ id: 'wbpov', label: 'Share of people below the line', unit: '%', dp: 1, dir: -1 },
+      [{ k: 'p42', name: '$4.20 a day', color: '#D9741A', pts: pts('4.20') }, { k: 'p3', name: '$3.00 a day', color: '#2F64B5', pts: pts('3.00') }], { h: 260, w: 640 }));
+  }).catch(() => {});
   const counts = {}; D.indicators.forEach(i => counts[i.sector] = (counts[i.sector] || 0) + 1);
   const PILC = { Social: '#00b894', Economic: '#f47230', Political: '#6a4ce2', Infrastructure: '#257de0', Demography: '#ee7fac' };
   const PILD = { Social: '#007a64', Economic: '#b4500f', Political: '#5a3fd0', Infrastructure: '#1b65c0', Demography: '#a83d70' }; // darker, for white text (4.5:1)

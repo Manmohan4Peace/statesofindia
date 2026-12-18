@@ -38,6 +38,7 @@ python3 scripts/build_data.py      # writes site/data/states.json and states.csv
 python3 scripts/build_map.py       # writes site/data/map.json (needs shapely)
 python3 scripts/build_districts.py # writes site/data/districts/*.json
 python3 scripts/build_i18n.py     # writes site/assets/lang/<code>.js from pipeline/i18n (page translations)
+python3 scripts/build_wb.py       # writes site/data/wb_poverty.json (World Bank PIP, India at $3.00 and $4.20 a day)
 ```
 
 ## Running and hosting

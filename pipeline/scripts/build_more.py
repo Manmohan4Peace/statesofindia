@@ -81,6 +81,35 @@ add('exports_pc','Merchandise exports per person','Economy','Trade','US$ per per
     note='Exports by state of origin of goods divided by the population implied by MoSPI estimates. Services exports are not split by state. Our calculation.',origin='DGCI&S, Ministry of Commerce',grade='C',fmt=0)
 IND[-1]['india']=round(_ex['india']*1000/sum(v for v in VAL['pop'].values())) if _ex['india'] else None
 SEC_EXTRA={'exports_pc':'Trade'}
+# ---------- more education (NFHS via DHS) and NITI multidimensional poverty detail (Dec 2026)
+nf('lit_w','ED_LITR_W_LIT','Women 15-49 who are literate','Education and skills',1,note='Literate means the woman completed class 6 or higher, or could read a whole sentence shown to her.')
+nf('lit_m','ED_LITR_M_LIT','Men 15-49 who are literate','Education and skills',1,note='Literate means the man completed class 6 or higher, or could read a whole sentence shown to him.')
+nf('nar_pri','ED_NARP_B_BTH','Net attendance ratio, primary school','Education and skills',1,note='Children of primary-school age (6 to 10) who attended primary school during the school year.')
+nf('nar_sec','ED_NARS_B_BTH','Net attendance ratio, secondary school','Education and skills',1,note='Children of secondary-school age (11 to 17) who attended secondary school during the school year.')
+nf('w_noedu','ED_EDUC_W_NED','Women 15-49 who never went to school','Education and skills',-1)
+SRC['niti_mpi']=('NITI Aayog, National Multidimensional Poverty Index 2023 (via UNDP MPI data repository)','https://github.com/UNDP-Data/dv-MPI-poverty-index-data-repo')
+import csv as _csv
+_nm={}
+_nm.update({'dadra & nagar haveli & daman & diu':'dnh-dd','jammu & kashmir':'jammu-kashmir','andaman & nicobar islands':'andaman-nicobar','ladakh':'ladakh'})
+_A={};_M={}
+for _r in _csv.DictReader(open(W+'undp/MPI_subnational_multiple_years.csv')):
+    if _r['country']!='India': continue
+    _k=_nm.get(_r['Admin name Region'].strip().lower()) or slug(_r['Admin name Region'])
+    if not _k: continue
+    _y={'2015-2016':'2015-16','2019-2021':'2019-21'}.get(_r['Year'])
+    if not _y: continue
+    if _r['Intensity (A, %)']: _A.setdefault(_k,{})[_y]=float(_r['Intensity (A, %)'])
+    if _r['MPI']: _M.setdefault(_k,{})[_y]=float(_r['MPI'])
+_NOTE='From the National Multidimensional Poverty Index 2023, which uses NFHS-4 (2015-16) and NFHS-5 (2019-21) and 12 indicators of health, education and living standards. '
+add('mpi_a','Intensity of multidimensional poverty','People','Poverty and living standards','% of indicators',-1,'niti_mpi','2019-21',{k:v.get('2019-21') for k,v in _A.items()},_A,
+    note=_NOTE+'Intensity is the average share of weighted deprivations that poor people face. Lower is better.',origin='NITI Aayog, with OPHI and UNDP',grade='B')
+add('mpi_v','Multidimensional Poverty Index (MPI value)','People','Poverty and living standards','index, 0 to 1',-1,'niti_mpi','2019-21',{k:v.get('2019-21') for k,v in _M.items()},_M,
+    note=_NOTE+'The index is headcount times intensity, so it falls when fewer people are poor or when the poor are less deprived.',origin='NITI Aayog, with OPHI and UNDP',grade='B',fmt=3)
+# number of poor people (headcount x population, our calculation)
+_pp={k:round(VAL['mpi'][k]*VAL['pop'][k]/100,2) for k in VAL['mpi'] if VAL['pop'].get(k)}
+add('mpi_n','Multidimensionally poor people (number)','People','Poverty and living standards','million people',0,'niti_mpi','2019-21',_pp,
+    note='Share of people who are multidimensionally poor (NITI Aayog, 2019-21) times the 2024-25 population implied by MoSPI estimates. Our calculation, to show where most poor people live. Shown as context.',origin='NITI Aayog; MoSPI',grade='C',fmt=2)
+SEC_EXTRA.update({'lit_w':'Education','lit_m':'Education','nar_pri':'Education','nar_sec':'Education','w_noedu':'Education','mpi_a':'Livelihoods','mpi_v':'Livelihoods','mpi_n':'Livelihoods'})
 for _id in ('ger_sec','ger_sec_f'):
     _by[_id]['note']=((_by[_id]['note']+' ') if _by[_id]['note'] else '')+'A gross ratio can pass 100% because pupils older or younger than the official age group are counted too.'
 _by['credit_pc']['note']+=' Delhi and Chandigarh look very high because loans are booked where they are sanctioned, often at head offices.'
