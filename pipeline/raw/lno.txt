@@ -1,0 +1,167 @@
+
+2020|WE_OWNA_W_LNO|New Delhi|87.3#
+2020|WE_OWNA_W_LNO|Haryana|69.2#
+2020|WE_OWNA_W_LNO|Himachal Pradesh|79.7#
+2020|WE_OWNA_W_LNO|Jammu, Kashmir & Ladakh|48.7#
+2020|WE_OWNA_W_LNO|..Jammu & Kashmir|48.9#
+2020|WE_OWNA_W_LNO|..Ladakh|36.2#
+2020|WE_OWNA_W_LNO|Punjab|72.9#
+2020|WE_OWNA_W_LNO|Rajasthan|79.3#
+2020|WE_OWNA_W_LNO|Madhya Pradesh, inc Chhattisgarh|65.7#
+2020|WE_OWNA_W_LNO|..Madhya Pradesh|67.7#
+2020|WE_OWNA_W_LNO|..Chhattisgarh|61.2#
+2020|WE_OWNA_W_LNO|Uttar Pradesh, inc Uttarakhand|58.4#
+2020|WE_OWNA_W_LNO|..Uttar Pradesh|57.3#
+2020|WE_OWNA_W_LNO|..Uttarakhand|82.5#
+2020|WE_OWNA_W_LNO|Bihar, inc Jharkhand|53.7#
+2020|WE_OWNA_W_LNO|..Bihar|56.2#
+2020|WE_OWNA_W_LNO|..Jharkhand|45.4#
+2020|WE_OWNA_W_LNO|Odisha|63.4#
+2020|WE_OWNA_W_LNO|West Bengal|83.3#
+2020|WE_OWNA_W_LNO|Arunachal Pradesh|37.2#
+2020|WE_OWNA_W_LNO|Assam|65.2#
+2020|WE_OWNA_W_LNO|Manipur|75.2#
+2020|WE_OWNA_W_LNO|Meghalaya|55.4#
+2020|WE_OWNA_W_LNO|Mizoram|86.1#
+2020|WE_OWNA_W_LNO|Nagaland|84.2#
+2020|WE_OWNA_W_LNO|Sikkim|60.3#
+2020|WE_OWNA_W_LNO|Tripura|89.3#
+2020|WE_OWNA_W_LNO|Goa|90.8#
+2020|WE_OWNA_W_LNO|Gujarat|65#
+2020|WE_OWNA_W_LNO|Maharashtra|85.3#
+2020|WE_OWNA_W_LNO|Andhra Pradesh including Telangana|68.3#
+2020|WE_OWNA_W_LNO|..Andhra Pradesh|75.5#
+2020|WE_OWNA_W_LNO|..Telangana|57.4#
+2020|WE_OWNA_W_LNO|Karnataka|46.3#
+2020|WE_OWNA_W_LNO|Kerala|88.5#
+2020|WE_OWNA_W_LNO|Tamil Nadu|78.1#
+2020|WE_OWNA_W_LNO|Andaman and Nicobar Islands|91.1#
+2020|WE_OWNA_W_LNO|Chandigarh|91#
+2020|WE_OWNA_W_LNO|Dadra and Nagar Haveli, Daman and Diu|49.9#
+2020|WE_OWNA_W_LNO|Lakshadweep|93.9#
+2020|WE_OWNA_W_LNO|Puducherry|90#
+2020|WE_OWNA_M_LNO|New Delhi|78.9#
+2020|WE_OWNA_M_LNO|Haryana|63.2#
+2020|WE_OWNA_M_LNO|Himachal Pradesh|51.8#
+2020|WE_OWNA_M_LNO|Jammu, Kashmir & Ladakh|30.2#
+2020|WE_OWNA_M_LNO|..Jammu & Kashmir|30.2#
+2020|WE_OWNA_M_LNO|..Ladakh|29.3#
+2020|WE_OWNA_M_LNO|Punjab|68.5#
+2020|WE_OWNA_M_LNO|Rajasthan|56.7#
+2020|WE_OWNA_M_LNO|Madhya Pradesh, inc Chhattisgarh|48.5#
+2020|WE_OWNA_M_LNO|..Madhya Pradesh|54.6#
+2020|WE_OWNA_M_LNO|..Chhattisgarh|33.7#
+2020|WE_OWNA_M_LNO|Uttar Pradesh, inc Uttarakhand|45#
+2020|WE_OWNA_M_LNO|..Uttar Pradesh|44.2#
+2020|WE_OWNA_M_LNO|..Uttarakhand|61.2#
+2020|WE_OWNA_M_LNO|Bihar, inc Jharkhand|45.2#
+2020|WE_OWNA_M_LNO|..Bihar|47.1#
+2020|WE_OWNA_M_LNO|..Jharkhand|26.3#
+2020|WE_OWNA_M_LNO|Odisha|42#
+2020|WE_OWNA_M_LNO|West Bengal|66.4#
+2020|WE_OWNA_M_LNO|Arunachal Pradesh|28.5#
+2020|WE_OWNA_M_LNO|Assam|36.5#
+2020|WE_OWNA_M_LNO|Manipur|56#
+2020|WE_OWNA_M_LNO|Meghalaya|61.7#
+2020|WE_OWNA_M_LNO|Mizoram|59.6#
+2020|WE_OWNA_M_LNO|Nagaland|58.6#
+2020|WE_OWNA_M_LNO|Sikkim|29.9#
+2020|WE_OWNA_M_LNO|Tripura|65.2#
+2020|WE_OWNA_M_LNO|Goa|94.8#
+2020|WE_OWNA_M_LNO|Gujarat|57.6#
+2020|WE_OWNA_M_LNO|Maharashtra|73#
+2020|WE_OWNA_M_LNO|Andhra Pradesh including Telangana|58.7#
+2020|WE_OWNA_M_LNO|..Andhra Pradesh|65.2#
+2020|WE_OWNA_M_LNO|..Telangana|48.9#
+2020|WE_OWNA_M_LNO|Karnataka|48.9#
+2020|WE_OWNA_M_LNO|Kerala|74.9#
+2020|WE_OWNA_M_LNO|Tamil Nadu|73.7#
+2020|WE_OWNA_M_LNO|Andaman and Nicobar Islands|71#
+2020|WE_OWNA_M_LNO|Chandigarh|73.5#
+2020|WE_OWNA_M_LNO|Dadra and Nagar Haveli, Daman and Diu|61#
+2020|WE_OWNA_M_LNO|Lakshadweep|87.4#
+2020|WE_OWNA_M_LNO|Puducherry|92.8#
+2020|WE_OWNA_W_LNO|India|68.3#
+2020|WE_OWNA_M_LNO|India|57.7#
+2015|WE_OWNA_W_LNO|New Delhi|76.1#
+2015|WE_OWNA_W_LNO|Haryana|72.8#
+2015|WE_OWNA_W_LNO|Himachal Pradesh|91.1#
+2015|WE_OWNA_W_LNO|Jammu, Kashmir & Ladakh|73.1#
+2015|WE_OWNA_W_LNO|Punjab|77.8#
+2015|WE_OWNA_W_LNO|Rajasthan|81#
+2015|WE_OWNA_W_LNO|Madhya Pradesh, inc Chhattisgarh|70.6#
+2015|WE_OWNA_W_LNO|..Madhya Pradesh|66.8#
+2015|WE_OWNA_W_LNO|..Chhattisgarh|80.5#
+2015|WE_OWNA_W_LNO|Uttar Pradesh, inc Uttarakhand|74.7#
+2015|WE_OWNA_W_LNO|..Uttar Pradesh|74.5#
+2015|WE_OWNA_W_LNO|..Uttarakhand|78.2#
+2015|WE_OWNA_W_LNO|Bihar, inc Jharkhand|52.5#
+2015|WE_OWNA_W_LNO|..Bihar|50.4#
+2015|WE_OWNA_W_LNO|..Jharkhand|59.2#
+2015|WE_OWNA_W_LNO|Odisha|53.5#
+2015|WE_OWNA_W_LNO|West Bengal|82.7#
+2015|WE_OWNA_W_LNO|Arunachal Pradesh|50.2#
+2015|WE_OWNA_W_LNO|Assam|54.7#
+2015|WE_OWNA_W_LNO|Manipur|63#
+2015|WE_OWNA_W_LNO|Meghalaya|57.5#
+2015|WE_OWNA_W_LNO|Mizoram|85.2#
+2015|WE_OWNA_W_LNO|Nagaland|74.7#
+2015|WE_OWNA_W_LNO|Sikkim|79.4#
+2015|WE_OWNA_W_LNO|Tripura|66.2#
+2015|WE_OWNA_W_LNO|Goa|86#
+2015|WE_OWNA_W_LNO|Gujarat|81.2#
+2015|WE_OWNA_W_LNO|Maharashtra|77#
+2015|WE_OWNA_W_LNO|Andhra Pradesh including Telangana|72#
+2015|WE_OWNA_W_LNO|..Andhra Pradesh|73.6#
+2015|WE_OWNA_W_LNO|..Telangana|69.7#
+2015|WE_OWNA_W_LNO|Karnataka|59.9#
+2015|WE_OWNA_W_LNO|Kerala|76.6#
+2015|WE_OWNA_W_LNO|Tamil Nadu|73.4#
+2015|WE_OWNA_W_LNO|Andaman and Nicobar Islands|82.5#
+2015|WE_OWNA_W_LNO|Chandigarh|85.1#
+2015|WE_OWNA_W_LNO|Dadra and Nagar Haveli|81.4#
+2015|WE_OWNA_W_LNO|Daman and Diu|83.4#
+2015|WE_OWNA_W_LNO|Lakshadweep|69.6#
+2015|WE_OWNA_W_LNO|Puducherry|75.4#
+2015|WE_OWNA_M_LNO|New Delhi|63.3#
+2015|WE_OWNA_M_LNO|Haryana|55.9#
+2015|WE_OWNA_M_LNO|Himachal Pradesh|67.2#
+2015|WE_OWNA_M_LNO|Jammu, Kashmir & Ladakh|27.3#
+2015|WE_OWNA_M_LNO|Punjab|74.6#
+2015|WE_OWNA_M_LNO|Rajasthan|56.4#
+2015|WE_OWNA_M_LNO|Madhya Pradesh, inc Chhattisgarh|51.7#
+2015|WE_OWNA_M_LNO|..Madhya Pradesh|49.8#
+2015|WE_OWNA_M_LNO|..Chhattisgarh|56.9#
+2015|WE_OWNA_M_LNO|Uttar Pradesh, inc Uttarakhand|50.4#
+2015|WE_OWNA_M_LNO|..Uttar Pradesh|49.8#
+2015|WE_OWNA_M_LNO|..Uttarakhand|62.1#
+2015|WE_OWNA_M_LNO|Bihar, inc Jharkhand|32.4#
+2015|WE_OWNA_M_LNO|..Bihar|33.3#
+2015|WE_OWNA_M_LNO|..Jharkhand|29.7#
+2015|WE_OWNA_M_LNO|Odisha|30.8#
+2015|WE_OWNA_M_LNO|West Bengal|50.9#
+2015|WE_OWNA_M_LNO|Arunachal Pradesh|23.3#
+2015|WE_OWNA_M_LNO|Assam|21.9#
+2015|WE_OWNA_M_LNO|Manipur|45.3#
+2015|WE_OWNA_M_LNO|Meghalaya|54.4#
+2015|WE_OWNA_M_LNO|Mizoram|72.3#
+2015|WE_OWNA_M_LNO|Nagaland|42#
+2015|WE_OWNA_M_LNO|Sikkim|25.6#
+2015|WE_OWNA_M_LNO|Tripura|56.3#
+2015|WE_OWNA_M_LNO|Goa|75.4#
+2015|WE_OWNA_M_LNO|Gujarat|59.5#
+2015|WE_OWNA_M_LNO|Maharashtra|69.3#
+2015|WE_OWNA_M_LNO|Andhra Pradesh including Telangana|51.4#
+2015|WE_OWNA_M_LNO|..Andhra Pradesh|51.2#
+2015|WE_OWNA_M_LNO|..Telangana|51.7#
+2015|WE_OWNA_M_LNO|Karnataka|48.4#
+2015|WE_OWNA_M_LNO|Kerala|64.2#
+2015|WE_OWNA_M_LNO|Tamil Nadu|39.3#
+2015|WE_OWNA_M_LNO|Andaman and Nicobar Islands|44#
+2015|WE_OWNA_M_LNO|Chandigarh|86.7#
+2015|WE_OWNA_M_LNO|Dadra and Nagar Haveli|44.4#
+2015|WE_OWNA_M_LNO|Daman and Diu|73.7#
+2015|WE_OWNA_M_LNO|Lakshadweep|67.2#
+2015|WE_OWNA_M_LNO|Puducherry|49.6#
+2015|WE_OWNA_W_LNO|India|71.7#
+2015|WE_OWNA_M_LNO|India|51#

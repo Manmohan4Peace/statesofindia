@@ -1,0 +1,1910 @@
+2020|FE_FRTR_W_TFR|New Delhi|1.6#
+2020|FE_FRTR_W_TFR|Haryana|1.9#
+2020|FE_FRTR_W_TFR|Himachal Pradesh|1.7#
+2020|FE_FRTR_W_TFR|Jammu, Kashmir & Ladakh|1.4#
+2020|FE_FRTR_W_TFR|..Jammu & Kashmir|1.4#
+2020|FE_FRTR_W_TFR|..Ladakh|1.3#
+2020|FE_FRTR_W_TFR|Punjab|1.6#
+2020|FE_FRTR_W_TFR|Rajasthan|2#
+2020|FE_FRTR_W_TFR|Madhya Pradesh, inc Chhattisgarh|1.9#
+2020|FE_FRTR_W_TFR|..Madhya Pradesh|2#
+2020|FE_FRTR_W_TFR|..Chhattisgarh|1.8#
+2020|FE_FRTR_W_TFR|Uttar Pradesh, inc Uttarakhand|2.3#
+2020|FE_FRTR_W_TFR|..Uttar Pradesh|2.3#
+2020|FE_FRTR_W_TFR|..Uttarakhand|1.8#
+2020|FE_FRTR_W_TFR|Bihar, inc Jharkhand|2.8#
+2020|FE_FRTR_W_TFR|..Bihar|3#
+2020|FE_FRTR_W_TFR|..Jharkhand|2.3#
+2020|FE_FRTR_W_TFR|Odisha|1.8#
+2020|FE_FRTR_W_TFR|West Bengal|1.6#
+2020|FE_FRTR_W_TFR|Arunachal Pradesh|1.8#
+2020|FE_FRTR_W_TFR|Assam|1.9#
+2020|FE_FRTR_W_TFR|Manipur|2.2#
+2020|FE_FRTR_W_TFR|Meghalaya|2.9#
+2020|FE_FRTR_W_TFR|Mizoram|1.9#
+2020|FE_FRTR_W_TFR|Nagaland|1.7#
+2020|FE_FRTR_W_TFR|Sikkim|1#
+2020|FE_FRTR_W_TFR|Tripura|1.7#
+2020|FE_FRTR_W_TFR|Goa|1.3#
+2020|FE_FRTR_W_TFR|Gujarat|1.9#
+2020|FE_FRTR_W_TFR|Maharashtra|1.7#
+2020|FE_FRTR_W_TFR|Andhra Pradesh including Telangana|1.7#
+2020|FE_FRTR_W_TFR|..Andhra Pradesh|1.7#
+2020|FE_FRTR_W_TFR|..Telangana|1.7#
+2020|FE_FRTR_W_TFR|Karnataka|1.7#
+2020|FE_FRTR_W_TFR|Kerala|1.8#
+2020|FE_FRTR_W_TFR|Tamil Nadu|1.8#
+2020|FE_FRTR_W_TFR|Andaman and Nicobar Islands|1.3#
+2020|FE_FRTR_W_TFR|Chandigarh|1.4#
+2020|FE_FRTR_W_TFR|Dadra and Nagar Haveli, Daman and Diu|1.8#
+2020|FE_FRTR_W_TFR|Lakshadweep|1.4#
+2020|FE_FRTR_W_TFR|Puducherry|1.5#
+2020|MA_MBAY_W_B18|New Delhi|10.1#
+2020|MA_MBAY_W_B18|Haryana|12#
+2020|MA_MBAY_W_B18|Himachal Pradesh|5.4#
+2020|MA_MBAY_W_B18|Jammu, Kashmir & Ladakh|4.4#
+2020|MA_MBAY_W_B18|..Jammu & Kashmir|4.5#
+2020|MA_MBAY_W_B18|..Ladakh|2.5#
+2020|MA_MBAY_W_B18|Punjab|8.7#
+2020|MA_MBAY_W_B18|Rajasthan|21.4#
+2020|MA_MBAY_W_B18|Madhya Pradesh, inc Chhattisgarh|18.9#
+2020|MA_MBAY_W_B18|..Madhya Pradesh|21.8#
+2020|MA_MBAY_W_B18|..Chhattisgarh|11.8#
+2020|MA_MBAY_W_B18|Uttar Pradesh, inc Uttarakhand|14.6#
+2020|MA_MBAY_W_B18|..Uttar Pradesh|14.8#
+2020|MA_MBAY_W_B18|..Uttarakhand|9.6#
+2020|MA_MBAY_W_B18|Bihar, inc Jharkhand|37.1#
+2020|MA_MBAY_W_B18|..Bihar|38.7#
+2020|MA_MBAY_W_B18|..Jharkhand|31.6#
+2020|MA_MBAY_W_B18|Odisha|20.4#
+2020|MA_MBAY_W_B18|West Bengal|41.5#
+2020|MA_MBAY_W_B18|Arunachal Pradesh|18.8#
+2020|MA_MBAY_W_B18|Assam|31.9#
+2020|MA_MBAY_W_B18|Manipur|16.5#
+2020|MA_MBAY_W_B18|Meghalaya|19.2#
+2020|MA_MBAY_W_B18|Mizoram|8.4#
+2020|MA_MBAY_W_B18|Nagaland|5.7#
+2020|MA_MBAY_W_B18|Sikkim|10.7#
+2020|MA_MBAY_W_B18|Tripura|40.2#
+2020|MA_MBAY_W_B18|Goa|5.8#
+2020|MA_MBAY_W_B18|Gujarat|18.9#
+2020|MA_MBAY_W_B18|Maharashtra|21.4#
+2020|MA_MBAY_W_B18|Andhra Pradesh including Telangana|27.1#
+2020|MA_MBAY_W_B18|..Andhra Pradesh|29.6#
+2020|MA_MBAY_W_B18|..Telangana|23.5#
+2020|MA_MBAY_W_B18|Karnataka|20.5#
+2020|MA_MBAY_W_B18|Kerala|6.3#
+2020|MA_MBAY_W_B18|Tamil Nadu|12.7#
+2020|MA_MBAY_W_B18|Andaman and Nicobar Islands|16.7#
+2020|MA_MBAY_W_B18|Chandigarh|9.7#
+2020|MA_MBAY_W_B18|Dadra and Nagar Haveli, Daman and Diu|28#
+2020|MA_MBAY_W_B18|Lakshadweep|1.3#
+2020|MA_MBAY_W_B18|Puducherry|5.9#
+2020|CM_ECMR_C_IMR|New Delhi|26#Ten years preceding the survey
+2020|CM_ECMR_C_IMR|Haryana|34#Ten years preceding the survey
+2020|CM_ECMR_C_IMR|Himachal Pradesh|26#Ten years preceding the survey
+2020|CM_ECMR_C_IMR|Jammu, Kashmir & Ladakh|14#Ten years preceding the survey
+2020|CM_ECMR_C_IMR|..Jammu & Kashmir|14#Ten years preceding the survey
+2020|CM_ECMR_C_IMR|..Ladakh|13#Ten years preceding the survey
+2020|CM_ECMR_C_IMR|Punjab|32#Ten years preceding the survey
+2020|CM_ECMR_C_IMR|Rajasthan|33#Ten years preceding the survey
+2020|CM_ECMR_C_IMR|Madhya Pradesh, inc Chhattisgarh|42#Ten years preceding the survey
+2020|CM_ECMR_C_IMR|..Madhya Pradesh|42#Ten years preceding the survey
+2020|CM_ECMR_C_IMR|..Chhattisgarh|40#Ten years preceding the survey
+2020|CM_ECMR_C_IMR|Uttar Pradesh, inc Uttarakhand|49#Ten years preceding the survey
+2020|CM_ECMR_C_IMR|..Uttar Pradesh|49#Ten years preceding the survey
+2020|CM_ECMR_C_IMR|..Uttarakhand|37#Ten years preceding the survey
+2020|CM_ECMR_C_IMR|Bihar, inc Jharkhand|46#Ten years preceding the survey
+2020|CM_ECMR_C_IMR|..Bihar|48#Ten years preceding the survey
+2020|CM_ECMR_C_IMR|..Jharkhand|40#Ten years preceding the survey
+2020|CM_ECMR_C_IMR|Odisha|38#Ten years preceding the survey
+2020|CM_ECMR_C_IMR|West Bengal|26#Ten years preceding the survey
+2020|CM_ECMR_C_IMR|Arunachal Pradesh|12#Ten years preceding the survey
+2020|CM_ECMR_C_IMR|Assam|31#Ten years preceding the survey
+2020|CM_ECMR_C_IMR|Manipur|23#Ten years preceding the survey
+2020|CM_ECMR_C_IMR|Meghalaya|30#Ten years preceding the survey
+2020|CM_ECMR_C_IMR|Mizoram|26#Ten years preceding the survey
+2020|CM_ECMR_C_IMR|Nagaland|21#Ten years preceding the survey
+2020|CM_ECMR_C_IMR|Sikkim|20#Ten years preceding the survey
+2020|CM_ECMR_C_IMR|Tripura|41#Ten years preceding the survey
+2020|CM_ECMR_C_IMR|Goa|9#Ten years preceding the survey
+2020|CM_ECMR_C_IMR|Gujarat|31#Ten years preceding the survey
+2020|CM_ECMR_C_IMR|Maharashtra|22#Ten years preceding the survey
+2020|CM_ECMR_C_IMR|Andhra Pradesh including Telangana|32#Ten years preceding the survey
+2020|CM_ECMR_C_IMR|..Andhra Pradesh|34#Ten years preceding the survey
+2020|CM_ECMR_C_IMR|..Telangana|28#Ten years preceding the survey
+2020|CM_ECMR_C_IMR|Karnataka|24#Ten years preceding the survey
+2020|CM_ECMR_C_IMR|Kerala|5#Ten years preceding the survey
+2020|CM_ECMR_C_IMR|Tamil Nadu|21#Ten years preceding the survey
+2020|CM_ECMR_C_IMR|Andaman and Nicobar Islands|17#Ten years preceding the survey
+2020|CM_ECMR_C_IMR|Chandigarh|22#Ten years preceding the survey
+2020|CM_ECMR_C_IMR|Dadra and Nagar Haveli, Daman and Diu|27#Ten years preceding the survey
+2020|CM_ECMR_C_IMR|Lakshadweep|2#Ten years preceding the survey
+2020|CM_ECMR_C_IMR|Puducherry|7#Ten years preceding the survey
+2020|CM_ECMR_C_U5M|New Delhi|31#Ten years preceding the survey
+2020|CM_ECMR_C_U5M|Haryana|40#Ten years preceding the survey
+2020|CM_ECMR_C_U5M|Himachal Pradesh|29#Ten years preceding the survey
+2020|CM_ECMR_C_U5M|Jammu, Kashmir & Ladakh|16#Ten years preceding the survey
+2020|CM_ECMR_C_U5M|..Jammu & Kashmir|16#Ten years preceding the survey
+2020|CM_ECMR_C_U5M|..Ladakh|19#Ten years preceding the survey
+2020|CM_ECMR_C_U5M|Punjab|36#Ten years preceding the survey
+2020|CM_ECMR_C_U5M|Rajasthan|40#Ten years preceding the survey
+2020|CM_ECMR_C_U5M|Madhya Pradesh, inc Chhattisgarh|50#Ten years preceding the survey
+2020|CM_ECMR_C_U5M|..Madhya Pradesh|51#Ten years preceding the survey
+2020|CM_ECMR_C_U5M|..Chhattisgarh|47#Ten years preceding the survey
+2020|CM_ECMR_C_U5M|Uttar Pradesh, inc Uttarakhand|58#Ten years preceding the survey
+2020|CM_ECMR_C_U5M|..Uttar Pradesh|58#Ten years preceding the survey
+2020|CM_ECMR_C_U5M|..Uttarakhand|42#Ten years preceding the survey
+2020|CM_ECMR_C_U5M|Bihar, inc Jharkhand|55#Ten years preceding the survey
+2020|CM_ECMR_C_U5M|..Bihar|57#Ten years preceding the survey
+2020|CM_ECMR_C_U5M|..Jharkhand|49#Ten years preceding the survey
+2020|CM_ECMR_C_U5M|Odisha|44#Ten years preceding the survey
+2020|CM_ECMR_C_U5M|West Bengal|29#Ten years preceding the survey
+2020|CM_ECMR_C_U5M|Arunachal Pradesh|17#Ten years preceding the survey
+2020|CM_ECMR_C_U5M|Assam|38#Ten years preceding the survey
+2020|CM_ECMR_C_U5M|Manipur|28#Ten years preceding the survey
+2020|CM_ECMR_C_U5M|Meghalaya|38#Ten years preceding the survey
+2020|CM_ECMR_C_U5M|Mizoram|28#Ten years preceding the survey
+2020|CM_ECMR_C_U5M|Nagaland|29#Ten years preceding the survey
+2020|CM_ECMR_C_U5M|Sikkim|20#Ten years preceding the survey
+2020|CM_ECMR_C_U5M|Tripura|48#Ten years preceding the survey
+2020|CM_ECMR_C_U5M|Goa|12#Ten years preceding the survey
+2020|CM_ECMR_C_U5M|Gujarat|38#Ten years preceding the survey
+2020|CM_ECMR_C_U5M|Maharashtra|27#Ten years preceding the survey
+2020|CM_ECMR_C_U5M|Andhra Pradesh including Telangana|36#Ten years preceding the survey
+2020|CM_ECMR_C_U5M|..Andhra Pradesh|39#Ten years preceding the survey
+2020|CM_ECMR_C_U5M|..Telangana|32#Ten years preceding the survey
+2020|CM_ECMR_C_U5M|Karnataka|28#Ten years preceding the survey
+2020|CM_ECMR_C_U5M|Kerala|6#Ten years preceding the survey
+2020|CM_ECMR_C_U5M|Tamil Nadu|24#Ten years preceding the survey
+2020|CM_ECMR_C_U5M|Andaman and Nicobar Islands|19#Ten years preceding the survey
+2020|CM_ECMR_C_U5M|Chandigarh|26#Ten years preceding the survey
+2020|CM_ECMR_C_U5M|Dadra and Nagar Haveli, Daman and Diu|31#Ten years preceding the survey
+2020|CM_ECMR_C_U5M|Lakshadweep|3#Ten years preceding the survey
+2020|CM_ECMR_C_U5M|Puducherry|9#Ten years preceding the survey
+2020|RH_DELP_C_DHF|New Delhi|93.3#Two years preceding the survey
+2020|RH_DELP_C_DHF|Haryana|96.5#Two years preceding the survey
+2020|RH_DELP_C_DHF|Himachal Pradesh|92.2#Two years preceding the survey
+2020|RH_DELP_C_DHF|Jammu, Kashmir & Ladakh|94.3#Two years preceding the survey
+2020|RH_DELP_C_DHF|..Jammu & Kashmir|94.3#Two years preceding the survey
+2020|RH_DELP_C_DHF|..Ladakh|95.9#Two years preceding the survey
+2020|RH_DELP_C_DHF|Punjab|96.1#Two years preceding the survey
+2020|RH_DELP_C_DHF|Rajasthan|96.3#Two years preceding the survey
+2020|RH_DELP_C_DHF|Madhya Pradesh, inc Chhattisgarh|91.1#Two years preceding the survey
+2020|RH_DELP_C_DHF|..Madhya Pradesh|92.2#Two years preceding the survey
+2020|RH_DELP_C_DHF|..Chhattisgarh|88.1#Two years preceding the survey
+2020|RH_DELP_C_DHF|Uttar Pradesh, inc Uttarakhand|86.1#Two years preceding the survey
+2020|RH_DELP_C_DHF|..Uttar Pradesh|86.1#Two years preceding the survey
+2020|RH_DELP_C_DHF|..Uttarakhand|84.3#Two years preceding the survey
+2020|RH_DELP_C_DHF|Bihar, inc Jharkhand|79.1#Two years preceding the survey
+2020|RH_DELP_C_DHF|..Bihar|79.3#Two years preceding the survey
+2020|RH_DELP_C_DHF|..Jharkhand|78.2#Two years preceding the survey
+2020|RH_DELP_C_DHF|Odisha|93.3#Two years preceding the survey
+2020|RH_DELP_C_DHF|West Bengal|93.6#Two years preceding the survey
+2020|RH_DELP_C_DHF|Arunachal Pradesh|82.1#Two years preceding the survey
+2020|RH_DELP_C_DHF|Assam|86.5#Two years preceding the survey
+2020|RH_DELP_C_DHF|Manipur|82#Two years preceding the survey
+2020|RH_DELP_C_DHF|Meghalaya|58.8#Two years preceding the survey
+2020|RH_DELP_C_DHF|Mizoram|86.7#Two years preceding the survey
+2020|RH_DELP_C_DHF|Nagaland|48.3#Two years preceding the survey
+2020|RH_DELP_C_DHF|Sikkim|97.2#Two years preceding the survey
+2020|RH_DELP_C_DHF|Tripura|91.6#Two years preceding the survey
+2020|RH_DELP_C_DHF|Goa|100#Two years preceding the survey
+2020|RH_DELP_C_DHF|Gujarat|95.6#Two years preceding the survey
+2020|RH_DELP_C_DHF|Maharashtra|95.9#Two years preceding the survey
+2020|RH_DELP_C_DHF|Andhra Pradesh including Telangana|98#Two years preceding the survey
+2020|RH_DELP_C_DHF|..Andhra Pradesh|98#Two years preceding the survey
+2020|RH_DELP_C_DHF|..Telangana|98.1#Two years preceding the survey
+2020|RH_DELP_C_DHF|Karnataka|97.9#Two years preceding the survey
+2020|RH_DELP_C_DHF|Kerala|99.8#Two years preceding the survey
+2020|RH_DELP_C_DHF|Tamil Nadu|99.7#Two years preceding the survey
+2020|RH_DELP_C_DHF|Andaman and Nicobar Islands|99#Two years preceding the survey
+2020|RH_DELP_C_DHF|Chandigarh|96.6#Two years preceding the survey
+2020|RH_DELP_C_DHF|Dadra and Nagar Haveli, Daman and Diu|98.8#Two years preceding the survey
+2020|RH_DELP_C_DHF|Lakshadweep|100#Two years preceding the survey
+2020|RH_DELP_C_DHF|Puducherry|99.8#Two years preceding the survey
+2020|CH_VACC_C_BAS|New Delhi|8#
+2020|CH_VACC_C_BAS|Haryana|4.7#
+2020|CH_VACC_C_BAS|Himachal Pradesh|1.7#
+2020|CH_VACC_C_BAS|Jammu, Kashmir & Ladakh|2.9#
+2020|CH_VACC_C_BAS|..Jammu & Kashmir|2.9#
+2020|CH_VACC_C_BAS|..Ladakh|4.4#
+2020|CH_VACC_C_BAS|Punjab|4#
+2020|CH_VACC_C_BAS|Rajasthan|2.6#
+2020|CH_VACC_C_BAS|Madhya Pradesh, inc Chhattisgarh|5.1#
+2020|CH_VACC_C_BAS|..Madhya Pradesh|5.3#
+2020|CH_VACC_C_BAS|..Chhattisgarh|4.7#
+2020|CH_VACC_C_BAS|Uttar Pradesh, inc Uttarakhand|6.3#
+2020|CH_VACC_C_BAS|..Uttar Pradesh|6.5#
+2020|CH_VACC_C_BAS|..Uttarakhand|3#
+2020|CH_VACC_C_BAS|Bihar, inc Jharkhand|6.4#
+2020|CH_VACC_C_BAS|..Bihar|6.1#
+2020|CH_VACC_C_BAS|..Jharkhand|7.5#
+2020|CH_VACC_C_BAS|Odisha|1.9#
+2020|CH_VACC_C_BAS|West Bengal|4.9#
+2020|CH_VACC_C_BAS|Arunachal Pradesh|11.7#
+2020|CH_VACC_C_BAS|Assam|8.2#
+2020|CH_VACC_C_BAS|Manipur|5.6#
+2020|CH_VACC_C_BAS|Meghalaya|8.4#
+2020|CH_VACC_C_BAS|Mizoram|7.3#
+2020|CH_VACC_C_BAS|Nagaland|7.4#
+2020|CH_VACC_C_BAS|Sikkim|10.3#
+2020|CH_VACC_C_BAS|Tripura|9#
+2020|CH_VACC_C_BAS|Goa|4.1#
+2020|CH_VACC_C_BAS|Gujarat|3.1#
+2020|CH_VACC_C_BAS|Maharashtra|12.3#
+2020|CH_VACC_C_BAS|Andhra Pradesh including Telangana|6.6#
+2020|CH_VACC_C_BAS|..Andhra Pradesh|7.2#
+2020|CH_VACC_C_BAS|..Telangana|5.8#
+2020|CH_VACC_C_BAS|Karnataka|4.7#
+2020|CH_VACC_C_BAS|Kerala|5.7#
+2020|CH_VACC_C_BAS|Tamil Nadu|6.1#
+2020|CH_VACC_C_BAS|Andaman and Nicobar Islands|11.4#
+2020|CH_VACC_C_BAS|Chandigarh|7#
+2020|CH_VACC_C_BAS|Dadra and Nagar Haveli, Daman and Diu|5.6#
+2020|CH_VACC_C_BAS|Lakshadweep|2.1#
+2020|CH_VACC_C_BAS|Puducherry|6.3#
+2020|CN_NUTS_C_HA2|New Delhi|30.9#
+2020|CN_NUTS_C_HA2|Haryana|27.5#
+2020|CN_NUTS_C_HA2|Himachal Pradesh|30.8#
+2020|CN_NUTS_C_HA2|Jammu, Kashmir & Ladakh|26.9#
+2020|CN_NUTS_C_HA2|..Jammu & Kashmir|26.9#
+2020|CN_NUTS_C_HA2|..Ladakh|30.5#
+2020|CN_NUTS_C_HA2|Punjab|24.5#
+2020|CN_NUTS_C_HA2|Rajasthan|31.8#
+2020|CN_NUTS_C_HA2|Madhya Pradesh, inc Chhattisgarh|35.4#
+2020|CN_NUTS_C_HA2|..Madhya Pradesh|35.7#
+2020|CN_NUTS_C_HA2|..Chhattisgarh|34.6#
+2020|CN_NUTS_C_HA2|Uttar Pradesh, inc Uttarakhand|39.2#
+2020|CN_NUTS_C_HA2|..Uttar Pradesh|39.7#
+2020|CN_NUTS_C_HA2|..Uttarakhand|27#
+2020|CN_NUTS_C_HA2|Bihar, inc Jharkhand|42.3#
+2020|CN_NUTS_C_HA2|..Bihar|42.9#
+2020|CN_NUTS_C_HA2|..Jharkhand|39.6#
+2020|CN_NUTS_C_HA2|Odisha|31#
+2020|CN_NUTS_C_HA2|West Bengal|33.8#
+2020|CN_NUTS_C_HA2|Arunachal Pradesh|28#
+2020|CN_NUTS_C_HA2|Assam|35.3#
+2020|CN_NUTS_C_HA2|Manipur|23.4#
+2020|CN_NUTS_C_HA2|Meghalaya|46.5#
+2020|CN_NUTS_C_HA2|Mizoram|28.9#
+2020|CN_NUTS_C_HA2|Nagaland|32.7#
+2020|CN_NUTS_C_HA2|Sikkim|22.3#
+2020|CN_NUTS_C_HA2|Tripura|32.3#
+2020|CN_NUTS_C_HA2|Goa|25.8#
+2020|CN_NUTS_C_HA2|Gujarat|39#
+2020|CN_NUTS_C_HA2|Maharashtra|35.2#
+2020|CN_NUTS_C_HA2|Andhra Pradesh including Telangana|31.9#
+2020|CN_NUTS_C_HA2|..Andhra Pradesh|31.2#
+2020|CN_NUTS_C_HA2|..Telangana|33.1#
+2020|CN_NUTS_C_HA2|Karnataka|35.4#
+2020|CN_NUTS_C_HA2|Kerala|23.4#
+2020|CN_NUTS_C_HA2|Tamil Nadu|25#
+2020|CN_NUTS_C_HA2|Andaman and Nicobar Islands|22.5#
+2020|CN_NUTS_C_HA2|Chandigarh|25.3#
+2020|CN_NUTS_C_HA2|Dadra and Nagar Haveli, Daman and Diu|39.4#
+2020|CN_NUTS_C_HA2|Lakshadweep|32#
+2020|CN_NUTS_C_HA2|Puducherry|20#
+2020|CN_ANMC_C_ANY|New Delhi|69.6#
+2020|CN_ANMC_C_ANY|Haryana|70.8#
+2020|CN_ANMC_C_ANY|Himachal Pradesh|55.1#
+2020|CN_ANMC_C_ANY|Jammu, Kashmir & Ladakh|73#
+2020|CN_ANMC_C_ANY|..Jammu & Kashmir|72.7#
+2020|CN_ANMC_C_ANY|..Ladakh|92#
+2020|CN_ANMC_C_ANY|Punjab|71.5#
+2020|CN_ANMC_C_ANY|Rajasthan|71.5#
+2020|CN_ANMC_C_ANY|Madhya Pradesh, inc Chhattisgarh|72#
+2020|CN_ANMC_C_ANY|..Madhya Pradesh|73.6#
+2020|CN_ANMC_C_ANY|..Chhattisgarh|68.1#
+2020|CN_ANMC_C_ANY|Uttar Pradesh, inc Uttarakhand|66.9#
+2020|CN_ANMC_C_ANY|..Uttar Pradesh|67.2#
+2020|CN_ANMC_C_ANY|..Uttarakhand|58.8#
+2020|CN_ANMC_C_ANY|Bihar, inc Jharkhand|70.2#
+2020|CN_ANMC_C_ANY|..Bihar|70.5#
+2020|CN_ANMC_C_ANY|..Jharkhand|69.2#
+2020|CN_ANMC_C_ANY|Odisha|65.4#
+2020|CN_ANMC_C_ANY|West Bengal|69.1#
+2020|CN_ANMC_C_ANY|Arunachal Pradesh|56.1#
+2020|CN_ANMC_C_ANY|Assam|70.3#
+2020|CN_ANMC_C_ANY|Manipur|43.1#
+2020|CN_ANMC_C_ANY|Meghalaya|44.2#
+2020|CN_ANMC_C_ANY|Mizoram|48.3#
+2020|CN_ANMC_C_ANY|Nagaland|42.7#
+2020|CN_ANMC_C_ANY|Sikkim|55.6#
+2020|CN_ANMC_C_ANY|Tripura|64.4#
+2020|CN_ANMC_C_ANY|Goa|53.5#
+2020|CN_ANMC_C_ANY|Gujarat|80.1#
+2020|CN_ANMC_C_ANY|Maharashtra|69.9#
+2020|CN_ANMC_C_ANY|Andhra Pradesh including Telangana|66.6#
+2020|CN_ANMC_C_ANY|..Andhra Pradesh|64.2#
+2020|CN_ANMC_C_ANY|..Telangana|70.3#
+2020|CN_ANMC_C_ANY|Karnataka|66.3#
+2020|CN_ANMC_C_ANY|Kerala|39.4#
+2020|CN_ANMC_C_ANY|Tamil Nadu|57.5#
+2020|CN_ANMC_C_ANY|Andaman and Nicobar Islands|40#
+2020|CN_ANMC_C_ANY|Chandigarh|53.7#
+2020|CN_ANMC_C_ANY|Dadra and Nagar Haveli, Daman and Diu|77#
+2020|CN_ANMC_C_ANY|Lakshadweep|43.1#
+2020|CN_ANMC_C_ANY|Puducherry|64#
+2020|AN_ANEM_W_ANY|New Delhi|49.9#
+2020|AN_ANEM_W_ANY|Haryana|60.4#
+2020|AN_ANEM_W_ANY|Himachal Pradesh|53#
+2020|AN_ANEM_W_ANY|Jammu, Kashmir & Ladakh|66.4#
+2020|AN_ANEM_W_ANY|..Jammu & Kashmir|65.9#
+2020|AN_ANEM_W_ANY|..Ladakh|92.8#
+2020|AN_ANEM_W_ANY|Punjab|58.6#
+2020|AN_ANEM_W_ANY|Rajasthan|54.4#
+2020|AN_ANEM_W_ANY|Madhya Pradesh, inc Chhattisgarh|56.5#
+2020|AN_ANEM_W_ANY|..Madhya Pradesh|54.7#
+2020|AN_ANEM_W_ANY|..Chhattisgarh|60.8#
+2020|AN_ANEM_W_ANY|Uttar Pradesh, inc Uttarakhand|50.1#
+2020|AN_ANEM_W_ANY|..Uttar Pradesh|50.4#
+2020|AN_ANEM_W_ANY|..Uttarakhand|42.6#
+2020|AN_ANEM_W_ANY|Bihar, inc Jharkhand|63.9#
+2020|AN_ANEM_W_ANY|..Bihar|63.5#
+2020|AN_ANEM_W_ANY|..Jharkhand|65.3#
+2020|AN_ANEM_W_ANY|Odisha|64.3#
+2020|AN_ANEM_W_ANY|West Bengal|71.4#
+2020|AN_ANEM_W_ANY|Arunachal Pradesh|40.3#
+2020|AN_ANEM_W_ANY|Assam|65.9#
+2020|AN_ANEM_W_ANY|Manipur|29.4#
+2020|AN_ANEM_W_ANY|Meghalaya|53.8#
+2020|AN_ANEM_W_ANY|Mizoram|34.8#
+2020|AN_ANEM_W_ANY|Nagaland|28.9#
+2020|AN_ANEM_W_ANY|Sikkim|41.9#
+2020|AN_ANEM_W_ANY|Tripura|67.2#
+2020|AN_ANEM_W_ANY|Goa|38.9#
+2020|AN_ANEM_W_ANY|Gujarat|65#
+2020|AN_ANEM_W_ANY|Maharashtra|54.2#
+2020|AN_ANEM_W_ANY|Andhra Pradesh including Telangana|58.4#
+2020|AN_ANEM_W_ANY|..Andhra Pradesh|58.8#
+2020|AN_ANEM_W_ANY|..Telangana|57.6#
+2020|AN_ANEM_W_ANY|Karnataka|47.8#
+2020|AN_ANEM_W_ANY|Kerala|36.3#
+2020|AN_ANEM_W_ANY|Tamil Nadu|53.4#
+2020|AN_ANEM_W_ANY|Andaman and Nicobar Islands|57.5#
+2020|AN_ANEM_W_ANY|Chandigarh|60.3#
+2020|AN_ANEM_W_ANY|Dadra and Nagar Haveli, Daman and Diu|62.5#
+2020|AN_ANEM_W_ANY|Lakshadweep|25.8#
+2020|AN_ANEM_W_ANY|Puducherry|55.1#
+2020|WE_OWNA_W_LAJ|New Delhi|5.1#
+2020|WE_OWNA_W_LAJ|Haryana|14.7#
+2020|WE_OWNA_W_LAJ|Himachal Pradesh|3.7#
+2020|WE_OWNA_W_LAJ|Jammu, Kashmir & Ladakh|20#
+2020|WE_OWNA_W_LAJ|..Jammu & Kashmir|20#
+2020|WE_OWNA_W_LAJ|..Ladakh|18.1#
+2020|WE_OWNA_W_LAJ|Punjab|6.9#
+2020|WE_OWNA_W_LAJ|Rajasthan|11#
+2020|WE_OWNA_W_LAJ|Madhya Pradesh, inc Chhattisgarh|16.6#
+2020|WE_OWNA_W_LAJ|..Madhya Pradesh|15#
+2020|WE_OWNA_W_LAJ|..Chhattisgarh|20.4#
+2020|WE_OWNA_W_LAJ|Uttar Pradesh, inc Uttarakhand|22.4#
+2020|WE_OWNA_W_LAJ|..Uttar Pradesh|23.1#
+2020|WE_OWNA_W_LAJ|..Uttarakhand|6.5#
+2020|WE_OWNA_W_LAJ|Bihar, inc Jharkhand|20.5#
+2020|WE_OWNA_W_LAJ|..Bihar|18.6#
+2020|WE_OWNA_W_LAJ|..Jharkhand|26.8#
+2020|WE_OWNA_W_LAJ|Odisha|8.5#
+2020|WE_OWNA_W_LAJ|West Bengal|7.7#
+2020|WE_OWNA_W_LAJ|Arunachal Pradesh|24.5#
+2020|WE_OWNA_W_LAJ|Assam|13#
+2020|WE_OWNA_W_LAJ|Manipur|12.1#
+2020|WE_OWNA_W_LAJ|Meghalaya|19.2#
+2020|WE_OWNA_W_LAJ|Mizoram|6.2#
+2020|WE_OWNA_W_LAJ|Nagaland|5.5#
+2020|WE_OWNA_W_LAJ|Sikkim|13.4#
+2020|WE_OWNA_W_LAJ|Tripura|4.8#
+2020|WE_OWNA_W_LAJ|Goa|5.5#
+2020|WE_OWNA_W_LAJ|Gujarat|13.7#
+2020|WE_OWNA_W_LAJ|Maharashtra|5.7#
+2020|WE_OWNA_W_LAJ|Andhra Pradesh including Telangana|4.6#
+2020|WE_OWNA_W_LAJ|..Andhra Pradesh|3.5#
+2020|WE_OWNA_W_LAJ|..Telangana|6.3#
+2020|WE_OWNA_W_LAJ|Karnataka|13#
+2020|WE_OWNA_W_LAJ|Kerala|2.6#
+2020|WE_OWNA_W_LAJ|Tamil Nadu|3.2#
+2020|WE_OWNA_W_LAJ|Andaman and Nicobar Islands|2#
+2020|WE_OWNA_W_LAJ|Chandigarh|6.7#
+2020|WE_OWNA_W_LAJ|Dadra and Nagar Haveli, Daman and Diu|7.2#
+2020|WE_OWNA_W_LAJ|Lakshadweep|4.9#
+2020|WE_OWNA_W_LAJ|Puducherry|0.6#
+2020|WE_OWNA_M_LAJ|New Delhi|6#
+2020|WE_OWNA_M_LAJ|Haryana|13.5#
+2020|WE_OWNA_M_LAJ|Himachal Pradesh|19.1#
+2020|WE_OWNA_M_LAJ|Jammu, Kashmir & Ladakh|26.7#
+2020|WE_OWNA_M_LAJ|..Jammu & Kashmir|26.8#
+2020|WE_OWNA_M_LAJ|..Ladakh|17.7#
+2020|WE_OWNA_M_LAJ|Punjab|14.5#
+2020|WE_OWNA_M_LAJ|Rajasthan|9.5#
+2020|WE_OWNA_M_LAJ|Madhya Pradesh, inc Chhattisgarh|16.3#
+2020|WE_OWNA_M_LAJ|..Madhya Pradesh|13.1#
+2020|WE_OWNA_M_LAJ|..Chhattisgarh|24#
+2020|WE_OWNA_M_LAJ|Uttar Pradesh, inc Uttarakhand|21.4#
+2020|WE_OWNA_M_LAJ|..Uttar Pradesh|21.8#
+2020|WE_OWNA_M_LAJ|..Uttarakhand|13#
+2020|WE_OWNA_M_LAJ|Bihar, inc Jharkhand|23.8#
+2020|WE_OWNA_M_LAJ|..Bihar|23.6#
+2020|WE_OWNA_M_LAJ|..Jharkhand|25.2#
+2020|WE_OWNA_M_LAJ|Odisha|11#
+2020|WE_OWNA_M_LAJ|West Bengal|7.5#
+2020|WE_OWNA_M_LAJ|Arunachal Pradesh|30#
+2020|WE_OWNA_M_LAJ|Assam|15.9#
+2020|WE_OWNA_M_LAJ|Manipur|11.3#
+2020|WE_OWNA_M_LAJ|Meghalaya|22.9#
+2020|WE_OWNA_M_LAJ|Mizoram|17#
+2020|WE_OWNA_M_LAJ|Nagaland|15.4#
+2020|WE_OWNA_M_LAJ|Sikkim|23.2#
+2020|WE_OWNA_M_LAJ|Tripura|13.2#
+2020|WE_OWNA_M_LAJ|Goa|0.9#
+2020|WE_OWNA_M_LAJ|Gujarat|9.4#
+2020|WE_OWNA_M_LAJ|Maharashtra|10.3#
+2020|WE_OWNA_M_LAJ|Andhra Pradesh including Telangana|5.9#
+2020|WE_OWNA_M_LAJ|..Andhra Pradesh|4.4#
+2020|WE_OWNA_M_LAJ|..Telangana|8.1#
+2020|WE_OWNA_M_LAJ|Karnataka|9.8#
+2020|WE_OWNA_M_LAJ|Kerala|10#
+2020|WE_OWNA_M_LAJ|Tamil Nadu|5.8#
+2020|WE_OWNA_M_LAJ|Andaman and Nicobar Islands|13.4#
+2020|WE_OWNA_M_LAJ|Chandigarh|16.7#
+2020|WE_OWNA_M_LAJ|Dadra and Nagar Haveli, Daman and Diu|21.8#
+2020|WE_OWNA_M_LAJ|Lakshadweep|5.1#
+2020|WE_OWNA_M_LAJ|Puducherry|1.2#
+2020|CO_MOBB_W_BNK|New Delhi|72.5#
+2020|CO_MOBB_W_BNK|Haryana|73.6#
+2020|CO_MOBB_W_BNK|Himachal Pradesh|83.1#
+2020|CO_MOBB_W_BNK|Jammu, Kashmir & Ladakh|85#
+2020|CO_MOBB_W_BNK|..Jammu & Kashmir|84.9#
+2020|CO_MOBB_W_BNK|..Ladakh|88.4#
+2020|CO_MOBB_W_BNK|Punjab|81.6#
+2020|CO_MOBB_W_BNK|Rajasthan|79.6#
+2020|CO_MOBB_W_BNK|Madhya Pradesh, inc Chhattisgarh|76.4#
+2020|CO_MOBB_W_BNK|..Madhya Pradesh|74.7#
+2020|CO_MOBB_W_BNK|..Chhattisgarh|80.3#
+2020|CO_MOBB_W_BNK|Uttar Pradesh, inc Uttarakhand|75.6#
+2020|CO_MOBB_W_BNK|..Uttar Pradesh|75.4#
+2020|CO_MOBB_W_BNK|..Uttarakhand|80.2#
+2020|CO_MOBB_W_BNK|Bihar, inc Jharkhand|77.4#
+2020|CO_MOBB_W_BNK|..Bihar|76.7#
+2020|CO_MOBB_W_BNK|..Jharkhand|79.6#
+2020|CO_MOBB_W_BNK|Odisha|86.5#
+2020|CO_MOBB_W_BNK|West Bengal|76.5#
+2020|CO_MOBB_W_BNK|Arunachal Pradesh|78.2#
+2020|CO_MOBB_W_BNK|Assam|78.5#
+2020|CO_MOBB_W_BNK|Manipur|74#
+2020|CO_MOBB_W_BNK|Meghalaya|70.4#
+2020|CO_MOBB_W_BNK|Mizoram|80.7#
+2020|CO_MOBB_W_BNK|Nagaland|63.7#
+2020|CO_MOBB_W_BNK|Sikkim|76.4#
+2020|CO_MOBB_W_BNK|Tripura|76.9#
+2020|CO_MOBB_W_BNK|Goa|88.3#
+2020|CO_MOBB_W_BNK|Gujarat|70#
+2020|CO_MOBB_W_BNK|Maharashtra|72.8#
+2020|CO_MOBB_W_BNK|Andhra Pradesh including Telangana|82.8#
+2020|CO_MOBB_W_BNK|..Andhra Pradesh|81.8#
+2020|CO_MOBB_W_BNK|..Telangana|84.4#
+2020|CO_MOBB_W_BNK|Karnataka|88.7#
+2020|CO_MOBB_W_BNK|Kerala|78.5#
+2020|CO_MOBB_W_BNK|Tamil Nadu|92.2#
+2020|CO_MOBB_W_BNK|Andaman and Nicobar Islands|89.2#
+2020|CO_MOBB_W_BNK|Chandigarh|87.1#
+2020|CO_MOBB_W_BNK|Dadra and Nagar Haveli, Daman and Diu|83.6#
+2020|CO_MOBB_W_BNK|Lakshadweep|66.9#
+2020|CO_MOBB_W_BNK|Puducherry|92.6#
+2020|CO_MOBB_W_MOB|New Delhi|73.8#
+2020|CO_MOBB_W_MOB|Haryana|50.4#
+2020|CO_MOBB_W_MOB|Himachal Pradesh|79.5#
+2020|CO_MOBB_W_MOB|Jammu, Kashmir & Ladakh|75.3#
+2020|CO_MOBB_W_MOB|..Jammu & Kashmir|75.2#
+2020|CO_MOBB_W_MOB|..Ladakh|81.2#
+2020|CO_MOBB_W_MOB|Punjab|61.2#
+2020|CO_MOBB_W_MOB|Rajasthan|50.2#
+2020|CO_MOBB_W_MOB|Madhya Pradesh, inc Chhattisgarh|39.2#
+2020|CO_MOBB_W_MOB|..Madhya Pradesh|38.5#
+2020|CO_MOBB_W_MOB|..Chhattisgarh|40.7#
+2020|CO_MOBB_W_MOB|Uttar Pradesh, inc Uttarakhand|47.2#
+2020|CO_MOBB_W_MOB|..Uttar Pradesh|46.5#
+2020|CO_MOBB_W_MOB|..Uttarakhand|60.9#
+2020|CO_MOBB_W_MOB|Bihar, inc Jharkhand|50.8#
+2020|CO_MOBB_W_MOB|..Bihar|51.4#
+2020|CO_MOBB_W_MOB|..Jharkhand|49#
+2020|CO_MOBB_W_MOB|Odisha|50.1#
+2020|CO_MOBB_W_MOB|West Bengal|50.1#
+2020|CO_MOBB_W_MOB|Arunachal Pradesh|76.4#
+2020|CO_MOBB_W_MOB|Assam|57.2#
+2020|CO_MOBB_W_MOB|Manipur|72.2#
+2020|CO_MOBB_W_MOB|Meghalaya|67.5#
+2020|CO_MOBB_W_MOB|Mizoram|82.3#
+2020|CO_MOBB_W_MOB|Nagaland|82.5#
+2020|CO_MOBB_W_MOB|Sikkim|88.6#
+2020|CO_MOBB_W_MOB|Tripura|53.1#
+2020|CO_MOBB_W_MOB|Goa|91.2#
+2020|CO_MOBB_W_MOB|Gujarat|48.8#
+2020|CO_MOBB_W_MOB|Maharashtra|54.8#
+2020|CO_MOBB_W_MOB|Andhra Pradesh including Telangana|53.3#
+2020|CO_MOBB_W_MOB|..Andhra Pradesh|48.9#
+2020|CO_MOBB_W_MOB|..Telangana|60#
+2020|CO_MOBB_W_MOB|Karnataka|61.8#
+2020|CO_MOBB_W_MOB|Kerala|86.6#
+2020|CO_MOBB_W_MOB|Tamil Nadu|74.6#
+2020|CO_MOBB_W_MOB|Andaman and Nicobar Islands|80.8#
+2020|CO_MOBB_W_MOB|Chandigarh|70#
+2020|CO_MOBB_W_MOB|Dadra and Nagar Haveli, Daman and Diu|60.5#
+2020|CO_MOBB_W_MOB|Lakshadweep|84#
+2020|CO_MOBB_W_MOB|Puducherry|82.8#
+2020|DV_SPVL_W_POS|New Delhi|22.5#Ever-married
+2020|DV_SPVL_W_POS|Haryana|17.8#Ever-married
+2020|DV_SPVL_W_POS|Himachal Pradesh|8.5#Ever-married
+2020|DV_SPVL_W_POS|Jammu, Kashmir & Ladakh|9.8#Ever-married
+2020|DV_SPVL_W_POS|..Jammu & Kashmir|9.6#Ever-married
+2020|DV_SPVL_W_POS|..Ladakh|17.7#Ever-married
+2020|DV_SPVL_W_POS|Punjab|11.6#Ever-married
+2020|DV_SPVL_W_POS|Rajasthan|24#Ever-married
+2020|DV_SPVL_W_POS|Madhya Pradesh, inc Chhattisgarh|25.6#Ever-married
+2020|DV_SPVL_W_POS|..Madhya Pradesh|28#Ever-married
+2020|DV_SPVL_W_POS|..Chhattisgarh|20.1#Ever-married
+2020|DV_SPVL_W_POS|Uttar Pradesh, inc Uttarakhand|34#Ever-married
+2020|DV_SPVL_W_POS|..Uttar Pradesh|34.8#Ever-married
+2020|DV_SPVL_W_POS|..Uttarakhand|15.3#Ever-married
+2020|DV_SPVL_W_POS|Bihar, inc Jharkhand|39.2#Ever-married
+2020|DV_SPVL_W_POS|..Bihar|40#Ever-married
+2020|DV_SPVL_W_POS|..Jharkhand|31.2#Ever-married
+2020|DV_SPVL_W_POS|Odisha|30.3#Ever-married
+2020|DV_SPVL_W_POS|West Bengal|26.7#Ever-married
+2020|DV_SPVL_W_POS|Arunachal Pradesh|24.8#Ever-married
+2020|DV_SPVL_W_POS|Assam|32#Ever-married
+2020|DV_SPVL_W_POS|Manipur|39.5#Ever-married
+2020|DV_SPVL_W_POS|Meghalaya|15#Ever-married
+2020|DV_SPVL_W_POS|Mizoram|10.3#Ever-married
+2020|DV_SPVL_W_POS|Nagaland|6.5#Ever-married
+2020|DV_SPVL_W_POS|Sikkim|12.2#Ever-married
+2020|DV_SPVL_W_POS|Tripura|20.5#Ever-married
+2020|DV_SPVL_W_POS|Goa|8.3#Ever-married
+2020|DV_SPVL_W_POS|Gujarat|13.9#Ever-married
+2020|DV_SPVL_W_POS|Maharashtra|25.1#Ever-married
+2020|DV_SPVL_W_POS|Andhra Pradesh including Telangana|32.7#Ever-married
+2020|DV_SPVL_W_POS|..Andhra Pradesh|29.9#Ever-married
+2020|DV_SPVL_W_POS|..Telangana|37.2#Ever-married
+2020|DV_SPVL_W_POS|Karnataka|44.3#Ever-married
+2020|DV_SPVL_W_POS|Kerala|9.8#Ever-married
+2020|DV_SPVL_W_POS|Tamil Nadu|38.1#Ever-married
+2020|DV_SPVL_W_POS|Andaman and Nicobar Islands|17.2#Ever-married
+2020|DV_SPVL_W_POS|Chandigarh|9.7#Ever-married
+2020|DV_SPVL_W_POS|Dadra and Nagar Haveli, Daman and Diu|16.8#Ever-married
+2020|DV_SPVL_W_POS|Lakshadweep|1.3#Ever-married
+2020|DV_SPVL_W_POS|Puducherry|30#Ever-married
+2020|ED_NARS_B_BTH|New Delhi|80.8#
+2020|ED_NARS_B_BTH|Haryana|79#
+2020|ED_NARS_B_BTH|Himachal Pradesh|83.6#
+2020|ED_NARS_B_BTH|Jammu, Kashmir & Ladakh|81.6#
+2020|ED_NARS_B_BTH|..Jammu & Kashmir|81.6#
+2020|ED_NARS_B_BTH|..Ladakh|84.6#
+2020|ED_NARS_B_BTH|Punjab|78.6#
+2020|ED_NARS_B_BTH|Rajasthan|73#
+2020|ED_NARS_B_BTH|Madhya Pradesh, inc Chhattisgarh|70#
+2020|ED_NARS_B_BTH|..Madhya Pradesh|68#
+2020|ED_NARS_B_BTH|..Chhattisgarh|75#
+2020|ED_NARS_B_BTH|Uttar Pradesh, inc Uttarakhand|62.2#
+2020|ED_NARS_B_BTH|..Uttar Pradesh|61.7#
+2020|ED_NARS_B_BTH|..Uttarakhand|75#
+2020|ED_NARS_B_BTH|Bihar, inc Jharkhand|66.2#
+2020|ED_NARS_B_BTH|..Bihar|65.5#
+2020|ED_NARS_B_BTH|..Jharkhand|68.8#
+2020|ED_NARS_B_BTH|Odisha|70.9#
+2020|ED_NARS_B_BTH|West Bengal|74.3#
+2020|ED_NARS_B_BTH|Arunachal Pradesh|76#
+2020|ED_NARS_B_BTH|Assam|71.6#
+2020|ED_NARS_B_BTH|Manipur|80.2#
+2020|ED_NARS_B_BTH|Meghalaya|66.5#
+2020|ED_NARS_B_BTH|Mizoram|78.4#
+2020|ED_NARS_B_BTH|Nagaland|74.9#
+2020|ED_NARS_B_BTH|Sikkim|86.4#
+2020|ED_NARS_B_BTH|Tripura|80.9#
+2020|ED_NARS_B_BTH|Goa|86.1#
+2020|ED_NARS_B_BTH|Gujarat|65.6#
+2020|ED_NARS_B_BTH|Maharashtra|81.6#
+2020|ED_NARS_B_BTH|Andhra Pradesh including Telangana|78.6#
+2020|ED_NARS_B_BTH|..Andhra Pradesh|77.7#
+2020|ED_NARS_B_BTH|..Telangana|79.8#
+2020|ED_NARS_B_BTH|Karnataka|80.4#
+2020|ED_NARS_B_BTH|Kerala|89.3#
+2020|ED_NARS_B_BTH|Tamil Nadu|78.7#
+2020|ED_NARS_B_BTH|Andaman and Nicobar Islands|82.4#
+2020|ED_NARS_B_BTH|Chandigarh|80.9#
+2020|ED_NARS_B_BTH|Dadra and Nagar Haveli, Daman and Diu|67#
+2020|ED_NARS_B_BTH|Lakshadweep|86.4#
+2020|ED_NARS_B_BTH|Puducherry|78.3#
+2020|ED_EDUC_W_SEH|New Delhi|78.4#
+2020|ED_EDUC_W_SEH|Haryana|72.8#
+2020|ED_EDUC_W_SEH|Himachal Pradesh|83.3#
+2020|ED_EDUC_W_SEH|Jammu, Kashmir & Ladakh|74.3#
+2020|ED_EDUC_W_SEH|..Jammu & Kashmir|74.3#
+2020|ED_EDUC_W_SEH|..Ladakh|73.1#
+2020|ED_EDUC_W_SEH|Punjab|74.7#
+2020|ED_EDUC_W_SEH|Rajasthan|55.6#
+2020|ED_EDUC_W_SEH|Madhya Pradesh, inc Chhattisgarh|61.6#
+2020|ED_EDUC_W_SEH|..Madhya Pradesh|60.3#
+2020|ED_EDUC_W_SEH|..Chhattisgarh|65#
+2020|ED_EDUC_W_SEH|Uttar Pradesh, inc Uttarakhand|60.8#
+2020|ED_EDUC_W_SEH|..Uttar Pradesh|60.3#
+2020|ED_EDUC_W_SEH|..Uttarakhand|71.9#
+2020|ED_EDUC_W_SEH|Bihar, inc Jharkhand|52.7#
+2020|ED_EDUC_W_SEH|..Bihar|51#
+2020|ED_EDUC_W_SEH|..Jharkhand|58.1#
+2020|ED_EDUC_W_SEH|Odisha|64.2#
+2020|ED_EDUC_W_SEH|West Bengal|64.6#
+2020|ED_EDUC_W_SEH|Arunachal Pradesh|66.1#
+2020|ED_EDUC_W_SEH|Assam|67.7#
+2020|ED_EDUC_W_SEH|Manipur|82.4#
+2020|ED_EDUC_W_SEH|Meghalaya|69.1#
+2020|ED_EDUC_W_SEH|Mizoram|84.7#
+2020|ED_EDUC_W_SEH|Nagaland|80.2#
+2020|ED_EDUC_W_SEH|Sikkim|78#
+2020|ED_EDUC_W_SEH|Tripura|70.3#
+2020|ED_EDUC_W_SEH|Goa|88.5#
+2020|ED_EDUC_W_SEH|Gujarat|67#
+2020|ED_EDUC_W_SEH|Maharashtra|78.2#
+2020|ED_EDUC_W_SEH|Andhra Pradesh including Telangana|59.1#
+2020|ED_EDUC_W_SEH|..Andhra Pradesh|58.5#
+2020|ED_EDUC_W_SEH|..Telangana|60.1#
+2020|ED_EDUC_W_SEH|Karnataka|71.3#
+2020|ED_EDUC_W_SEH|Kerala|96.1#
+2020|ED_EDUC_W_SEH|Tamil Nadu|78.6#
+2020|ED_EDUC_W_SEH|Andaman and Nicobar Islands|82.7#
+2020|ED_EDUC_W_SEH|Chandigarh|78.4#
+2020|ED_EDUC_W_SEH|Dadra and Nagar Haveli, Daman and Diu|66.9#
+2020|ED_EDUC_W_SEH|Lakshadweep|92.1#
+2020|ED_EDUC_W_SEH|Puducherry|86.2#
+2020|ED_EDUC_W_MYR|New Delhi|9.8#
+2020|ED_EDUC_W_MYR|Haryana|8.9#
+2020|ED_EDUC_W_MYR|Himachal Pradesh|9.9#
+2020|ED_EDUC_W_MYR|Jammu, Kashmir & Ladakh|9.1#
+2020|ED_EDUC_W_MYR|..Jammu & Kashmir|9.1#
+2020|ED_EDUC_W_MYR|..Ladakh|9#
+2020|ED_EDUC_W_MYR|Punjab|9.4#
+2020|ED_EDUC_W_MYR|Rajasthan|7#
+2020|ED_EDUC_W_MYR|Madhya Pradesh, inc Chhattisgarh|7.4#
+2020|ED_EDUC_W_MYR|..Madhya Pradesh|7.3#
+2020|ED_EDUC_W_MYR|..Chhattisgarh|7.7#
+2020|ED_EDUC_W_MYR|Uttar Pradesh, inc Uttarakhand|7.6#
+2020|ED_EDUC_W_MYR|..Uttar Pradesh|7.6#
+2020|ED_EDUC_W_MYR|..Uttarakhand|9#
+2020|ED_EDUC_W_MYR|Bihar, inc Jharkhand|6.1#
+2020|ED_EDUC_W_MYR|..Bihar|5.5#
+2020|ED_EDUC_W_MYR|..Jharkhand|7.2#
+2020|ED_EDUC_W_MYR|Odisha|8.1#
+2020|ED_EDUC_W_MYR|West Bengal|7.4#
+2020|ED_EDUC_W_MYR|Arunachal Pradesh|8#
+2020|ED_EDUC_W_MYR|Assam|7.9#
+2020|ED_EDUC_W_MYR|Manipur|8.9#
+2020|ED_EDUC_W_MYR|Meghalaya|7.8#
+2020|ED_EDUC_W_MYR|Mizoram|9#
+2020|ED_EDUC_W_MYR|Nagaland|8.6#
+2020|ED_EDUC_W_MYR|Sikkim|8.9#
+2020|ED_EDUC_W_MYR|Tripura|7.7#
+2020|ED_EDUC_W_MYR|Goa|10.2#
+2020|ED_EDUC_W_MYR|Gujarat|7.4#
+2020|ED_EDUC_W_MYR|Maharashtra|9#
+2020|ED_EDUC_W_MYR|Andhra Pradesh including Telangana|7#
+2020|ED_EDUC_W_MYR|..Andhra Pradesh|6.8#
+2020|ED_EDUC_W_MYR|..Telangana|7.8#
+2020|ED_EDUC_W_MYR|Karnataka|9#
+2020|ED_EDUC_W_MYR|Kerala|11.1#
+2020|ED_EDUC_W_MYR|Tamil Nadu|9.5#
+2020|ED_EDUC_W_MYR|Andaman and Nicobar Islands|9.2#
+2020|ED_EDUC_W_MYR|Chandigarh|9.7#
+2020|ED_EDUC_W_MYR|Dadra and Nagar Haveli, Daman and Diu|7.9#
+2020|ED_EDUC_W_MYR|Lakshadweep|9.9#
+2020|ED_EDUC_W_MYR|Puducherry|10.7#
+2020|ED_EDUC_M_SEH|New Delhi|86.4#
+2020|ED_EDUC_M_SEH|Haryana|86.1#
+2020|ED_EDUC_M_SEH|Himachal Pradesh|88.4#
+2020|ED_EDUC_M_SEH|Jammu, Kashmir & Ladakh|88.4#
+2020|ED_EDUC_M_SEH|..Jammu & Kashmir|88.4#
+2020|ED_EDUC_M_SEH|..Ladakh|88.2#
+2020|ED_EDUC_M_SEH|Punjab|83.2#
+2020|ED_EDUC_M_SEH|Rajasthan|81#
+2020|ED_EDUC_M_SEH|Madhya Pradesh, inc Chhattisgarh|75.6#
+2020|ED_EDUC_M_SEH|..Madhya Pradesh|75.3#
+2020|ED_EDUC_M_SEH|..Chhattisgarh|76.5#
+2020|ED_EDUC_M_SEH|Uttar Pradesh, inc Uttarakhand|77.7#
+2020|ED_EDUC_M_SEH|..Uttar Pradesh|77.2#
+2020|ED_EDUC_M_SEH|..Uttarakhand|87.1#
+2020|ED_EDUC_M_SEH|Bihar, inc Jharkhand|69.2#
+2020|ED_EDUC_M_SEH|..Bihar|68.5#
+2020|ED_EDUC_M_SEH|..Jharkhand|75.7#
+2020|ED_EDUC_M_SEH|Odisha|75.8#
+2020|ED_EDUC_M_SEH|West Bengal|65.9#
+2020|ED_EDUC_M_SEH|Arunachal Pradesh|76.1#
+2020|ED_EDUC_M_SEH|Assam|72.8#
+2020|ED_EDUC_M_SEH|Manipur|89.1#
+2020|ED_EDUC_M_SEH|Meghalaya|63.4#
+2020|ED_EDUC_M_SEH|Mizoram|88.2#
+2020|ED_EDUC_M_SEH|Nagaland|85.9#
+2020|ED_EDUC_M_SEH|Sikkim|77.9#
+2020|ED_EDUC_M_SEH|Tripura|76#
+2020|ED_EDUC_M_SEH|Goa|94.8#
+2020|ED_EDUC_M_SEH|Gujarat|81.8#
+2020|ED_EDUC_M_SEH|Maharashtra|87.6#
+2020|ED_EDUC_M_SEH|Andhra Pradesh including Telangana|73#
+2020|ED_EDUC_M_SEH|..Andhra Pradesh|68.9#
+2020|ED_EDUC_M_SEH|..Telangana|79#
+2020|ED_EDUC_M_SEH|Karnataka|79.8#
+2020|ED_EDUC_M_SEH|Kerala|94.8#
+2020|ED_EDUC_M_SEH|Tamil Nadu|86.2#
+2020|ED_EDUC_M_SEH|Andaman and Nicobar Islands|81.3#
+2020|ED_EDUC_M_SEH|Chandigarh|90#
+2020|ED_EDUC_M_SEH|Dadra and Nagar Haveli, Daman and Diu|83.8#
+2020|ED_EDUC_M_SEH|Lakshadweep|97.1#
+2020|ED_EDUC_M_SEH|Puducherry|92.6#
+2020|ED_EDUC_M_MYR|New Delhi|9.7#
+2020|ED_EDUC_M_MYR|Haryana|9.8#
+2020|ED_EDUC_M_MYR|Himachal Pradesh|10.7#
+2020|ED_EDUC_M_MYR|Jammu, Kashmir & Ladakh|10.3#
+2020|ED_EDUC_M_MYR|..Jammu & Kashmir|10.3#
+2020|ED_EDUC_M_MYR|..Ladakh|11.1#
+2020|ED_EDUC_M_MYR|Punjab|9.5#
+2020|ED_EDUC_M_MYR|Rajasthan|9.1#
+2020|ED_EDUC_M_MYR|Madhya Pradesh, inc Chhattisgarh|8.2#
+2020|ED_EDUC_M_MYR|..Madhya Pradesh|8.2#
+2020|ED_EDUC_M_MYR|..Chhattisgarh|8.3#
+2020|ED_EDUC_M_MYR|Uttar Pradesh, inc Uttarakhand|8.9#
+2020|ED_EDUC_M_MYR|..Uttar Pradesh|8.9#
+2020|ED_EDUC_M_MYR|..Uttarakhand|9.8#
+2020|ED_EDUC_M_MYR|Bihar, inc Jharkhand|8.3#
+2020|ED_EDUC_M_MYR|..Bihar|8.2#
+2020|ED_EDUC_M_MYR|..Jharkhand|8.7#
+2020|ED_EDUC_M_MYR|Odisha|8.5#
+2020|ED_EDUC_M_MYR|West Bengal|7.4#
+2020|ED_EDUC_M_MYR|Arunachal Pradesh|8.8#
+2020|ED_EDUC_M_MYR|Assam|8.2#
+2020|ED_EDUC_M_MYR|Manipur|9.6#
+2020|ED_EDUC_M_MYR|Meghalaya|7.4#
+2020|ED_EDUC_M_MYR|Mizoram|8.9#
+2020|ED_EDUC_M_MYR|Nagaland|9.2#
+2020|ED_EDUC_M_MYR|Sikkim|9.4#
+2020|ED_EDUC_M_MYR|Tripura|7.9#
+2020|ED_EDUC_M_MYR|Goa|11.2#
+2020|ED_EDUC_M_MYR|Gujarat|8.7#
+2020|ED_EDUC_M_MYR|Maharashtra|9.9#
+2020|ED_EDUC_M_MYR|Andhra Pradesh including Telangana|9.2#
+2020|ED_EDUC_M_MYR|..Andhra Pradesh|8.7#
+2020|ED_EDUC_M_MYR|..Telangana|9.6#
+2020|ED_EDUC_M_MYR|Karnataka|9.4#
+2020|ED_EDUC_M_MYR|Kerala|10#
+2020|ED_EDUC_M_MYR|Tamil Nadu|9.7#
+2020|ED_EDUC_M_MYR|Andaman and Nicobar Islands|9.2#
+2020|ED_EDUC_M_MYR|Chandigarh|9.9#
+2020|ED_EDUC_M_MYR|Dadra and Nagar Haveli, Daman and Diu|9#
+2020|ED_EDUC_M_MYR|Lakshadweep|11.1#
+2020|ED_EDUC_M_MYR|Puducherry|11.8#
+2020|ED_LITR_W_LIT|New Delhi|83.7#
+2020|ED_LITR_W_LIT|Haryana|79.7#
+2020|ED_LITR_W_LIT|Himachal Pradesh|90.7#
+2020|ED_LITR_W_LIT|Jammu, Kashmir & Ladakh|74.3#
+2020|ED_LITR_W_LIT|..Jammu & Kashmir|74.3#
+2020|ED_LITR_W_LIT|..Ladakh|74.6#
+2020|ED_LITR_W_LIT|Punjab|79.4#
+2020|ED_LITR_W_LIT|Rajasthan|64.7#
+2020|ED_LITR_W_LIT|Madhya Pradesh, inc Chhattisgarh|67.4#
+2020|ED_LITR_W_LIT|..Madhya Pradesh|65.4#
+2020|ED_LITR_W_LIT|..Chhattisgarh|72.5#
+2020|ED_LITR_W_LIT|Uttar Pradesh, inc Uttarakhand|66.7#
+2020|ED_LITR_W_LIT|..Uttar Pradesh|66.1#
+2020|ED_LITR_W_LIT|..Uttarakhand|79.8#
+2020|ED_LITR_W_LIT|Bihar, inc Jharkhand|56.5#
+2020|ED_LITR_W_LIT|..Bihar|55#
+2020|ED_LITR_W_LIT|..Jharkhand|61.7#
+2020|ED_LITR_W_LIT|Odisha|69.5#
+2020|ED_LITR_W_LIT|West Bengal|72.9#
+2020|ED_LITR_W_LIT|Arunachal Pradesh|71.3#
+2020|ED_LITR_W_LIT|Assam|75.1#
+2020|ED_LITR_W_LIT|Manipur|85.3#
+2020|ED_LITR_W_LIT|Meghalaya|87.6#
+2020|ED_LITR_W_LIT|Mizoram|94#
+2020|ED_LITR_W_LIT|Nagaland|83.4#
+2020|ED_LITR_W_LIT|Sikkim|87.1#
+2020|ED_LITR_W_LIT|Tripura|78.3#
+2020|ED_LITR_W_LIT|Goa|92.2#
+2020|ED_LITR_W_LIT|Gujarat|73.4#
+2020|ED_LITR_W_LIT|Maharashtra|82.3#
+2020|ED_LITR_W_LIT|Andhra Pradesh including Telangana|66#
+2020|ED_LITR_W_LIT|..Andhra Pradesh|66.7#
+2020|ED_LITR_W_LIT|..Telangana|64.8#
+2020|ED_LITR_W_LIT|Karnataka|73.4#
+2020|ED_LITR_W_LIT|Kerala|97.4#
+2020|ED_LITR_W_LIT|Tamil Nadu|84#
+2020|ED_LITR_W_LIT|Andaman and Nicobar Islands|80.5#
+2020|ED_LITR_W_LIT|Chandigarh|78.7#
+2020|ED_LITR_W_LIT|Dadra and Nagar Haveli, Daman and Diu|75.6#
+2020|ED_LITR_W_LIT|Lakshadweep|95.2#
+2020|ED_LITR_W_LIT|Puducherry|89.7#
+2020|ED_LITR_M_LIT|New Delhi|90.2#
+2020|ED_LITR_M_LIT|Haryana|91.5#
+2020|ED_LITR_M_LIT|Himachal Pradesh|92.8#
+2020|ED_LITR_M_LIT|Jammu, Kashmir & Ladakh|90.2#
+2020|ED_LITR_M_LIT|..Jammu & Kashmir|90.2#
+2020|ED_LITR_M_LIT|..Ladakh|92.7#
+2020|ED_LITR_M_LIT|Punjab|86.8#
+2020|ED_LITR_M_LIT|Rajasthan|88.9#
+2020|ED_LITR_M_LIT|Madhya Pradesh, inc Chhattisgarh|81.7#
+2020|ED_LITR_M_LIT|..Madhya Pradesh|81.3#
+2020|ED_LITR_M_LIT|..Chhattisgarh|82.6#
+2020|ED_LITR_M_LIT|Uttar Pradesh, inc Uttarakhand|82.3#
+2020|ED_LITR_M_LIT|..Uttar Pradesh|82#
+2020|ED_LITR_M_LIT|..Uttarakhand|89.3#
+2020|ED_LITR_M_LIT|Bihar, inc Jharkhand|76.8#
+2020|ED_LITR_M_LIT|..Bihar|76.4#
+2020|ED_LITR_M_LIT|..Jharkhand|81.3#
+2020|ED_LITR_M_LIT|Odisha|84.6#
+2020|ED_LITR_M_LIT|West Bengal|80.2#
+2020|ED_LITR_M_LIT|Arunachal Pradesh|85.7#
+2020|ED_LITR_M_LIT|Assam|81.6#
+2020|ED_LITR_M_LIT|Manipur|93.3#
+2020|ED_LITR_M_LIT|Meghalaya|83.2#
+2020|ED_LITR_M_LIT|Mizoram|97#
+2020|ED_LITR_M_LIT|Nagaland|92.2#
+2020|ED_LITR_M_LIT|Sikkim|88.6#
+2020|ED_LITR_M_LIT|Tripura|83.6#
+2020|ED_LITR_M_LIT|Goa|94.3#
+2020|ED_LITR_M_LIT|Gujarat|87.3#
+2020|ED_LITR_M_LIT|Maharashtra|90.2#
+2020|ED_LITR_M_LIT|Andhra Pradesh including Telangana|78.7#
+2020|ED_LITR_M_LIT|..Andhra Pradesh|76.5#
+2020|ED_LITR_M_LIT|..Telangana|82#
+2020|ED_LITR_M_LIT|Karnataka|85.2#
+2020|ED_LITR_M_LIT|Kerala|97.1#
+2020|ED_LITR_M_LIT|Tamil Nadu|90.7#
+2020|ED_LITR_M_LIT|Andaman and Nicobar Islands|88.2#
+2020|ED_LITR_M_LIT|Chandigarh|90.2#
+2020|ED_LITR_M_LIT|Dadra and Nagar Haveli, Daman and Diu|92.5#
+2020|ED_LITR_M_LIT|Lakshadweep|98.6#
+2020|ED_LITR_M_LIT|Puducherry|93.8#
+2020|WS_TLET_H_IMP|New Delhi|94.4#
+2020|WS_TLET_H_IMP|Haryana|94.9#
+2020|WS_TLET_H_IMP|Himachal Pradesh|92.4#
+2020|WS_TLET_H_IMP|Jammu, Kashmir & Ladakh|78.4#
+2020|WS_TLET_H_IMP|..Jammu & Kashmir|79#
+2020|WS_TLET_H_IMP|..Ladakh|43.4#
+2020|WS_TLET_H_IMP|Punjab|95.7#
+2020|WS_TLET_H_IMP|Rajasthan|76.3#
+2020|WS_TLET_H_IMP|Madhya Pradesh, inc Chhattisgarh|74.3#
+2020|WS_TLET_H_IMP|..Madhya Pradesh|71.3#
+2020|WS_TLET_H_IMP|..Chhattisgarh|81.7#
+2020|WS_TLET_H_IMP|Uttar Pradesh, inc Uttarakhand|76.3#
+2020|WS_TLET_H_IMP|..Uttar Pradesh|75.3#
+2020|WS_TLET_H_IMP|..Uttarakhand|92.5#
+2020|WS_TLET_H_IMP|Bihar, inc Jharkhand|59.3#
+2020|WS_TLET_H_IMP|..Bihar|58.3#
+2020|WS_TLET_H_IMP|..Jharkhand|62.3#
+2020|WS_TLET_H_IMP|Odisha|65.1#
+2020|WS_TLET_H_IMP|West Bengal|83.4#
+2020|WS_TLET_H_IMP|Arunachal Pradesh|92#
+2020|WS_TLET_H_IMP|Assam|79.1#
+2020|WS_TLET_H_IMP|Manipur|94.4#
+2020|WS_TLET_H_IMP|Meghalaya|89.6#
+2020|WS_TLET_H_IMP|Mizoram|97.8#
+2020|WS_TLET_H_IMP|Nagaland|95.6#
+2020|WS_TLET_H_IMP|Sikkim|98#
+2020|WS_TLET_H_IMP|Tripura|88.5#
+2020|WS_TLET_H_IMP|Goa|94.9#
+2020|WS_TLET_H_IMP|Gujarat|77.8#
+2020|WS_TLET_H_IMP|Maharashtra|80#
+2020|WS_TLET_H_IMP|Andhra Pradesh including Telangana|83.2#
+2020|WS_TLET_H_IMP|..Andhra Pradesh|82.4#
+2020|WS_TLET_H_IMP|..Telangana|84.5#
+2020|WS_TLET_H_IMP|Karnataka|78.7#
+2020|WS_TLET_H_IMP|Kerala|99.1#
+2020|WS_TLET_H_IMP|Tamil Nadu|75.8#
+2020|WS_TLET_H_IMP|Andaman and Nicobar Islands|95.9#
+2020|WS_TLET_H_IMP|Chandigarh|96#
+2020|WS_TLET_H_IMP|Dadra and Nagar Haveli, Daman and Diu|86.3#
+2020|WS_TLET_H_IMP|Lakshadweep|99.9#
+2020|WS_TLET_H_IMP|Puducherry|88.9#
+2020|HC_ELEC_H_ELC|New Delhi|99.9#
+2020|HC_ELEC_H_ELC|Haryana|99.5#
+2020|HC_ELEC_H_ELC|Himachal Pradesh|99.4#
+2020|HC_ELEC_H_ELC|Jammu, Kashmir & Ladakh|99.3#
+2020|HC_ELEC_H_ELC|..Jammu & Kashmir|99.3#
+2020|HC_ELEC_H_ELC|..Ladakh|99.4#
+2020|HC_ELEC_H_ELC|Punjab|99.6#
+2020|HC_ELEC_H_ELC|Rajasthan|97.9#
+2020|HC_ELEC_H_ELC|Madhya Pradesh, inc Chhattisgarh|98.2#
+2020|HC_ELEC_H_ELC|..Madhya Pradesh|98.1#
+2020|HC_ELEC_H_ELC|..Chhattisgarh|98.5#
+2020|HC_ELEC_H_ELC|Uttar Pradesh, inc Uttarakhand|90.3#
+2020|HC_ELEC_H_ELC|..Uttar Pradesh|89.8#
+2020|HC_ELEC_H_ELC|..Uttarakhand|99.4#
+2020|HC_ELEC_H_ELC|Bihar, inc Jharkhand|95.2#
+2020|HC_ELEC_H_ELC|..Bihar|95.6#
+2020|HC_ELEC_H_ELC|..Jharkhand|93.8#
+2020|HC_ELEC_H_ELC|Odisha|96.3#
+2020|HC_ELEC_H_ELC|West Bengal|97#
+2020|HC_ELEC_H_ELC|Arunachal Pradesh|94.7#
+2020|HC_ELEC_H_ELC|Assam|92.7#
+2020|HC_ELEC_H_ELC|Manipur|97.8#
+2020|HC_ELEC_H_ELC|Meghalaya|92#
+2020|HC_ELEC_H_ELC|Mizoram|98#
+2020|HC_ELEC_H_ELC|Nagaland|98.6#
+2020|HC_ELEC_H_ELC|Sikkim|99.3#
+2020|HC_ELEC_H_ELC|Tripura|97.9#
+2020|HC_ELEC_H_ELC|Goa|100#
+2020|HC_ELEC_H_ELC|Gujarat|97.2#
+2020|HC_ELEC_H_ELC|Maharashtra|97.4#
+2020|HC_ELEC_H_ELC|Andhra Pradesh including Telangana|99.2#
+2020|HC_ELEC_H_ELC|..Andhra Pradesh|99.1#
+2020|HC_ELEC_H_ELC|..Telangana|99.3#
+2020|HC_ELEC_H_ELC|Karnataka|98.8#
+2020|HC_ELEC_H_ELC|Kerala|99.5#
+2020|HC_ELEC_H_ELC|Tamil Nadu|99#
+2020|HC_ELEC_H_ELC|Andaman and Nicobar Islands|97.5#
+2020|HC_ELEC_H_ELC|Chandigarh|99.7#
+2020|HC_ELEC_H_ELC|Dadra and Nagar Haveli, Daman and Diu|99.6#
+2020|HC_ELEC_H_ELC|Lakshadweep|99.7#
+2020|HC_ELEC_H_ELC|Puducherry|99.8#
+2020|HC_CKFL_H_CLN|New Delhi|98.9#
+2020|HC_CKFL_H_CLN|Haryana|59.5#
+2020|HC_CKFL_H_CLN|Himachal Pradesh|51.7#
+2020|HC_CKFL_H_CLN|Jammu, Kashmir & Ladakh|69.3#
+2020|HC_CKFL_H_CLN|..Jammu & Kashmir|69.2#
+2020|HC_CKFL_H_CLN|..Ladakh|76.3#
+2020|HC_CKFL_H_CLN|Punjab|76.7#
+2020|HC_CKFL_H_CLN|Rajasthan|41.4#
+2020|HC_CKFL_H_CLN|Madhya Pradesh, inc Chhattisgarh|38#
+2020|HC_CKFL_H_CLN|..Madhya Pradesh|40#
+2020|HC_CKFL_H_CLN|..Chhattisgarh|33#
+2020|HC_CKFL_H_CLN|Uttar Pradesh, inc Uttarakhand|50#
+2020|HC_CKFL_H_CLN|..Uttar Pradesh|49.5#
+2020|HC_CKFL_H_CLN|..Uttarakhand|59.2#
+2020|HC_CKFL_H_CLN|Bihar, inc Jharkhand|36.4#
+2020|HC_CKFL_H_CLN|..Bihar|37.8#
+2020|HC_CKFL_H_CLN|..Jharkhand|31.9#
+2020|HC_CKFL_H_CLN|Odisha|34.7#
+2020|HC_CKFL_H_CLN|West Bengal|40.2#
+2020|HC_CKFL_H_CLN|Arunachal Pradesh|53.2#
+2020|HC_CKFL_H_CLN|Assam|42.1#
+2020|HC_CKFL_H_CLN|Manipur|70.4#
+2020|HC_CKFL_H_CLN|Meghalaya|33.7#
+2020|HC_CKFL_H_CLN|Mizoram|83.8#
+2020|HC_CKFL_H_CLN|Nagaland|43#
+2020|HC_CKFL_H_CLN|Sikkim|78.4#
+2020|HC_CKFL_H_CLN|Tripura|45.3#
+2020|HC_CKFL_H_CLN|Goa|96.5#
+2020|HC_CKFL_H_CLN|Gujarat|66.9#
+2020|HC_CKFL_H_CLN|Maharashtra|79.7#
+2020|HC_CKFL_H_CLN|Andhra Pradesh including Telangana|86.8#
+2020|HC_CKFL_H_CLN|..Andhra Pradesh|83.6#
+2020|HC_CKFL_H_CLN|..Telangana|91.8#
+2020|HC_CKFL_H_CLN|Karnataka|79.7#
+2020|HC_CKFL_H_CLN|Kerala|72.1#
+2020|HC_CKFL_H_CLN|Tamil Nadu|82.9#
+2020|HC_CKFL_H_CLN|Andaman and Nicobar Islands|79.8#
+2020|HC_CKFL_H_CLN|Chandigarh|95.8#
+2020|HC_CKFL_H_CLN|Dadra and Nagar Haveli, Daman and Diu|79.9#
+2020|HC_CKFL_H_CLN|Lakshadweep|59.4#
+2020|HC_CKFL_H_CLN|Puducherry|92.3#
+2015|FE_FRTR_W_TFR|New Delhi|1.8#
+2015|FE_FRTR_W_TFR|Haryana|2.1#
+2015|FE_FRTR_W_TFR|Himachal Pradesh|1.9#
+2015|FE_FRTR_W_TFR|Jammu, Kashmir & Ladakh|2#
+2015|FE_FRTR_W_TFR|Punjab|1.6#
+2015|FE_FRTR_W_TFR|Rajasthan|2.4#
+2015|FE_FRTR_W_TFR|Madhya Pradesh, inc Chhattisgarh|2.3#
+2015|FE_FRTR_W_TFR|..Madhya Pradesh|2.3#
+2015|FE_FRTR_W_TFR|..Chhattisgarh|2.2#
+2015|FE_FRTR_W_TFR|Uttar Pradesh, inc Uttarakhand|2.7#
+2015|FE_FRTR_W_TFR|..Uttar Pradesh|2.7#
+2015|FE_FRTR_W_TFR|..Uttarakhand|2.1#
+2015|FE_FRTR_W_TFR|Bihar, inc Jharkhand|3.2#
+2015|FE_FRTR_W_TFR|..Bihar|3.4#
+2015|FE_FRTR_W_TFR|..Jharkhand|2.5#
+2015|FE_FRTR_W_TFR|Odisha|2#
+2015|FE_FRTR_W_TFR|West Bengal|1.8#
+2015|FE_FRTR_W_TFR|Arunachal Pradesh|2.1#
+2015|FE_FRTR_W_TFR|Assam|2.2#
+2015|FE_FRTR_W_TFR|Manipur|2.6#
+2015|FE_FRTR_W_TFR|Meghalaya|3#
+2015|FE_FRTR_W_TFR|Mizoram|2.3#
+2015|FE_FRTR_W_TFR|Nagaland|2.7#
+2015|FE_FRTR_W_TFR|Sikkim|1.2#
+2015|FE_FRTR_W_TFR|Tripura|1.7#
+2015|FE_FRTR_W_TFR|Goa|1.7#
+2015|FE_FRTR_W_TFR|Gujarat|2#
+2015|FE_FRTR_W_TFR|Maharashtra|1.9#
+2015|FE_FRTR_W_TFR|Andhra Pradesh including Telangana|1.8#
+2015|FE_FRTR_W_TFR|..Andhra Pradesh|1.8#
+2015|FE_FRTR_W_TFR|..Telangana|1.8#
+2015|FE_FRTR_W_TFR|Karnataka|1.8#
+2015|FE_FRTR_W_TFR|Kerala|1.6#
+2015|FE_FRTR_W_TFR|Tamil Nadu|1.7#
+2015|FE_FRTR_W_TFR|Andaman and Nicobar Islands|1.4#
+2015|FE_FRTR_W_TFR|Chandigarh|1.6#
+2015|FE_FRTR_W_TFR|Dadra and Nagar Haveli|2.3#
+2015|FE_FRTR_W_TFR|Daman and Diu|1.7#
+2015|FE_FRTR_W_TFR|Lakshadweep|1.8#
+2015|FE_FRTR_W_TFR|Puducherry|1.7#
+2015|MA_MBAY_W_B18|New Delhi|14#
+2015|MA_MBAY_W_B18|Haryana|18.5#
+2015|MA_MBAY_W_B18|Himachal Pradesh|8.6#
+2015|MA_MBAY_W_B18|Jammu, Kashmir & Ladakh|8.4#
+2015|MA_MBAY_W_B18|Punjab|7.3#
+2015|MA_MBAY_W_B18|Rajasthan|29.8#
+2015|MA_MBAY_W_B18|Madhya Pradesh, inc Chhattisgarh|27.4#
+2015|MA_MBAY_W_B18|..Madhya Pradesh|30.1#
+2015|MA_MBAY_W_B18|..Chhattisgarh|20.1#
+2015|MA_MBAY_W_B18|Uttar Pradesh, inc Uttarakhand|18.4#
+2015|MA_MBAY_W_B18|..Uttar Pradesh|18.6#
+2015|MA_MBAY_W_B18|..Uttarakhand|13.9#
+2015|MA_MBAY_W_B18|Bihar, inc Jharkhand|38.5#
+2015|MA_MBAY_W_B18|..Bihar|39#
+2015|MA_MBAY_W_B18|..Jharkhand|37#
+2015|MA_MBAY_W_B18|Odisha|21.1#
+2015|MA_MBAY_W_B18|West Bengal|40.9#
+2015|MA_MBAY_W_B18|Arunachal Pradesh|27.3#
+2015|MA_MBAY_W_B18|Assam|32.4#
+2015|MA_MBAY_W_B18|Manipur|13.1#
+2015|MA_MBAY_W_B18|Meghalaya|16.5#
+2015|MA_MBAY_W_B18|Mizoram|10.3#
+2015|MA_MBAY_W_B18|Nagaland|13.2#
+2015|MA_MBAY_W_B18|Sikkim|14.5#
+2015|MA_MBAY_W_B18|Tripura|32.3#
+2015|MA_MBAY_W_B18|Goa|9.8#
+2015|MA_MBAY_W_B18|Gujarat|22.6#
+2015|MA_MBAY_W_B18|Maharashtra|25#
+2015|MA_MBAY_W_B18|Andhra Pradesh including Telangana|29.5#
+2015|MA_MBAY_W_B18|..Andhra Pradesh|32.7#
+2015|MA_MBAY_W_B18|..Telangana|25.3#
+2015|MA_MBAY_W_B18|Karnataka|23.2#
+2015|MA_MBAY_W_B18|Kerala|7.7#
+2015|MA_MBAY_W_B18|Tamil Nadu|15.8#
+2015|MA_MBAY_W_B18|Andaman and Nicobar Islands|17.1#
+2015|MA_MBAY_W_B18|Chandigarh|11.9#
+2015|MA_MBAY_W_B18|Dadra and Nagar Haveli|29.6#
+2015|MA_MBAY_W_B18|Daman and Diu|22.5#
+2015|MA_MBAY_W_B18|Lakshadweep|1.9#
+2015|MA_MBAY_W_B18|Puducherry|10.7#
+2015|CM_ECMR_C_IMR|New Delhi|24#Ten years preceding the survey
+2015|CM_ECMR_C_IMR|Haryana|31#Ten years preceding the survey
+2015|CM_ECMR_C_IMR|Himachal Pradesh|34#Ten years preceding the survey
+2015|CM_ECMR_C_IMR|Jammu, Kashmir & Ladakh|32#Ten years preceding the survey
+2015|CM_ECMR_C_IMR|Punjab|30#Ten years preceding the survey
+2015|CM_ECMR_C_IMR|Rajasthan|43#Ten years preceding the survey
+2015|CM_ECMR_C_IMR|Madhya Pradesh, inc Chhattisgarh|55#Ten years preceding the survey
+2015|CM_ECMR_C_IMR|..Madhya Pradesh|53#Ten years preceding the survey
+2015|CM_ECMR_C_IMR|..Chhattisgarh|58#Ten years preceding the survey
+2015|CM_ECMR_C_IMR|Uttar Pradesh, inc Uttarakhand|63#Ten years preceding the survey
+2015|CM_ECMR_C_IMR|..Uttar Pradesh|64#Ten years preceding the survey
+2015|CM_ECMR_C_IMR|..Uttarakhand|42#Ten years preceding the survey
+2015|CM_ECMR_C_IMR|Bihar, inc Jharkhand|47#Ten years preceding the survey
+2015|CM_ECMR_C_IMR|..Bihar|48#Ten years preceding the survey
+2015|CM_ECMR_C_IMR|..Jharkhand|47#Ten years preceding the survey
+2015|CM_ECMR_C_IMR|Odisha|45#Ten years preceding the survey
+2015|CM_ECMR_C_IMR|West Bengal|31#Ten years preceding the survey
+2015|CM_ECMR_C_IMR|Arunachal Pradesh|23#Ten years preceding the survey
+2015|CM_ECMR_C_IMR|Assam|48#Ten years preceding the survey
+2015|CM_ECMR_C_IMR|Manipur|22#Ten years preceding the survey
+2015|CM_ECMR_C_IMR|Meghalaya|29#Ten years preceding the survey
+2015|CM_ECMR_C_IMR|Mizoram|45#Ten years preceding the survey
+2015|CM_ECMR_C_IMR|Nagaland|25#Ten years preceding the survey
+2015|CM_ECMR_C_IMR|Sikkim|23#Ten years preceding the survey
+2015|CM_ECMR_C_IMR|Tripura|25#Ten years preceding the survey
+2015|CM_ECMR_C_IMR|Goa|16#Ten years preceding the survey
+2015|CM_ECMR_C_IMR|Gujarat|36#Ten years preceding the survey
+2015|CM_ECMR_C_IMR|Maharashtra|24#Ten years preceding the survey
+2015|CM_ECMR_C_IMR|Andhra Pradesh including Telangana|41#Ten years preceding the survey
+2015|CM_ECMR_C_IMR|..Andhra Pradesh|43#Ten years preceding the survey
+2015|CM_ECMR_C_IMR|..Telangana|38#Ten years preceding the survey
+2015|CM_ECMR_C_IMR|Karnataka|27#Ten years preceding the survey
+2015|CM_ECMR_C_IMR|Kerala|7#Ten years preceding the survey
+2015|CM_ECMR_C_IMR|Tamil Nadu|20#Ten years preceding the survey
+2015|CM_ECMR_C_IMR|Andaman and Nicobar Islands|11#Ten years preceding the survey
+2015|CM_ECMR_C_IMR|Chandigarh|29#Ten years preceding the survey
+2015|CM_ECMR_C_IMR|Dadra and Nagar Haveli|30#Ten years preceding the survey
+2015|CM_ECMR_C_IMR|Daman and Diu|30#Ten years preceding the survey
+2015|CM_ECMR_C_IMR|Lakshadweep|21#Ten years preceding the survey
+2015|CM_ECMR_C_IMR|Puducherry|19#Ten years preceding the survey
+2015|CM_ECMR_C_U5M|New Delhi|31#Ten years preceding the survey
+2015|CM_ECMR_C_U5M|Haryana|39#Ten years preceding the survey
+2015|CM_ECMR_C_U5M|Himachal Pradesh|39#Ten years preceding the survey
+2015|CM_ECMR_C_U5M|Jammu, Kashmir & Ladakh|36#Ten years preceding the survey
+2015|CM_ECMR_C_U5M|Punjab|35#Ten years preceding the survey
+2015|CM_ECMR_C_U5M|Rajasthan|53#Ten years preceding the survey
+2015|CM_ECMR_C_U5M|Madhya Pradesh, inc Chhattisgarh|69#Ten years preceding the survey
+2015|CM_ECMR_C_U5M|..Madhya Pradesh|68#Ten years preceding the survey
+2015|CM_ECMR_C_U5M|..Chhattisgarh|70#Ten years preceding the survey
+2015|CM_ECMR_C_U5M|Uttar Pradesh, inc Uttarakhand|80#Ten years preceding the survey
+2015|CM_ECMR_C_U5M|..Uttar Pradesh|81#Ten years preceding the survey
+2015|CM_ECMR_C_U5M|..Uttarakhand|49#Ten years preceding the survey
+2015|CM_ECMR_C_U5M|Bihar, inc Jharkhand|59#Ten years preceding the survey
+2015|CM_ECMR_C_U5M|..Bihar|59#Ten years preceding the survey
+2015|CM_ECMR_C_U5M|..Jharkhand|57#Ten years preceding the survey
+2015|CM_ECMR_C_U5M|Odisha|56#Ten years preceding the survey
+2015|CM_ECMR_C_U5M|West Bengal|37#Ten years preceding the survey
+2015|CM_ECMR_C_U5M|Arunachal Pradesh|34#Ten years preceding the survey
+2015|CM_ECMR_C_U5M|Assam|58#Ten years preceding the survey
+2015|CM_ECMR_C_U5M|Manipur|28#Ten years preceding the survey
+2015|CM_ECMR_C_U5M|Meghalaya|41#Ten years preceding the survey
+2015|CM_ECMR_C_U5M|Mizoram|53#Ten years preceding the survey
+2015|CM_ECMR_C_U5M|Nagaland|35#Ten years preceding the survey
+2015|CM_ECMR_C_U5M|Sikkim|27#Ten years preceding the survey
+2015|CM_ECMR_C_U5M|Tripura|32#Ten years preceding the survey
+2015|CM_ECMR_C_U5M|Goa|17#Ten years preceding the survey
+2015|CM_ECMR_C_U5M|Gujarat|44#Ten years preceding the survey
+2015|CM_ECMR_C_U5M|Maharashtra|30#Ten years preceding the survey
+2015|CM_ECMR_C_U5M|Andhra Pradesh including Telangana|46#Ten years preceding the survey
+2015|CM_ECMR_C_U5M|..Andhra Pradesh|49#Ten years preceding the survey
+2015|CM_ECMR_C_U5M|..Telangana|43#Ten years preceding the survey
+2015|CM_ECMR_C_U5M|Karnataka|31#Ten years preceding the survey
+2015|CM_ECMR_C_U5M|Kerala|7#Ten years preceding the survey
+2015|CM_ECMR_C_U5M|Tamil Nadu|25#Ten years preceding the survey
+2015|CM_ECMR_C_U5M|Andaman and Nicobar Islands|13#Ten years preceding the survey
+2015|CM_ECMR_C_U5M|Chandigarh|29#Ten years preceding the survey
+2015|CM_ECMR_C_U5M|Dadra and Nagar Haveli|35#Ten years preceding the survey
+2015|CM_ECMR_C_U5M|Daman and Diu|32#Ten years preceding the survey
+2015|CM_ECMR_C_U5M|Lakshadweep|27#Ten years preceding the survey
+2015|CM_ECMR_C_U5M|Puducherry|23#Ten years preceding the survey
+2015|RH_DELP_C_DHF|New Delhi|90#Two years preceding the survey
+2015|RH_DELP_C_DHF|Haryana|84.4#Two years preceding the survey
+2015|RH_DELP_C_DHF|Himachal Pradesh|81.1#Two years preceding the survey
+2015|RH_DELP_C_DHF|Jammu, Kashmir & Ladakh|88.2#Two years preceding the survey
+2015|RH_DELP_C_DHF|Punjab|93.8#Two years preceding the survey
+2015|RH_DELP_C_DHF|Rajasthan|87.8#Two years preceding the survey
+2015|RH_DELP_C_DHF|Madhya Pradesh, inc Chhattisgarh|81.6#Two years preceding the survey
+2015|RH_DELP_C_DHF|..Madhya Pradesh|83.2#Two years preceding the survey
+2015|RH_DELP_C_DHF|..Chhattisgarh|77.1#Two years preceding the survey
+2015|RH_DELP_C_DHF|Uttar Pradesh, inc Uttarakhand|72.3#Two years preceding the survey
+2015|RH_DELP_C_DHF|..Uttar Pradesh|72.2#Two years preceding the survey
+2015|RH_DELP_C_DHF|..Uttarakhand|74.2#Two years preceding the survey
+2015|RH_DELP_C_DHF|Bihar, inc Jharkhand|68.1#Two years preceding the survey
+2015|RH_DELP_C_DHF|..Bihar|68.8#Two years preceding the survey
+2015|RH_DELP_C_DHF|..Jharkhand|65.2#Two years preceding the survey
+2015|RH_DELP_C_DHF|Odisha|87#Two years preceding the survey
+2015|RH_DELP_C_DHF|West Bengal|78.8#Two years preceding the survey
+2015|RH_DELP_C_DHF|Arunachal Pradesh|56.8#Two years preceding the survey
+2015|RH_DELP_C_DHF|Assam|73.5#Two years preceding the survey
+2015|RH_DELP_C_DHF|Manipur|72.3#Two years preceding the survey
+2015|RH_DELP_C_DHF|Meghalaya|52.9#Two years preceding the survey
+2015|RH_DELP_C_DHF|Mizoram|82.5#Two years preceding the survey
+2015|RH_DELP_C_DHF|Nagaland|36.7#Two years preceding the survey
+2015|RH_DELP_C_DHF|Sikkim|97.8#Two years preceding the survey
+2015|RH_DELP_C_DHF|Tripura|81.5#Two years preceding the survey
+2015|RH_DELP_C_DHF|Goa|98.7#Two years preceding the survey
+2015|RH_DELP_C_DHF|Gujarat|91.4#Two years preceding the survey
+2015|RH_DELP_C_DHF|Maharashtra|92.2#Two years preceding the survey
+2015|RH_DELP_C_DHF|Andhra Pradesh including Telangana|93.1#Two years preceding the survey
+2015|RH_DELP_C_DHF|..Andhra Pradesh|92.6#Two years preceding the survey
+2015|RH_DELP_C_DHF|..Telangana|93.7#Two years preceding the survey
+2015|RH_DELP_C_DHF|Karnataka|95.9#Two years preceding the survey
+2015|RH_DELP_C_DHF|Kerala|100#Two years preceding the survey
+2015|RH_DELP_C_DHF|Tamil Nadu|99.4#Two years preceding the survey
+2015|RH_DELP_C_DHF|Andaman and Nicobar Islands|97.2#Two years preceding the survey
+2015|RH_DELP_C_DHF|Chandigarh|97.1#Two years preceding the survey
+2015|RH_DELP_C_DHF|Dadra and Nagar Haveli|93.5#Two years preceding the survey
+2015|RH_DELP_C_DHF|Daman and Diu|96#Two years preceding the survey
+2015|RH_DELP_C_DHF|Lakshadweep|100#Two years preceding the survey
+2015|RH_DELP_C_DHF|Puducherry|100#Two years preceding the survey
+2015|CH_VACC_C_BAS|New Delhi|68.8#
+2015|CH_VACC_C_BAS|Haryana|62.2#
+2015|CH_VACC_C_BAS|Himachal Pradesh|69.5#
+2015|CH_VACC_C_BAS|Jammu, Kashmir & Ladakh|75.1#
+2015|CH_VACC_C_BAS|Punjab|89#
+2015|CH_VACC_C_BAS|Rajasthan|54.8#
+2015|CH_VACC_C_BAS|Madhya Pradesh, inc Chhattisgarh|59.2#
+2015|CH_VACC_C_BAS|..Madhya Pradesh|53.6#
+2015|CH_VACC_C_BAS|..Chhattisgarh|76.4#
+2015|CH_VACC_C_BAS|Uttar Pradesh, inc Uttarakhand|51.4#
+2015|CH_VACC_C_BAS|..Uttar Pradesh|51.1#
+2015|CH_VACC_C_BAS|..Uttarakhand|57.6#
+2015|CH_VACC_C_BAS|Bihar, inc Jharkhand|61.7#
+2015|CH_VACC_C_BAS|..Bihar|61.7#
+2015|CH_VACC_C_BAS|..Jharkhand|61.9#
+2015|CH_VACC_C_BAS|Odisha|78.6#
+2015|CH_VACC_C_BAS|West Bengal|84.4#
+2015|CH_VACC_C_BAS|Arunachal Pradesh|38.2#
+2015|CH_VACC_C_BAS|Assam|47.1#
+2015|CH_VACC_C_BAS|Manipur|65.8#
+2015|CH_VACC_C_BAS|Meghalaya|61.4#
+2015|CH_VACC_C_BAS|Mizoram|50.7#
+2015|CH_VACC_C_BAS|Nagaland|35.4#
+2015|CH_VACC_C_BAS|Sikkim|83#
+2015|CH_VACC_C_BAS|Tripura|54.5#
+2015|CH_VACC_C_BAS|Goa|88.4#
+2015|CH_VACC_C_BAS|Gujarat|50.4#
+2015|CH_VACC_C_BAS|Maharashtra|56.2#
+2015|CH_VACC_C_BAS|Andhra Pradesh including Telangana|66.3#
+2015|CH_VACC_C_BAS|..Andhra Pradesh|65.2#
+2015|CH_VACC_C_BAS|..Telangana|67.5#
+2015|CH_VACC_C_BAS|Karnataka|62.6#
+2015|CH_VACC_C_BAS|Kerala|82.1#
+2015|CH_VACC_C_BAS|Tamil Nadu|69.7#
+2015|CH_VACC_C_BAS|Andaman and Nicobar Islands|73.2#
+2015|CH_VACC_C_BAS|Chandigarh|79.5#
+2015|CH_VACC_C_BAS|Dadra and Nagar Haveli|43.2#
+2015|CH_VACC_C_BAS|Daman and Diu|66.3#
+2015|CH_VACC_C_BAS|Lakshadweep|89#
+2015|CH_VACC_C_BAS|Puducherry|91.2#
+2015|CN_NUTS_C_HA2|New Delhi|31.9#
+2015|CN_NUTS_C_HA2|Haryana|34#
+2015|CN_NUTS_C_HA2|Himachal Pradesh|26.3#
+2015|CN_NUTS_C_HA2|Jammu, Kashmir & Ladakh|27.4#
+2015|CN_NUTS_C_HA2|Punjab|25.7#
+2015|CN_NUTS_C_HA2|Rajasthan|39.1#
+2015|CN_NUTS_C_HA2|Madhya Pradesh, inc Chhattisgarh|40.8#
+2015|CN_NUTS_C_HA2|..Madhya Pradesh|42#
+2015|CN_NUTS_C_HA2|..Chhattisgarh|37.6#
+2015|CN_NUTS_C_HA2|Uttar Pradesh, inc Uttarakhand|45.7#
+2015|CN_NUTS_C_HA2|..Uttar Pradesh|46.2#
+2015|CN_NUTS_C_HA2|..Uttarakhand|33.5#
+2015|CN_NUTS_C_HA2|Bihar, inc Jharkhand|47.8#
+2015|CN_NUTS_C_HA2|..Bihar|48.3#
+2015|CN_NUTS_C_HA2|..Jharkhand|45.3#
+2015|CN_NUTS_C_HA2|Odisha|34.1#
+2015|CN_NUTS_C_HA2|West Bengal|32.5#
+2015|CN_NUTS_C_HA2|Arunachal Pradesh|29.3#
+2015|CN_NUTS_C_HA2|Assam|36.4#
+2015|CN_NUTS_C_HA2|Manipur|28.9#
+2015|CN_NUTS_C_HA2|Meghalaya|43.8#
+2015|CN_NUTS_C_HA2|Mizoram|28.1#
+2015|CN_NUTS_C_HA2|Nagaland|28.6#
+2015|CN_NUTS_C_HA2|Sikkim|29.6#
+2015|CN_NUTS_C_HA2|Tripura|24.3#
+2015|CN_NUTS_C_HA2|Goa|20.1#
+2015|CN_NUTS_C_HA2|Gujarat|38.5#
+2015|CN_NUTS_C_HA2|Maharashtra|34.4#
+2015|CN_NUTS_C_HA2|Andhra Pradesh including Telangana|29.9#
+2015|CN_NUTS_C_HA2|..Andhra Pradesh|31.4#
+2015|CN_NUTS_C_HA2|..Telangana|28#
+2015|CN_NUTS_C_HA2|Karnataka|36.2#
+2015|CN_NUTS_C_HA2|Kerala|19.7#
+2015|CN_NUTS_C_HA2|Tamil Nadu|27.1#
+2015|CN_NUTS_C_HA2|Andaman and Nicobar Islands|23.3#
+2015|CN_NUTS_C_HA2|Chandigarh|28.7#
+2015|CN_NUTS_C_HA2|Dadra and Nagar Haveli|41.7#
+2015|CN_NUTS_C_HA2|Daman and Diu|23.4#
+2015|CN_NUTS_C_HA2|Lakshadweep|26.8#
+2015|CN_NUTS_C_HA2|Puducherry|23.7#
+2015|CN_ANMC_C_ANY|New Delhi|59.7#
+2015|CN_ANMC_C_ANY|Haryana|71.7#
+2015|CN_ANMC_C_ANY|Himachal Pradesh|53.7#
+2015|CN_ANMC_C_ANY|Jammu, Kashmir & Ladakh|54.5#
+2015|CN_ANMC_C_ANY|Punjab|56.6#
+2015|CN_ANMC_C_ANY|Rajasthan|60.3#
+2015|CN_ANMC_C_ANY|Madhya Pradesh, inc Chhattisgarh|62#
+2015|CN_ANMC_C_ANY|..Madhya Pradesh|68.9#
+2015|CN_ANMC_C_ANY|..Chhattisgarh|41.6#
+2015|CN_ANMC_C_ANY|Uttar Pradesh, inc Uttarakhand|63#
+2015|CN_ANMC_C_ANY|..Uttar Pradesh|63.2#
+2015|CN_ANMC_C_ANY|..Uttarakhand|59.8#
+2015|CN_ANMC_C_ANY|Bihar, inc Jharkhand|64.7#
+2015|CN_ANMC_C_ANY|..Bihar|63.5#
+2015|CN_ANMC_C_ANY|..Jharkhand|69.9#
+2015|CN_ANMC_C_ANY|Odisha|44.6#
+2015|CN_ANMC_C_ANY|West Bengal|54.2#
+2015|CN_ANMC_C_ANY|Arunachal Pradesh|54.2#
+2015|CN_ANMC_C_ANY|Assam|35.7#
+2015|CN_ANMC_C_ANY|Manipur|23.9#
+2015|CN_ANMC_C_ANY|Meghalaya|48#
+2015|CN_ANMC_C_ANY|Mizoram|19.3#
+2015|CN_ANMC_C_ANY|Nagaland|26.4#
+2015|CN_ANMC_C_ANY|Sikkim|55.1#
+2015|CN_ANMC_C_ANY|Tripura|48.3#
+2015|CN_ANMC_C_ANY|Goa|48.3#
+2015|CN_ANMC_C_ANY|Gujarat|62.6#
+2015|CN_ANMC_C_ANY|Maharashtra|53.8#
+2015|CN_ANMC_C_ANY|Andhra Pradesh including Telangana|59.5#
+2015|CN_ANMC_C_ANY|..Andhra Pradesh|58.6#
+2015|CN_ANMC_C_ANY|..Telangana|60.7#
+2015|CN_ANMC_C_ANY|Karnataka|60.9#
+2015|CN_ANMC_C_ANY|Kerala|35.7#
+2015|CN_ANMC_C_ANY|Tamil Nadu|50.7#
+2015|CN_ANMC_C_ANY|Andaman and Nicobar Islands|49#
+2015|CN_ANMC_C_ANY|Chandigarh|73.1#
+2015|CN_ANMC_C_ANY|Dadra and Nagar Haveli|84.6#
+2015|CN_ANMC_C_ANY|Daman and Diu|73.8#
+2015|CN_ANMC_C_ANY|Lakshadweep|53.6#
+2015|CN_ANMC_C_ANY|Puducherry|44.9#
+2015|AN_ANEM_W_ANY|New Delhi|54.3#
+2015|AN_ANEM_W_ANY|Haryana|62.7#
+2015|AN_ANEM_W_ANY|Himachal Pradesh|53.5#
+2015|AN_ANEM_W_ANY|Jammu, Kashmir & Ladakh|49.4#
+2015|AN_ANEM_W_ANY|Punjab|53.5#
+2015|AN_ANEM_W_ANY|Rajasthan|46.8#
+2015|AN_ANEM_W_ANY|Madhya Pradesh, inc Chhattisgarh|51#
+2015|AN_ANEM_W_ANY|..Madhya Pradesh|52.5#
+2015|AN_ANEM_W_ANY|..Chhattisgarh|47#
+2015|AN_ANEM_W_ANY|Uttar Pradesh, inc Uttarakhand|52#
+2015|AN_ANEM_W_ANY|..Uttar Pradesh|52.4#
+2015|AN_ANEM_W_ANY|..Uttarakhand|45.2#
+2015|AN_ANEM_W_ANY|Bihar, inc Jharkhand|61.4#
+2015|AN_ANEM_W_ANY|..Bihar|60.3#
+2015|AN_ANEM_W_ANY|..Jharkhand|65.2#
+2015|AN_ANEM_W_ANY|Odisha|51#
+2015|AN_ANEM_W_ANY|West Bengal|62.5#
+2015|AN_ANEM_W_ANY|Arunachal Pradesh|43.2#
+2015|AN_ANEM_W_ANY|Assam|46#
+2015|AN_ANEM_W_ANY|Manipur|26.4#
+2015|AN_ANEM_W_ANY|Meghalaya|56.2#
+2015|AN_ANEM_W_ANY|Mizoram|24.8#
+2015|AN_ANEM_W_ANY|Nagaland|27.9#
+2015|AN_ANEM_W_ANY|Sikkim|34.9#
+2015|AN_ANEM_W_ANY|Tripura|54.5#
+2015|AN_ANEM_W_ANY|Goa|31.3#
+2015|AN_ANEM_W_ANY|Gujarat|54.9#
+2015|AN_ANEM_W_ANY|Maharashtra|48#
+2015|AN_ANEM_W_ANY|Andhra Pradesh including Telangana|58.6#
+2015|AN_ANEM_W_ANY|..Andhra Pradesh|60#
+2015|AN_ANEM_W_ANY|..Telangana|56.6#
+2015|AN_ANEM_W_ANY|Karnataka|44.8#
+2015|AN_ANEM_W_ANY|Kerala|34.3#
+2015|AN_ANEM_W_ANY|Tamil Nadu|55#
+2015|AN_ANEM_W_ANY|Andaman and Nicobar Islands|65.7#
+2015|AN_ANEM_W_ANY|Chandigarh|75.9#
+2015|AN_ANEM_W_ANY|Dadra and Nagar Haveli|79.5#
+2015|AN_ANEM_W_ANY|Daman and Diu|58.9#
+2015|AN_ANEM_W_ANY|Lakshadweep|46#
+2015|AN_ANEM_W_ANY|Puducherry|52.4#
+2015|WE_OWNA_W_LAJ|New Delhi|9.6#
+2015|WE_OWNA_W_LAJ|Haryana|12.7#
+2015|WE_OWNA_W_LAJ|Himachal Pradesh|1.9#
+2015|WE_OWNA_W_LAJ|Jammu, Kashmir & Ladakh|5.7#
+2015|WE_OWNA_W_LAJ|Punjab|11.9#
+2015|WE_OWNA_W_LAJ|Rajasthan|9.8#
+2015|WE_OWNA_W_LAJ|Madhya Pradesh, inc Chhattisgarh|10.2#
+2015|WE_OWNA_W_LAJ|..Madhya Pradesh|11.5#
+2015|WE_OWNA_W_LAJ|..Chhattisgarh|6.7#
+2015|WE_OWNA_W_LAJ|Uttar Pradesh, inc Uttarakhand|12.7#
+2015|WE_OWNA_W_LAJ|..Uttar Pradesh|12.9#
+2015|WE_OWNA_W_LAJ|..Uttarakhand|7.9#
+2015|WE_OWNA_W_LAJ|Bihar, inc Jharkhand|19.1#
+2015|WE_OWNA_W_LAJ|..Bihar|18.9#
+2015|WE_OWNA_W_LAJ|..Jharkhand|19.7#
+2015|WE_OWNA_W_LAJ|Odisha|7.3#
+2015|WE_OWNA_W_LAJ|West Bengal|5.5#
+2015|WE_OWNA_W_LAJ|Arunachal Pradesh|11.7#
+2015|WE_OWNA_W_LAJ|Assam|15#
+2015|WE_OWNA_W_LAJ|Manipur|12.3#
+2015|WE_OWNA_W_LAJ|Meghalaya|16.8#
+2015|WE_OWNA_W_LAJ|Mizoram|4.2#
+2015|WE_OWNA_W_LAJ|Nagaland|10.2#
+2015|WE_OWNA_W_LAJ|Sikkim|2.4#
+2015|WE_OWNA_W_LAJ|Tripura|12.4#
+2015|WE_OWNA_W_LAJ|Goa|6.8#
+2015|WE_OWNA_W_LAJ|Gujarat|5.7#
+2015|WE_OWNA_W_LAJ|Maharashtra|8.7#
+2015|WE_OWNA_W_LAJ|Andhra Pradesh including Telangana|3.3#
+2015|WE_OWNA_W_LAJ|..Andhra Pradesh|3.5#
+2015|WE_OWNA_W_LAJ|..Telangana|3.1#
+2015|WE_OWNA_W_LAJ|Karnataka|8#
+2015|WE_OWNA_W_LAJ|Kerala|4.1#
+2015|WE_OWNA_W_LAJ|Tamil Nadu|3.7#
+2015|WE_OWNA_W_LAJ|Andaman and Nicobar Islands|2.9#
+2015|WE_OWNA_W_LAJ|Chandigarh|6.2#
+2015|WE_OWNA_W_LAJ|Dadra and Nagar Haveli|11.5#
+2015|WE_OWNA_W_LAJ|Daman and Diu|5.4#
+2015|WE_OWNA_W_LAJ|Lakshadweep|3.7#
+2015|WE_OWNA_W_LAJ|Puducherry|3.9#
+2015|WE_OWNA_M_LAJ|New Delhi|15.7#
+2015|WE_OWNA_M_LAJ|Haryana|12.5#
+2015|WE_OWNA_M_LAJ|Himachal Pradesh|4.9#
+2015|WE_OWNA_M_LAJ|Jammu, Kashmir & Ladakh|8.2#
+2015|WE_OWNA_M_LAJ|Punjab|8.8#
+2015|WE_OWNA_M_LAJ|Rajasthan|11.2#
+2015|WE_OWNA_M_LAJ|Madhya Pradesh, inc Chhattisgarh|9.4#
+2015|WE_OWNA_M_LAJ|..Madhya Pradesh|11.1#
+2015|WE_OWNA_M_LAJ|..Chhattisgarh|4.7#
+2015|WE_OWNA_M_LAJ|Uttar Pradesh, inc Uttarakhand|11.6#
+2015|WE_OWNA_M_LAJ|..Uttar Pradesh|11.6#
+2015|WE_OWNA_M_LAJ|..Uttarakhand|10.1#
+2015|WE_OWNA_M_LAJ|Bihar, inc Jharkhand|16.2#
+2015|WE_OWNA_M_LAJ|..Bihar|13.6#
+2015|WE_OWNA_M_LAJ|..Jharkhand|23.3#
+2015|WE_OWNA_M_LAJ|Odisha|8.3#
+2015|WE_OWNA_M_LAJ|West Bengal|6.8#
+2015|WE_OWNA_M_LAJ|Arunachal Pradesh|22.3#
+2015|WE_OWNA_M_LAJ|Assam|16.6#
+2015|WE_OWNA_M_LAJ|Manipur|8.8#
+2015|WE_OWNA_M_LAJ|Meghalaya|12.5#
+2015|WE_OWNA_M_LAJ|Mizoram|4.4#
+2015|WE_OWNA_M_LAJ|Nagaland|12.4#
+2015|WE_OWNA_M_LAJ|Sikkim|46.9#
+2015|WE_OWNA_M_LAJ|Tripura|4#
+2015|WE_OWNA_M_LAJ|Goa|0.8#
+2015|WE_OWNA_M_LAJ|Gujarat|8.3#
+2015|WE_OWNA_M_LAJ|Maharashtra|7.2#
+2015|WE_OWNA_M_LAJ|Andhra Pradesh including Telangana|6.9#
+2015|WE_OWNA_M_LAJ|..Andhra Pradesh|7.8#
+2015|WE_OWNA_M_LAJ|..Telangana|5.6#
+2015|WE_OWNA_M_LAJ|Karnataka|19.1#
+2015|WE_OWNA_M_LAJ|Kerala|7.5#
+2015|WE_OWNA_M_LAJ|Tamil Nadu|18.9#
+2015|WE_OWNA_M_LAJ|Andaman and Nicobar Islands|22.4#
+2015|WE_OWNA_M_LAJ|Chandigarh|3#
+2015|WE_OWNA_M_LAJ|Dadra and Nagar Haveli|23.9#
+2015|WE_OWNA_M_LAJ|Daman and Diu|2.3#
+2015|WE_OWNA_M_LAJ|Lakshadweep|14.1#
+2015|WE_OWNA_M_LAJ|Puducherry|28.7#
+2015|DV_SPVL_W_POS|New Delhi|26.8#Ever-married
+2015|DV_SPVL_W_POS|Haryana|31.9#Ever-married
+2015|DV_SPVL_W_POS|Himachal Pradesh|5.7#Ever-married
+2015|DV_SPVL_W_POS|Jammu, Kashmir & Ladakh|9.3#Ever-married
+2015|DV_SPVL_W_POS|Punjab|20.1#Ever-married
+2015|DV_SPVL_W_POS|Rajasthan|24.9#Ever-married
+2015|DV_SPVL_W_POS|Madhya Pradesh, inc Chhattisgarh|33.8#Ever-married
+2015|DV_SPVL_W_POS|..Madhya Pradesh|32.8#Ever-married
+2015|DV_SPVL_W_POS|..Chhattisgarh|36.4#Ever-married
+2015|DV_SPVL_W_POS|Uttar Pradesh, inc Uttarakhand|35.4#Ever-married
+2015|DV_SPVL_W_POS|..Uttar Pradesh|36.5#Ever-married
+2015|DV_SPVL_W_POS|..Uttarakhand|12.6#Ever-married
+2015|DV_SPVL_W_POS|Bihar, inc Jharkhand|41.1#Ever-married
+2015|DV_SPVL_W_POS|..Bihar|43.1#Ever-married
+2015|DV_SPVL_W_POS|..Jharkhand|34#Ever-married
+2015|DV_SPVL_W_POS|Odisha|35.2#Ever-married
+2015|DV_SPVL_W_POS|West Bengal|32.8#Ever-married
+2015|DV_SPVL_W_POS|Arunachal Pradesh|30.6#Ever-married
+2015|DV_SPVL_W_POS|Assam|24.4#Ever-married
+2015|DV_SPVL_W_POS|Manipur|53.1#Ever-married
+2015|DV_SPVL_W_POS|Meghalaya|28.3#Ever-married
+2015|DV_SPVL_W_POS|Mizoram|15.2#Ever-married
+2015|DV_SPVL_W_POS|Nagaland|12.8#Ever-married
+2015|DV_SPVL_W_POS|Sikkim|2.2#Ever-married
+2015|DV_SPVL_W_POS|Tripura|27.9#Ever-married
+2015|DV_SPVL_W_POS|Goa|12.9#Ever-married
+2015|DV_SPVL_W_POS|Gujarat|19.9#Ever-married
+2015|DV_SPVL_W_POS|Maharashtra|21.1#Ever-married
+2015|DV_SPVL_W_POS|Andhra Pradesh including Telangana|43#Ever-married
+2015|DV_SPVL_W_POS|..Andhra Pradesh|43#Ever-married
+2015|DV_SPVL_W_POS|..Telangana|43#Ever-married
+2015|DV_SPVL_W_POS|Karnataka|20.5#Ever-married
+2015|DV_SPVL_W_POS|Kerala|14.3#Ever-married
+2015|DV_SPVL_W_POS|Tamil Nadu|40.6#Ever-married
+2015|DV_SPVL_W_POS|Andaman and Nicobar Islands|17.9#Ever-married
+2015|DV_SPVL_W_POS|Chandigarh|22.5#Ever-married
+2015|DV_SPVL_W_POS|Dadra and Nagar Haveli|31.3#Ever-married
+2015|DV_SPVL_W_POS|Daman and Diu|26.6#Ever-married
+2015|DV_SPVL_W_POS|Lakshadweep|8.9#Ever-married
+2015|DV_SPVL_W_POS|Puducherry|34.5#Ever-married
+2015|ED_NARS_B_BTH|New Delhi|82.1#
+2015|ED_NARS_B_BTH|Haryana|79.1#
+2015|ED_NARS_B_BTH|Himachal Pradesh|87.8#
+2015|ED_NARS_B_BTH|Jammu, Kashmir & Ladakh|77.3#
+2015|ED_NARS_B_BTH|Punjab|81.2#
+2015|ED_NARS_B_BTH|Rajasthan|67.3#
+2015|ED_NARS_B_BTH|Madhya Pradesh, inc Chhattisgarh|71#
+2015|ED_NARS_B_BTH|..Madhya Pradesh|69.1#
+2015|ED_NARS_B_BTH|..Chhattisgarh|76.8#
+2015|ED_NARS_B_BTH|Uttar Pradesh, inc Uttarakhand|60.6#
+2015|ED_NARS_B_BTH|..Uttar Pradesh|59.8#
+2015|ED_NARS_B_BTH|..Uttarakhand|75.6#
+2015|ED_NARS_B_BTH|Bihar, inc Jharkhand|64.8#
+2015|ED_NARS_B_BTH|..Bihar|63.7#
+2015|ED_NARS_B_BTH|..Jharkhand|68.5#
+2015|ED_NARS_B_BTH|Odisha|71.1#
+2015|ED_NARS_B_BTH|West Bengal|74.2#
+2015|ED_NARS_B_BTH|Arunachal Pradesh|72.7#
+2015|ED_NARS_B_BTH|Assam|67.7#
+2015|ED_NARS_B_BTH|Manipur|76.4#
+2015|ED_NARS_B_BTH|Meghalaya|61.3#
+2015|ED_NARS_B_BTH|Mizoram|77.4#
+2015|ED_NARS_B_BTH|Nagaland|70.2#
+2015|ED_NARS_B_BTH|Sikkim|81.3#
+2015|ED_NARS_B_BTH|Tripura|82.4#
+2015|ED_NARS_B_BTH|Goa|89.1#
+2015|ED_NARS_B_BTH|Gujarat|70.5#
+2015|ED_NARS_B_BTH|Maharashtra|81.4#
+2015|ED_NARS_B_BTH|Andhra Pradesh including Telangana|76.6#
+2015|ED_NARS_B_BTH|..Andhra Pradesh|77.5#
+2015|ED_NARS_B_BTH|..Telangana|75.4#
+2015|ED_NARS_B_BTH|Karnataka|79.7#
+2015|ED_NARS_B_BTH|Kerala|92.1#
+2015|ED_NARS_B_BTH|Tamil Nadu|84.9#
+2015|ED_NARS_B_BTH|Andaman and Nicobar Islands|88.6#
+2015|ED_NARS_B_BTH|Chandigarh|86.6#
+2015|ED_NARS_B_BTH|Dadra and Nagar Haveli|79.1#
+2015|ED_NARS_B_BTH|Daman and Diu|75.7#
+2015|ED_NARS_B_BTH|Lakshadweep|93.3#
+2015|ED_NARS_B_BTH|Puducherry|86.1#
+2015|ED_EDUC_W_SEH|New Delhi|73.6#
+2015|ED_EDUC_W_SEH|Haryana|66.3#
+2015|ED_EDUC_W_SEH|Himachal Pradesh|78.4#
+2015|ED_EDUC_W_SEH|Jammu, Kashmir & Ladakh|65.3#
+2015|ED_EDUC_W_SEH|Punjab|73#
+2015|ED_EDUC_W_SEH|Rajasthan|45.9#
+2015|ED_EDUC_W_SEH|Madhya Pradesh, inc Chhattisgarh|52.2#
+2015|ED_EDUC_W_SEH|..Madhya Pradesh|50.6#
+2015|ED_EDUC_W_SEH|..Chhattisgarh|56.2#
+2015|ED_EDUC_W_SEH|Uttar Pradesh, inc Uttarakhand|53.3#
+2015|ED_EDUC_W_SEH|..Uttar Pradesh|52.6#
+2015|ED_EDUC_W_SEH|..Uttarakhand|66.4#
+2015|ED_EDUC_W_SEH|Bihar, inc Jharkhand|44.3#
+2015|ED_EDUC_W_SEH|..Bihar|42#
+2015|ED_EDUC_W_SEH|..Jharkhand|51.7#
+2015|ED_EDUC_W_SEH|Odisha|57.6#
+2015|ED_EDUC_W_SEH|West Bengal|59.5#
+2015|ED_EDUC_W_SEH|Arunachal Pradesh|56.6#
+2015|ED_EDUC_W_SEH|Assam|63.3#
+2015|ED_EDUC_W_SEH|Manipur|79#
+2015|ED_EDUC_W_SEH|Meghalaya|64#
+2015|ED_EDUC_W_SEH|Mizoram|81.2#
+2015|ED_EDUC_W_SEH|Nagaland|72.3#
+2015|ED_EDUC_W_SEH|Sikkim|72#
+2015|ED_EDUC_W_SEH|Tripura|67.4#
+2015|ED_EDUC_W_SEH|Goa|83.3#
+2015|ED_EDUC_W_SEH|Gujarat|64.4#
+2015|ED_EDUC_W_SEH|Maharashtra|73#
+2015|ED_EDUC_W_SEH|Andhra Pradesh including Telangana|55.2#
+2015|ED_EDUC_W_SEH|..Andhra Pradesh|52.3#
+2015|ED_EDUC_W_SEH|..Telangana|59.2#
+2015|ED_EDUC_W_SEH|Karnataka|65.7#
+2015|ED_EDUC_W_SEH|Kerala|95.4#
+2015|ED_EDUC_W_SEH|Tamil Nadu|72.9#
+2015|ED_EDUC_W_SEH|Andaman and Nicobar Islands|78.6#
+2015|ED_EDUC_W_SEH|Chandigarh|78.2#
+2015|ED_EDUC_W_SEH|Dadra and Nagar Haveli|58.8#
+2015|ED_EDUC_W_SEH|Daman and Diu|75.9#
+2015|ED_EDUC_W_SEH|Lakshadweep|87.9#
+2015|ED_EDUC_W_SEH|Puducherry|80.6#
+2015|ED_EDUC_W_MYR|New Delhi|9.3#
+2015|ED_EDUC_W_MYR|Haryana|8.1#
+2015|ED_EDUC_W_MYR|Himachal Pradesh|9.5#
+2015|ED_EDUC_W_MYR|Jammu, Kashmir & Ladakh|8.2#
+2015|ED_EDUC_W_MYR|Punjab|9.3#
+2015|ED_EDUC_W_MYR|Rajasthan|4.6#
+2015|ED_EDUC_W_MYR|Madhya Pradesh, inc Chhattisgarh|6#
+2015|ED_EDUC_W_MYR|..Madhya Pradesh|5.3#
+2015|ED_EDUC_W_MYR|..Chhattisgarh|6.9#
+2015|ED_EDUC_W_MYR|Uttar Pradesh, inc Uttarakhand|7#
+2015|ED_EDUC_W_MYR|..Uttar Pradesh|6.7#
+2015|ED_EDUC_W_MYR|..Uttarakhand|8.2#
+2015|ED_EDUC_W_MYR|Bihar, inc Jharkhand|3.6#
+2015|ED_EDUC_W_MYR|..Bihar|2.2#
+2015|ED_EDUC_W_MYR|..Jharkhand|5.7#
+2015|ED_EDUC_W_MYR|Odisha|6.6#
+2015|ED_EDUC_W_MYR|West Bengal|6.7#
+2015|ED_EDUC_W_MYR|Arunachal Pradesh|6.8#
+2015|ED_EDUC_W_MYR|Assam|7.5#
+2015|ED_EDUC_W_MYR|Manipur|8.8#
+2015|ED_EDUC_W_MYR|Meghalaya|7.3#
+2015|ED_EDUC_W_MYR|Mizoram|8.4#
+2015|ED_EDUC_W_MYR|Nagaland|7.8#
+2015|ED_EDUC_W_MYR|Sikkim|8#
+2015|ED_EDUC_W_MYR|Tripura|7.4#
+2015|ED_EDUC_W_MYR|Goa|9.4#
+2015|ED_EDUC_W_MYR|Gujarat|6.9#
+2015|ED_EDUC_W_MYR|Maharashtra|8.4#
+2015|ED_EDUC_W_MYR|Andhra Pradesh including Telangana|6.4#
+2015|ED_EDUC_W_MYR|..Andhra Pradesh|5.7#
+2015|ED_EDUC_W_MYR|..Telangana|7.3#
+2015|ED_EDUC_W_MYR|Karnataka|8.2#
+2015|ED_EDUC_W_MYR|Kerala|10.6#
+2015|ED_EDUC_W_MYR|Tamil Nadu|9.1#
+2015|ED_EDUC_W_MYR|Andaman and Nicobar Islands|8.9#
+2015|ED_EDUC_W_MYR|Chandigarh|9.8#
+2015|ED_EDUC_W_MYR|Dadra and Nagar Haveli|7.4#
+2015|ED_EDUC_W_MYR|Daman and Diu|8.9#
+2015|ED_EDUC_W_MYR|Lakshadweep|9.4#
+2015|ED_EDUC_W_MYR|Puducherry|9.6#
+2015|ED_EDUC_M_SEH|New Delhi|84#
+2015|ED_EDUC_M_SEH|Haryana|83.4#
+2015|ED_EDUC_M_SEH|Himachal Pradesh|90.8#
+2015|ED_EDUC_M_SEH|Jammu, Kashmir & Ladakh|83#
+2015|ED_EDUC_M_SEH|Punjab|80.9#
+2015|ED_EDUC_M_SEH|Rajasthan|75.8#
+2015|ED_EDUC_M_SEH|Madhya Pradesh, inc Chhattisgarh|70.6#
+2015|ED_EDUC_M_SEH|..Madhya Pradesh|69.5#
+2015|ED_EDUC_M_SEH|..Chhattisgarh|73.7#
+2015|ED_EDUC_M_SEH|Uttar Pradesh, inc Uttarakhand|72.5#
+2015|ED_EDUC_M_SEH|..Uttar Pradesh|72#
+2015|ED_EDUC_M_SEH|..Uttarakhand|81.7#
+2015|ED_EDUC_M_SEH|Bihar, inc Jharkhand|67.9#
+2015|ED_EDUC_M_SEH|..Bihar|67#
+2015|ED_EDUC_M_SEH|..Jharkhand|70.5#
+2015|ED_EDUC_M_SEH|Odisha|72.6#
+2015|ED_EDUC_M_SEH|West Bengal|66.1#
+2015|ED_EDUC_M_SEH|Arunachal Pradesh|72.2#
+2015|ED_EDUC_M_SEH|Assam|69.7#
+2015|ED_EDUC_M_SEH|Manipur|89#
+2015|ED_EDUC_M_SEH|Meghalaya|60.8#
+2015|ED_EDUC_M_SEH|Mizoram|87.4#
+2015|ED_EDUC_M_SEH|Nagaland|75.2#
+2015|ED_EDUC_M_SEH|Sikkim|75.7#
+2015|ED_EDUC_M_SEH|Tripura|77.8#
+2015|ED_EDUC_M_SEH|Goa|90.1#
+2015|ED_EDUC_M_SEH|Gujarat|80.6#
+2015|ED_EDUC_M_SEH|Maharashtra|84.6#
+2015|ED_EDUC_M_SEH|Andhra Pradesh including Telangana|71.9#
+2015|ED_EDUC_M_SEH|..Andhra Pradesh|70.3#
+2015|ED_EDUC_M_SEH|..Telangana|74#
+2015|ED_EDUC_M_SEH|Karnataka|76.7#
+2015|ED_EDUC_M_SEH|Kerala|95#
+2015|ED_EDUC_M_SEH|Tamil Nadu|82.1#
+2015|ED_EDUC_M_SEH|Andaman and Nicobar Islands|79.2#
+2015|ED_EDUC_M_SEH|Chandigarh|85.7#
+2015|ED_EDUC_M_SEH|Dadra and Nagar Haveli|74.5#
+2015|ED_EDUC_M_SEH|Daman and Diu|83.1#
+2015|ED_EDUC_M_SEH|Lakshadweep|95.8#
+2015|ED_EDUC_M_SEH|Puducherry|89#
+2015|ED_EDUC_M_MYR|New Delhi|9.4#
+2015|ED_EDUC_M_MYR|Haryana|9.6#
+2015|ED_EDUC_M_MYR|Himachal Pradesh|10.1#
+2015|ED_EDUC_M_MYR|Jammu, Kashmir & Ladakh|9#
+2015|ED_EDUC_M_MYR|Punjab|9.5#
+2015|ED_EDUC_M_MYR|Rajasthan|8.4#
+2015|ED_EDUC_M_MYR|Madhya Pradesh, inc Chhattisgarh|7.8#
+2015|ED_EDUC_M_MYR|..Madhya Pradesh|7.8#
+2015|ED_EDUC_M_MYR|..Chhattisgarh|7.9#
+2015|ED_EDUC_M_MYR|Uttar Pradesh, inc Uttarakhand|8.4#
+2015|ED_EDUC_M_MYR|..Uttar Pradesh|8.3#
+2015|ED_EDUC_M_MYR|..Uttarakhand|9.3#
+2015|ED_EDUC_M_MYR|Bihar, inc Jharkhand|8.2#
+2015|ED_EDUC_M_MYR|..Bihar|8.2#
+2015|ED_EDUC_M_MYR|..Jharkhand|8.3#
+2015|ED_EDUC_M_MYR|Odisha|8.3#
+2015|ED_EDUC_M_MYR|West Bengal|7.4#
+2015|ED_EDUC_M_MYR|Arunachal Pradesh|8.5#
+2015|ED_EDUC_M_MYR|Assam|8.1#
+2015|ED_EDUC_M_MYR|Manipur|9.4#
+2015|ED_EDUC_M_MYR|Meghalaya|7.2#
+2015|ED_EDUC_M_MYR|Mizoram|8.6#
+2015|ED_EDUC_M_MYR|Nagaland|8.1#
+2015|ED_EDUC_M_MYR|Sikkim|8.3#
+2015|ED_EDUC_M_MYR|Tripura|8.2#
+2015|ED_EDUC_M_MYR|Goa|9.6#
+2015|ED_EDUC_M_MYR|Gujarat|8.6#
+2015|ED_EDUC_M_MYR|Maharashtra|9.3#
+2015|ED_EDUC_M_MYR|Andhra Pradesh including Telangana|9.2#
+2015|ED_EDUC_M_MYR|..Andhra Pradesh|9.1#
+2015|ED_EDUC_M_MYR|..Telangana|9.3#
+2015|ED_EDUC_M_MYR|Karnataka|9.3#
+2015|ED_EDUC_M_MYR|Kerala|10.2#
+2015|ED_EDUC_M_MYR|Tamil Nadu|9.5#
+2015|ED_EDUC_M_MYR|Andaman and Nicobar Islands|9.2#
+2015|ED_EDUC_M_MYR|Chandigarh|11.1#
+2015|ED_EDUC_M_MYR|Dadra and Nagar Haveli|9.2#
+2015|ED_EDUC_M_MYR|Daman and Diu|9.1#
+2015|ED_EDUC_M_MYR|Lakshadweep|9.9#
+2015|ED_EDUC_M_MYR|Puducherry|9.6#
+2015|ED_LITR_W_LIT|New Delhi|80.9#
+2015|ED_LITR_W_LIT|Haryana|75.4#
+2015|ED_LITR_W_LIT|Himachal Pradesh|88.2#
+2015|ED_LITR_W_LIT|Jammu, Kashmir & Ladakh|69#
+2015|ED_LITR_W_LIT|Punjab|81.4#
+2015|ED_LITR_W_LIT|Rajasthan|56.5#
+2015|ED_LITR_W_LIT|Madhya Pradesh, inc Chhattisgarh|61.3#
+2015|ED_LITR_W_LIT|..Madhya Pradesh|59.4#
+2015|ED_LITR_W_LIT|..Chhattisgarh|66.3#
+2015|ED_LITR_W_LIT|Uttar Pradesh, inc Uttarakhand|61.9#
+2015|ED_LITR_W_LIT|..Uttar Pradesh|61#
+2015|ED_LITR_W_LIT|..Uttarakhand|76.5#
+2015|ED_LITR_W_LIT|Bihar, inc Jharkhand|51.8#
+2015|ED_LITR_W_LIT|..Bihar|49.5#
+2015|ED_LITR_W_LIT|..Jharkhand|59#
+2015|ED_LITR_W_LIT|Odisha|67.4#
+2015|ED_LITR_W_LIT|West Bengal|70.9#
+2015|ED_LITR_W_LIT|Arunachal Pradesh|65.6#
+2015|ED_LITR_W_LIT|Assam|71.8#
+2015|ED_LITR_W_LIT|Manipur|85#
+2015|ED_LITR_W_LIT|Meghalaya|82.8#
+2015|ED_LITR_W_LIT|Mizoram|93.4#
+2015|ED_LITR_W_LIT|Nagaland|80.9#
+2015|ED_LITR_W_LIT|Sikkim|86.6#
+2015|ED_LITR_W_LIT|Tripura|80.4#
+2015|ED_LITR_W_LIT|Goa|89#
+2015|ED_LITR_W_LIT|Gujarat|72.9#
+2015|ED_LITR_W_LIT|Maharashtra|80.3#
+2015|ED_LITR_W_LIT|Andhra Pradesh including Telangana|64#
+2015|ED_LITR_W_LIT|..Andhra Pradesh|62.9#
+2015|ED_LITR_W_LIT|..Telangana|65.5#
+2015|ED_LITR_W_LIT|Karnataka|71.7#
+2015|ED_LITR_W_LIT|Kerala|97.9#
+2015|ED_LITR_W_LIT|Tamil Nadu|79.4#
+2015|ED_LITR_W_LIT|Andaman and Nicobar Islands|84.1#
+2015|ED_LITR_W_LIT|Chandigarh|83.2#
+2015|ED_LITR_W_LIT|Dadra and Nagar Haveli|62.5#
+2015|ED_LITR_W_LIT|Daman and Diu|83.1#
+2015|ED_LITR_W_LIT|Lakshadweep|95.6#
+2015|ED_LITR_W_LIT|Puducherry|85#
+2015|ED_LITR_M_LIT|New Delhi|89.3#
+2015|ED_LITR_M_LIT|Haryana|90.6#
+2015|ED_LITR_M_LIT|Himachal Pradesh|96.2#
+2015|ED_LITR_M_LIT|Jammu, Kashmir & Ladakh|87#
+2015|ED_LITR_M_LIT|Punjab|87.5#
+2015|ED_LITR_M_LIT|Rajasthan|85.4#
+2015|ED_LITR_M_LIT|Madhya Pradesh, inc Chhattisgarh|82.8#
+2015|ED_LITR_M_LIT|..Madhya Pradesh|81.8#
+2015|ED_LITR_M_LIT|..Chhattisgarh|85.7#
+2015|ED_LITR_M_LIT|Uttar Pradesh, inc Uttarakhand|82.9#
+2015|ED_LITR_M_LIT|..Uttar Pradesh|82.4#
+2015|ED_LITR_M_LIT|..Uttarakhand|90.7#
+2015|ED_LITR_M_LIT|Bihar, inc Jharkhand|78.3#
+2015|ED_LITR_M_LIT|..Bihar|77.8#
+2015|ED_LITR_M_LIT|..Jharkhand|79.7#
+2015|ED_LITR_M_LIT|Odisha|84.3#
+2015|ED_LITR_M_LIT|West Bengal|81.1#
+2015|ED_LITR_M_LIT|Arunachal Pradesh|84.5#
+2015|ED_LITR_M_LIT|Assam|82.8#
+2015|ED_LITR_M_LIT|Manipur|96#
+2015|ED_LITR_M_LIT|Meghalaya|84#
+2015|ED_LITR_M_LIT|Mizoram|98.1#
+2015|ED_LITR_M_LIT|Nagaland|85.6#
+2015|ED_LITR_M_LIT|Sikkim|91.5#
+2015|ED_LITR_M_LIT|Tripura|89.5#
+2015|ED_LITR_M_LIT|Goa|94.7#
+2015|ED_LITR_M_LIT|Gujarat|89.6#
+2015|ED_LITR_M_LIT|Maharashtra|92.8#
+2015|ED_LITR_M_LIT|Andhra Pradesh including Telangana|81.1#
+2015|ED_LITR_M_LIT|..Andhra Pradesh|79.4#
+2015|ED_LITR_M_LIT|..Telangana|83.4#
+2015|ED_LITR_M_LIT|Karnataka|85.1#
+2015|ED_LITR_M_LIT|Kerala|98.7#
+2015|ED_LITR_M_LIT|Tamil Nadu|89.1#
+2015|ED_LITR_M_LIT|Andaman and Nicobar Islands|88.5#
+2015|ED_LITR_M_LIT|Chandigarh|87.7#
+2015|ED_LITR_M_LIT|Dadra and Nagar Haveli|82.6#
+2015|ED_LITR_M_LIT|Daman and Diu|89.7#
+2015|ED_LITR_M_LIT|Lakshadweep|98.8#
+2015|ED_LITR_M_LIT|Puducherry|91.9#
+2015|WS_TLET_H_IMP|New Delhi|93.3#
+2015|WS_TLET_H_IMP|Haryana|88.3#
+2015|WS_TLET_H_IMP|Himachal Pradesh|84#
+2015|WS_TLET_H_IMP|Jammu, Kashmir & Ladakh|59.5#
+2015|WS_TLET_H_IMP|Punjab|90.8#
+2015|WS_TLET_H_IMP|Rajasthan|51.4#
+2015|WS_TLET_H_IMP|Madhya Pradesh, inc Chhattisgarh|40.7#
+2015|WS_TLET_H_IMP|..Madhya Pradesh|40.9#
+2015|WS_TLET_H_IMP|..Chhattisgarh|40.4#
+2015|WS_TLET_H_IMP|Uttar Pradesh, inc Uttarakhand|46.5#
+2015|WS_TLET_H_IMP|..Uttar Pradesh|44.3#
+2015|WS_TLET_H_IMP|..Uttarakhand|80.9#
+2015|WS_TLET_H_IMP|Bihar, inc Jharkhand|31.3#
+2015|WS_TLET_H_IMP|..Bihar|31.8#
+2015|WS_TLET_H_IMP|..Jharkhand|29.6#
+2015|WS_TLET_H_IMP|Odisha|33.8#
+2015|WS_TLET_H_IMP|West Bengal|71.2#
+2015|WS_TLET_H_IMP|Arunachal Pradesh|72#
+2015|WS_TLET_H_IMP|Assam|61.4#
+2015|WS_TLET_H_IMP|Manipur|83.2#
+2015|WS_TLET_H_IMP|Meghalaya|70#
+2015|WS_TLET_H_IMP|Mizoram|89.6#
+2015|WS_TLET_H_IMP|Nagaland|91.9#
+2015|WS_TLET_H_IMP|Sikkim|98.8#
+2015|WS_TLET_H_IMP|Tripura|85.4#
+2015|WS_TLET_H_IMP|Goa|86.4#
+2015|WS_TLET_H_IMP|Gujarat|69.4#
+2015|WS_TLET_H_IMP|Maharashtra|66.7#
+2015|WS_TLET_H_IMP|Andhra Pradesh including Telangana|60.4#
+2015|WS_TLET_H_IMP|..Andhra Pradesh|59.8#
+2015|WS_TLET_H_IMP|..Telangana|61.3#
+2015|WS_TLET_H_IMP|Karnataka|61.5#
+2015|WS_TLET_H_IMP|Kerala|99#
+2015|WS_TLET_H_IMP|Tamil Nadu|58.6#
+2015|WS_TLET_H_IMP|Andaman and Nicobar Islands|82#
+2015|WS_TLET_H_IMP|Chandigarh|94.4#
+2015|WS_TLET_H_IMP|Dadra and Nagar Haveli|58.8#
+2015|WS_TLET_H_IMP|Daman and Diu|92.2#
+2015|WS_TLET_H_IMP|Lakshadweep|100#
+2015|WS_TLET_H_IMP|Puducherry|69#
+2015|HC_ELEC_H_ELC|New Delhi|99.8#
+2015|HC_ELEC_H_ELC|Haryana|98.8#
+2015|HC_ELEC_H_ELC|Himachal Pradesh|99.5#
+2015|HC_ELEC_H_ELC|Jammu, Kashmir & Ladakh|97.4#
+2015|HC_ELEC_H_ELC|Punjab|99.6#
+2015|HC_ELEC_H_ELC|Rajasthan|91#
+2015|HC_ELEC_H_ELC|Madhya Pradesh, inc Chhattisgarh|91.4#
+2015|HC_ELEC_H_ELC|..Madhya Pradesh|89.9#
+2015|HC_ELEC_H_ELC|..Chhattisgarh|95.6#
+2015|HC_ELEC_H_ELC|Uttar Pradesh, inc Uttarakhand|72.4#
+2015|HC_ELEC_H_ELC|..Uttar Pradesh|70.9#
+2015|HC_ELEC_H_ELC|..Uttarakhand|97.5#
+2015|HC_ELEC_H_ELC|Bihar, inc Jharkhand|63.9#
+2015|HC_ELEC_H_ELC|..Bihar|58.6#
+2015|HC_ELEC_H_ELC|..Jharkhand|80.1#
+2015|HC_ELEC_H_ELC|Odisha|85.5#
+2015|HC_ELEC_H_ELC|West Bengal|93.7#
+2015|HC_ELEC_H_ELC|Arunachal Pradesh|88.7#
+2015|HC_ELEC_H_ELC|Assam|78.2#
+2015|HC_ELEC_H_ELC|Manipur|92.4#
+2015|HC_ELEC_H_ELC|Meghalaya|91.4#
+2015|HC_ELEC_H_ELC|Mizoram|95.9#
+2015|HC_ELEC_H_ELC|Nagaland|96.9#
+2015|HC_ELEC_H_ELC|Sikkim|99.4#
+2015|HC_ELEC_H_ELC|Tripura|92.7#
+2015|HC_ELEC_H_ELC|Goa|99.8#
+2015|HC_ELEC_H_ELC|Gujarat|96#
+2015|HC_ELEC_H_ELC|Maharashtra|92.5#
+2015|HC_ELEC_H_ELC|Andhra Pradesh including Telangana|98.6#
+2015|HC_ELEC_H_ELC|..Andhra Pradesh|98.8#
+2015|HC_ELEC_H_ELC|..Telangana|98.3#
+2015|HC_ELEC_H_ELC|Karnataka|97.8#
+2015|HC_ELEC_H_ELC|Kerala|99.2#
+2015|HC_ELEC_H_ELC|Tamil Nadu|98.8#
+2015|HC_ELEC_H_ELC|Andaman and Nicobar Islands|97#
+2015|HC_ELEC_H_ELC|Chandigarh|99.6#
+2015|HC_ELEC_H_ELC|Dadra and Nagar Haveli|97.4#
+2015|HC_ELEC_H_ELC|Daman and Diu|100#
+2015|HC_ELEC_H_ELC|Lakshadweep|99.9#
+2015|HC_ELEC_H_ELC|Puducherry|99.6#
+2015|HC_CKFL_H_CLN|New Delhi|97.9#
+2015|HC_CKFL_H_CLN|Haryana|52.2#
+2015|HC_CKFL_H_CLN|Himachal Pradesh|36.7#
+2015|HC_CKFL_H_CLN|Jammu, Kashmir & Ladakh|57.6#
+2015|HC_CKFL_H_CLN|Punjab|65.9#
+2015|HC_CKFL_H_CLN|Rajasthan|31.8#
+2015|HC_CKFL_H_CLN|Madhya Pradesh, inc Chhattisgarh|27.7#
+2015|HC_CKFL_H_CLN|..Madhya Pradesh|29.6#
+2015|HC_CKFL_H_CLN|..Chhattisgarh|22.8#
+2015|HC_CKFL_H_CLN|Uttar Pradesh, inc Uttarakhand|33.8#
+2015|HC_CKFL_H_CLN|..Uttar Pradesh|32.7#
+2015|HC_CKFL_H_CLN|..Uttarakhand|51#
+2015|HC_CKFL_H_CLN|Bihar, inc Jharkhand|18#
+2015|HC_CKFL_H_CLN|..Bihar|17.7#
+2015|HC_CKFL_H_CLN|..Jharkhand|18.9#
+2015|HC_CKFL_H_CLN|Odisha|19.2#
+2015|HC_CKFL_H_CLN|West Bengal|27.8#
+2015|HC_CKFL_H_CLN|Arunachal Pradesh|45#
+2015|HC_CKFL_H_CLN|Assam|25.1#
+2015|HC_CKFL_H_CLN|Manipur|42.1#
+2015|HC_CKFL_H_CLN|Meghalaya|21.8#
+2015|HC_CKFL_H_CLN|Mizoram|66.1#
+2015|HC_CKFL_H_CLN|Nagaland|32.8#
+2015|HC_CKFL_H_CLN|Sikkim|59.1#
+2015|HC_CKFL_H_CLN|Tripura|31.9#
+2015|HC_CKFL_H_CLN|Goa|84.1#
+2015|HC_CKFL_H_CLN|Gujarat|52.6#
+2015|HC_CKFL_H_CLN|Maharashtra|59.9#
+2015|HC_CKFL_H_CLN|Andhra Pradesh including Telangana|64.2#
+2015|HC_CKFL_H_CLN|..Andhra Pradesh|62#
+2015|HC_CKFL_H_CLN|..Telangana|67.3#
+2015|HC_CKFL_H_CLN|Karnataka|54.7#
+2015|HC_CKFL_H_CLN|Kerala|57.4#
+2015|HC_CKFL_H_CLN|Tamil Nadu|73#
+2015|HC_CKFL_H_CLN|Andaman and Nicobar Islands|63.5#
+2015|HC_CKFL_H_CLN|Chandigarh|93.8#
+2015|HC_CKFL_H_CLN|Dadra and Nagar Haveli|56.1#
+2015|HC_CKFL_H_CLN|Daman and Diu|73.6#
+2015|HC_CKFL_H_CLN|Lakshadweep|31.8#
+2015|HC_CKFL_H_CLN|Puducherry|84.8#
+2020|FE_FRTR_W_TFR|India|2#
+2020|MA_MBAY_W_B18|India|22.3#
+2020|CM_ECMR_C_IMR|India|35#Five years preceding the survey
+2020|CM_ECMR_C_U5M|India|42#Five years preceding the survey
+2020|RH_DELP_C_DHF|India|90.4#Two years preceding the survey
+2020|CH_VACC_C_BAS|India|6#
+2020|CN_NUTS_C_HA2|India|35.5#
+2020|CN_ANMC_C_ANY|India|68.1#
+2020|AN_ANEM_W_ANY|India|57#
+2020|WE_OWNA_W_LAJ|India|12.7#
+2020|WE_OWNA_M_LAJ|India|12.6#
+2020|CO_MOBB_W_BNK|India|78.6#
+2020|CO_MOBB_W_MOB|India|53.9#
+2020|DV_SPVL_W_POS|India|29.1#Ever-married
+2020|ED_NARS_B_BTH|India|71.5#
+2020|ED_EDUC_W_SEH|India|65.8#
+2020|ED_EDUC_W_MYR|India|8#
+2020|ED_EDUC_M_SEH|India|78#
+2020|ED_EDUC_M_MYR|India|9#
+2020|ED_LITR_W_LIT|India|71.5#
+2020|ED_LITR_M_LIT|India|84.4#
+2020|WS_TLET_H_IMP|India|77.7#
+2020|HC_ELEC_H_ELC|India|96.5#
+2020|HC_CKFL_H_CLN|India|58.6#
+2015|FE_FRTR_W_TFR|India|2.2#
+2015|MA_MBAY_W_B18|India|25.3#
+2015|CM_ECMR_C_IMR|India|41#Five years preceding the survey
+2015|CM_ECMR_C_U5M|India|50#Five years preceding the survey
+2015|RH_DELP_C_DHF|India|82.1#Two years preceding the survey
+2015|CH_VACC_C_BAS|India|62#
+2015|CN_NUTS_C_HA2|India|38.4#
+2015|CN_ANMC_C_ANY|India|58.5#
+2015|AN_ANEM_W_ANY|India|53.1#
+2015|WE_OWNA_W_LAJ|India|9.1#
+2015|WE_OWNA_M_LAJ|India|11.1#
+2015|DV_SPVL_W_POS|India|30.9#Ever-married
+2015|ED_NARS_B_BTH|India|71.5#
+2015|ED_EDUC_W_SEH|India|60.1#
+2015|ED_EDUC_W_MYR|India|7.3#
+2015|ED_EDUC_M_SEH|India|76.2#
+2015|ED_EDUC_M_MYR|India|8.7#
+2015|ED_LITR_W_LIT|India|68.4#
+2015|ED_LITR_M_LIT|India|85.7#
+2015|WS_TLET_H_IMP|India|57.7#
+2015|HC_ELEC_H_ELC|India|88.2#
+2015|HC_CKFL_H_CLN|India|43.8#

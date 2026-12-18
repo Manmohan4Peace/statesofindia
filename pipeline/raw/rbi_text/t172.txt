@@ -1,0 +1,1772 @@
+                TABLE 172: STATE-WISE COMPOSITION OF OUTSTANDING LIABILITIES - 2016
+                                                  (As at end-March)
+                                                                                                                    (₹ Crore)
+                                                                                                           Loans
+                                             Compensation               WMA Loans      Loans     Loans       from      Loans
+                                    Power
+State/Union Territory      SDLs                 and other      NSSF     from from       from      from    SBI and       from
+                                    Bonds
+                                                   bonds                 RBI   LIC       GIC   NABARD       Other      NCDC
+                                                                                                           Banks
+1                               2       3              4            5     6       7       8          9        10           11
+
+Andhra Pradesh            94,928         -          1,500     15,855      0     154      34      3,079         0           43
+
+Arunachal Pradesh          1,325         -              -         844   -400      0       0        317         0           25
+
+Assam                     13,674         -             0       9,962      0       0       3      1,162         0            0
+
+Bihar                     48,184     1,555            25      24,892      0      22       -1     5,197         0           75
+
+Chhattisgarh              14,553      870               -      6,090      0      20       3      2,529         0            8
+
+Goa                        6,589         -              -      2,909      0       9       0        579         0            1
+
+Gujarat                 1,15,158         -             2      49,817      0       0       0      8,447        25            0
+
+Haryana                   65,819    17,300              -     13,251      0       1       4      1,844        28         240
+
+Himachal Pradesh          16,860         -              -      7,651       0     98       1      1,931         0           81
+
+Jammu & Kashmir           20,146     2,140              -      4,549       0   1,674      3      1,919         0            0
+
+Jharkhand                 23,555     5,553            25      10,563      0       5       2      3,813         0           84
+
+Karnataka                 84,333         -             0      21,729       0    211      18      3,371         0         -118
+
+Kerala                    84,846         -             1      12,544       0   1,954    232      2,485         0         301
+
+Madhya Pradesh            56,140         -             1      20,181       0     63       6      6,673         1         188
+
+Maharashtra             1,76,494         -             3      75,699       0    507       -1     3,770         2         242
+
+Manipur                    3,301         -              -         814    185      6       0        165         0            6
+
+Meghalaya                  3,461         -              -         774      0      0       0        313         0            0
+
+Mizoram                    2,072         -              -         234    -18      -5      0        221         0           19
+
+Nagaland                   5,351         -              -         171    290     21      22        208         0            9
+
+Odisha                     8,128         -              -     11,645       0      2      12      6,671         0           21
+
+Punjab                    67,202     9,860              -     23,889       0      0       0      2,142       606            0
+
+Rajasthan                 75,193    37,350          7,846     20,038      0      31      39      7,624         0         159
+
+Sikkim                     2,300         -              -         219     0     103       0        216         0            3
+
+Tamil Nadu              1,47,950         -              -     24,926      0     616      47      6,947       116         240
+
+Telangana                 69,130         -              -     11,316      0     113      25      2,754         0           45
+
+Tripura                    3,248         -              -      1,487      0      66       1        823         0            7
+
+Uttar Pradesh           1,27,970    24,332         10,582     69,971      0       4       9      7,192         0           92
+
+Uttarakhand               15,754         -            42      10,388      0       1       5      2,920        36           17
+
+West Bengal             1,62,407         -             2      87,783      0       1       1         33         0           30
+
+NCT Delhi                       -        -              -     29,977       -       -       -          -         -            -
+
+Puducherry                 4,042         -              -         881      -       -       -          -         -           -
+
+All States and UTs      15,20,114   98,960         20,029    5,71,049     57   5,676     466     85,345      812        1,818
+                                                                                                                    (Continued)
+
+
+
+
+                                                            389
+          TABLE 172: STATE-WISE COMPOSITION OF OUTSTANDING LIABILITIES - 2016 (Concld.)
+                                                            (As at end-March)
+                                                                                                                                (₹ Crore)
+                              Loans       Loans                       Loans
+                                                           Total                Provident              Deposit
+                               from        from                         and                Reserve             Contigency    Outstanding
+State/Union Territory                                   Internal                    Fund                  and
+                               other      Banks                    Advances                 Funds                   Funds      Liabilities
+                                                           Debt                      etc.,           Advances
+                        Institutions     and Fls                 from Centre
+1                                12 13= (7 to 12) 14= (2 to 6)+13          15         16       17          18         19    20 = (14 to 19)
+
+Andhra Pradesh                  140        3,450        1,15,733     16,520         1,997      35       13,600        50          1,47,935
+
+Arunachal Pradesh                28          370           2,138          231       1,604     415        1,330         0             5,717
+
+Assam                             0        1,165          24,801      1,512         9,383    4,920       1,298        50            41,964
+
+Bihar                             8        5,301          79,957      8,869         8,792    1,435      17,372       350          1,16,775
+
+Chhattisgarh                      0        2,559          24,072      1,845         4,164    3,579       5,565        40            39,265
+
+Goa                              74          664          10,161      1,159         1,956     696        1,578       100            15,651
+
+Gujarat                         234        8,706        1,73,682      7,072         9,527   14,264      26,764       196          2,31,505
+
+Haryana                       1,171        3,288          99,658      2,212       12,206     3,163       6,415       200          1,23,854
+
+Himachal Pradesh                238        2,350          26,861      1,044       10,640      219        2,428         5            41,197
+
+Jammu & Kashmir                  99        3,695          30,530      1,262       17,517     1,544       4,252         1            55,106
+
+Jharkhand                       178        4,081          43,778      2,087         1,197     876        8,611       500            57,049
+
+Karnataka                         0        3,482        1,09,545     13,021       22,262    20,643      20,147        80          1,85,698
+
+Kerala                          142        5,113        1,02,503      7,230       47,639     2,012       2,787       100          1,62,271
+
+Madhya Pradesh                  135        7,066          83,388     13,670       13,682     8,132       8,341       500          1,27,714
+
+Maharashtra                     423        4,944        2,57,139       8,211      23,521     9,536      52,883       150          3,51,441
+
+Manipur                          10          187           4,487          396       1,464     386        1,414         0             8,147
+
+Meghalaya                        16          330           4,565          201       1,233     245        1,176       105             7,525
+
+Mizoram                         108          344           2,633          295       2,859     219        1,071         0             7,076
+
+Nagaland                        460          719           6,531          197        862      399         934          0             8,923
+
+Odisha                           40        6,746          26,519      7,222       18,261     5,829       7,110       277            65,218
+
+Punjab                          199        2,946        1,03,897      3,563       19,371     4,112       3,163        25          1,34,130
+
+Rajasthan                        10        7,863        1,48,290      8,242       35,514     1,501      15,814       500          2,09,861
+
+Sikkim                           17          339           2,858          131        748      441         159          1             4,338
+
+Tamil Nadu                      -76        7,890        1,80,765     13,392       16,970     6,598      10,660       131          2,28,516
+
+Telangana                       432        3,370          83,816          636       1,130     511        4,380        50            90,523
+
+Tripura                           1          898           5,633          294       3,355     625         437         10            10,354
+
+Uttar Pradesh                35,761       43,059        2,75,914     13,680       45,925    35,804      13,546       468          3,85,337
+
+Uttarakhand                       1        2,980          29,163          541       5,941    1,622       2,761       263            40,291
+
+West Bengal                   6,247        6,312        2,56,505     13,480       12,490     8,702      23,544        20          3,14,742
+
+NCT Delhi                          -           0          29,977      3,326             -        -           -          -           33,304
+
+Puducherry                      770          770           5,694          741        538      220         607          1             7,800
+
+All States and UTs           46,867     1,40,984       23,51,193    1,52,284     3,52,749 1,38,681    2,60,149      4,173       32,59,230
+
+
+
+
+                                                                    390
+          TABLE 172: STATE-WISE COMPOSITION OF OUTSTANDING LIABILITIES - 2017
+                                                    (As at end-March)
+                                                                                                                  (₹ Crore)
+                                                                                                             Loans
+                                                                                                              from
+                                               Compensation               WMA    Loans    Loans   Loans             Loans
+                                     Power                                                                      SBI
+State/Union Territory      SDLs                   and other      NSSF     from    from     from    from              from
+                                     Bonds                                                                     and
+                                                     bonds                 RBI      LIC     GIC NABARD              NCDC
+                                                                                                             Other
+                                                                                                             Banks
+1                               2         3              4            5     6        7       8          9       10       11
+
+Andhra Pradesh          1,58,429      8,256           1,500     14,721      0      129      29      3,376        0       49
+
+Arunachal Pradesh          1,612           -              -         931   -400       0      11        308        0     112
+
+Assam                     15,669           -             0       9,332      0        0       0      1,738        0        0
+
+Bihar                     64,989      2,332             25      23,179      0       22       -1     5,885        0     123
+
+Chhattisgarh              18,450        870               -      5,669      0       20       2      3,167        0        8
+
+Goa                        7,760           -              -      2,719      0        8       0        596        0        1
+
+Gujarat                 1,36,102           -             2      46,370      0        0       0    10,278        22        0
+
+Haryana                   81,178     25,950               -     12,304      0        0       3      1,947       28     226
+
+Himachal Pradesh          19,023      2,890               -      7,150       0      75       0      2,101        0       96
+
+Jammu & Kashmir           22,046      3,538               -      4,234     890   1,548       2      1,813        0        0
+
+Jharkhand                 28,280      5,553             25       9,830       0       5       2      4,640        0       96
+
+Karnataka               1,08,359           -             0      20,157       0     175      13      3,908        0    -123
+
+Kerala                    99,532           -             1      13,516       0   1,682     211      2,884        0     295
+
+Madhya Pradesh            70,691      7,360              1      21,446       0      53       5      8,226        1     213
+
+Maharashtra             2,11,883      4,960              3      70,645       0     353       -1     5,705        2     150
+
+Manipur                    3,779           -              -         761    102       6       0        259        0        6
+
+Meghalaya                  4,180        125               -         732      0       0       0        333        0        0
+
+Mizoram                    2,038           -              -         220    -18     -29       0        240        0       32
+
+Nagaland                   6,084           -              -         158      0      16      21        176        0        4
+
+Odisha                    15,093           -              -     10,813       0       1      10      8,505        0       15
+
+Punjab                    79,346     15,628               -     22,116     268       0       0      2,496    29,920       0
+
+Rajasthan                 89,518     59,722           7,850     18,486       0      27      35      8,377        0     189
+
+Sikkim                     2,874           -              -         211      0      94       0        202        0        3
+
+Tamil Nadu              1,82,942     22,815               -     23,192       0     548      40      8,049       84     204
+
+Telangana                 43,911      8,923               -     10,518       0      99      22      3,192        0     128
+
+Tripura                    4,001           -              -      1,374       0      51       1        853        0        6
+
+Uttar Pradesh           1,64,874     39,134          10,582     65,439       0       2       7      7,773        0       97
+
+Uttarakhand               20,832           -              -      9,710       0       1       5      3,444       36       22
+
+West Bengal             1,93,637           -             2      81,902       0       0       1         33        0       76
+
+NCT Delhi                       -         0              0      30,018       -        -       -          -        -        -
+
+Puducherry                 4,567           -              -         799      -        -       -          -        -       -
+
+All States and UTs      18,61,678   2,08,056         19,992    5,38,651    843    4,884     419   1,00,505   30,092   2,026
+                                                                                                                  (Continued)
+
+
+
+
+                                                              391
+          TABLE 172: STATE-WISE COMPOSITION OF OUTSTANDING LIABILITIES - 2017 (Concld.)
+                                                            (As at end-March)
+                                                                                                                                (₹ Crore)
+                              Loans       Loans                       Loans
+                                                           Total                Provident              Deposit
+                               from        from                         and                Reserve             Contigency    Outstanding
+State/Union Territory                                   Internal                    Fund                  and
+                               other      Banks                    Advances                 Funds                   Funds      Liabilities
+                                                           Debt                      etc.,           Advances
+                        Institutions     and Fls                 from Centre
+1                                12 13= (7 to 12) 14= (2 to 6)+13          15         16       17          18         19    20 = (14 to 19)
+
+Andhra Pradesh                   21        3,604        1,86,510     16,217       13,568     2,628      35,310        50          2,54,283
+
+Arunachal Pradesh                20          451           2,594          205       1,761     586         524          0             5,670
+
+Assam                             0        1,738          26,739      1,433       10,179     2,805       2,830        50            44,036
+
+Bihar                             8        6,037          96,562      9,627         8,891     723       22,917       350          1,39,069
+
+Chhattisgarh                      0        3,198          28,187      2,056         4,592    2,343       6,118       100            43,397
+
+Goa                              68          672          11,151      1,224         2,079     773        1,576       100            16,903
+
+Gujarat                           0       10,299        1,92,773      6,576       10,060     4,713      29,034       200          2,43,357
+
+Haryana                         979        3,183        1,22,615      2,156       13,321     4,707       6,413       200          1,49,412
+
+Himachal Pradesh                158        2,430          31,494      1,072        11,844     220        2,610         5            47,244
+
+Jammu & Kashmir                 276        3,638          34,345      1,172       19,363     1,875       5,214         1            61,969
+
+Jharkhand                       273        5,015          48,704      2,163         1,076    1,259      13,647       500            67,350
+
+Karnataka                         0        3,973        1,32,489     13,812       24,920    16,384      23,484        80          2,11,169
+
+Kerala                          155        5,227        1,18,276      7,610       60,571     2,174       2,892       100          1,91,623
+
+Madhya Pradesh                  158        8,656        1,08,154     13,920       14,493     7,217      11,781       500          1,56,066
+
+Maharashtra                     255        6,465        2,93,954      7,877       24,645     9,638      59,737       150          3,96,001
+
+Manipur                           8          279           4,921          368       1,513     513        1,515         0             8,831
+
+Meghalaya                         7          340           5,377          185       1,374      36        2,067       205             9,244
+
+Mizoram                         104          347           2,587          281       2,921       2         889          0             6,680
+
+Nagaland                        486          702           6,944          176        891      624         927          0             9,562
+
+Odisha                           87        8,618          34,524      7,455        20,118    1,760       7,728       400            71,984
+
+Punjab                          143       32,559        1,49,916      3,890       20,604     4,870       3,279        25          1,82,584
+
+Rajasthan                        68        8,695        1,84,271     11,124       38,894     1,623      19,061       500          2,55,472
+
+Sikkim                           15          313           3,398          124        831       94         240          1             4,689
+
+Tamil Nadu                      -86        8,839        2,37,788     14,327       19,325     1,342      10,688       150          2,83,620
+
+Telangana                       277        3,718          67,069      1,199         6,594     631        6,278        50            81,821
+
+Tripura                           1          913           6,288          266       3,751     745         791         10            11,852
+
+Uttar Pradesh                50,620       58,500        3,38,529     13,272       48,238    51,015      22,003       292          4,73,348
+
+Uttarakhand                       1        3,509          34,052          653       6,390     357        2,626       431            44,508
+
+West Bengal                   6,542        6,652        2,82,192     13,024       13,346      997       28,032        20          3,37,611
+
+NCT Delhi                         0            0          30,018      3,326            0        0           0           -           33,345
+
+Puducherry                      894          894           6,261          758        603       -64       8,299         1            15,857
+
+All States and UTs           61,538     1,99,465       28,28,684    1,57,547     4,06,757 1,22,590    3,38,510      4,470       38,58,559
+
+
+
+
+                                                                    392
+                TABLE 172: STATE-WISE COMPOSITION OF OUTSTANDING LIABILITIES - 2018
+                                                    (As at end-March)
+                                                                                                                   (₹ Crore)
+                                                                                                              Loans
+                                                                                                               from
+                                               Compensation               WMA     Loans    Loans   Loans             Loans
+                                     Power                                                                       SBI
+State/Union Territory      SDLs                   and other      NSSF     from     from     from    from              from
+                                     Bonds                                                                      and
+                                                     bonds                 RBI       LIC     GIC NABARD              NCDC
+                                                                                                              Other
+                                                                                                              Banks
+1                               2         3              4           5       6        7       8          9       10       11
+
+Andhra Pradesh          1,29,969      8,256           1,500     13,659     230      103      24      4,468         -      42
+
+Arunachal Pradesh          2,315           -              -      1,023      56         -     11        422         -    113
+
+Assam                     22,465           -             0       8,664        -       0       -1     2,165         -       -
+
+Bihar                     73,897      2,332               -     21,450        -      22       -1     6,705         -      94
+
+Chhattisgarh              26,550        870               -      5,331        -      20       2      3,859         -       8
+
+Goa                        9,160           -              -      2,540        -       6        -       620         -       1
+
+Gujarat                 1,51,887           -             2      42,919        -        -       -   11,818        19        -
+
+Haryana                   97,017     25,950               -     11,350        -       0       2      2,120       28     509
+
+Himachal Pradesh          21,574      2,891               -      6,635        -      51       0      2,251         -      75
+
+Jammu & Kashmir           26,020      3,538               -      3,835     301    1,416       1      1,844         -        -
+
+Jharkhand                 33,088      5,553               -      9,083        -       5       2      5,564        0       83
+
+Karnataka               1,25,707           -             0      18,584        -     139       8      4,270        0    -128
+
+Kerala                  1,15,735           -             1      14,557        -   1,413     190      3,021         -    413
+
+Madhya Pradesh            83,816      7,360              1      22,795        -      43       4      9,134        1     206
+
+Maharashtra             2,48,363      4,960              3      65,445        -     199       -1     7,244        2     685
+
+Manipur                    4,057           -              -         685    486        6        -       300        0        6
+
+Meghalaya                  5,099        125               -         688       -       0       0        374         -       0
+
+Mizoram                    2,315           -              -         204       -     -51       0        303         -      30
+
+Nagaland                   6,850           -              -         133       -      12      21        147         -      10
+
+Odisha                    23,531           -              -     10,022        -       1       8    10,925         0       11
+
+Punjab                    92,694     15,628               -     20,337     703        0        -     2,223    29,110      10
+
+Rajasthan               1,10,445     55,572           7,846     16,968        -      22      30      9,077         -    152
+
+Sikkim                     3,619           -              -         185       -      83       0        210         -       2
+
+Tamil Nadu              2,18,965     22,815               -     21,355        -     481      33      8,776       51     251
+
+Telangana               1,13,120      8,923               -      9,674        -      85      19      3,747         -    112
+
+Tripura                    5,138           -              -      1,309        -      36       1        910         -       5
+
+Uttar Pradesh           2,02,050     39,134          10,540     60,608        -       2       6      7,877         -      80
+
+Uttarakhand               26,662           -              -      9,838        -       1       5      3,724       36       17
+
+West Bengal             2,18,941           -             2      75,801        -        -      0         33         -      65
+
+NCT Delhi                       -          -              -           -       -        -       -          -        -        -
+
+Puducherry                 5,055           -              -           -       -        -       -          -        -       -
+
+All States and UTs      22,06,107   2,03,906         19,895    4,75,676   1,775    4,096     365   1,14,130   29,246   2,853
+                                                                                                                   (Continued)
+
+
+
+
+                                                              393
+          TABLE 172: STATE-WISE COMPOSITION OF OUTSTANDING LIABILITIES - 2018 (Concld.)
+                                                            (As at end-March)
+                                                                                                                                (₹ Crore)
+                              Loans       Loans                       Loans
+                                                           Total                Provident              Deposit
+                               from        from                         and                Reserve             Contigency    Outstanding
+State/Union Territory                                   Internal                    Fund                  and
+                               other      Banks                    Advances                 Funds                   Funds      Liabilities
+                                                           Debt                      etc.,           Advances
+                        Institutions     and Fls                 from Centre
+1                                12 13= (7 to 12) 14= (2 to 6)+13          15         16       17          18         19    20 = (14 to 19)
+
+Andhra Pradesh                  -22        4,615        1,58,230     16,169       13,509     1,487      39,889        50          2,29,334
+
+Arunachal Pradesh                13          560           3,953          179       2,002     724         110          0             6,969
+
+Assam                             0        2,164          33,294      1,366        11,207    4,739      -1,396       100            49,310
+
+Bihar                             8        6,827        1,04,506     10,208         8,811      26       33,080       350          1,56,981
+
+Chhattisgarh                      0        3,889          36,640      2,348         6,075    3,649       6,237       100            55,050
+
+Goa                              61          688          12,388      1,214         2,315     872        1,753       100            18,642
+
+Gujarat                           0       11,837        2,06,645      5,957       10,400    14,932      30,129       200          2,68,263
+
+Haryana                         833        3,493        1,37,810       2,111      14,548     5,527       7,066       200          1,67,262
+
+Himachal Pradesh                114        2,492          33,591      1,075       13,236      325        2,798         5            51,030
+
+Jammu & Kashmir                 465        3,726          37,419      1,088       20,919     2,175       6,286         1            67,887
+
+Jharkhand                       417        6,070          53,794      2,234         1,142    1,551      18,364       500            77,586
+
+Karnataka                         0        4,289        1,48,581     14,573       27,731    29,675      25,311        80          2,45,951
+
+Kerala                          170        5,208        1,35,501      7,480       67,778     2,483       3,158       100          2,16,499
+
+Madhya Pradesh                  181        9,569        1,23,542     14,744       14,331     5,928      14,093       500          1,73,137
+
+Maharashtra                      44        8,174        3,26,944      7,096       25,192     9,444      63,654       150          4,32,479
+
+Manipur                          15          326           5,554          333       1,510     679        1,489         0             9,565
+
+Meghalaya                         1          375           6,287          171       1,532     325        1,538       305            10,157
+
+Mizoram                         221          503           3,021          267       2,742     301        1,215         0             7,547
+
+Nagaland                        468          658           7,640          154        953      849         803          0            10,399
+
+Odisha                           86       11,031          44,584      7,596       21,675     7,197      21,614       400          1,03,066
+
+Punjab                           79       31,423        1,60,785      4,015       21,730     5,520       3,099        25          1,95,174
+
+Rajasthan                       131        9,413        2,00,244     12,047       42,095     2,018      24,759       500          2,81,663
+
+Sikkim                           13          308           4,112          117        912      506         263          1             5,911
+
+Tamil Nadu                      -93        9,499        2,72,634     16,112       21,660     1,877      14,203       150          3,26,636
+
+Telangana                       192        4,154        1,35,871      1,424         9,272    1,521      12,158        50          1,60,296
+
+Tripura                           1          952           7,398          235       4,272     571         897         10            13,384
+
+Uttar Pradesh                50,853       58,817        3,71,150     12,834       50,768    59,280      23,416       137          5,17,585
+
+Uttarakhand                       1        3,785          40,286          727       7,010    1,651       3,344        54            53,071
+
+West Bengal                   6,934        7,032        3,01,776     14,048       14,510    10,080      30,638        19          3,71,071
+
+NCT Delhi                         0            0               0      3,326            0        0           0          0             3,326
+
+Puducherry                       67           67           5,122          763        649      232         497          1             7,264
+
+All States and UTs           61,254     2,11,944       31,19,303    1,62,011     4,40,484 1,76,143    3,90,465      4,088       42,92,495
+
+
+
+
+                                                                    394
+                TABLE 172: STATE-WISE COMPOSITION OF OUTSTANDING LIABILITIES - 2019
+                                                    (As at end-March)
+                                                                                                                   (₹ Crore)
+                                                                                                              Loans
+                                                                                                               from
+                                               Compensation               WMA     Loans    Loans   Loans             Loans
+                                     Power                                                                       SBI
+State/Union Territory      SDLs                   and other      NSSF     from     from     from    from              from
+                                     Bonds                                                                      and
+                                                     bonds                 RBI       LIC     GIC NABARD              NCDC
+                                                                                                              Other
+                                                                                                              Banks
+1                               2         3              4            5      6        7       8          9       10       11
+
+Andhra Pradesh          1,55,376      8,256           1,500     12,504     370       81      20      5,081        0     138
+
+Arunachal Pradesh          3,008          0              0       1,074       0        1       0        617        0     118
+
+Assam                     30,555          0              0       7,955       0        0       2      2,971        0       33
+
+Bihar                     84,800      2,332             19      19,631       0       22       -1     7,372        0     177
+
+Chhattisgarh              39,450        870              0       4,887       0       20       1      4,267        0        8
+
+Goa                       11,010          0              0       2,341       0        4       0        608        0        0
+
+Gujarat                 1,79,324          0              2      39,385       0        0       0    14,150        16        0
+
+Haryana                 1,14,987     25,950              0      10,370       0        0       1      2,530      289     183
+
+Himachal Pradesh          23,682      2,891              0       6,097       0       35       0      2,486        0       86
+
+Jammu & Kashmir           30,947      3,538              0       3,502     532    1,270       1      1,988        0        0
+
+Jharkhand                 37,111      5,553              6       8,326       0        5       2      6,896        0       76
+
+Karnataka               1,57,890          0              0      16,989       0      105       4      4,454        0    -134
+
+Kerala                  1,29,719          0              1      15,608       0    1,146     172      3,143        0     393
+
+Madhya Pradesh            98,817      7,360              0      23,881       0       34       3      9,512        1     197
+
+Maharashtra             2,51,470      4,960              3      60,136       0       66       -1   11,827         2       31
+
+Manipur                    4,724          0              0          631    618        6       0        427        0        6
+
+Meghalaya                  5,962        125              0          638      0        0       0        451        0       38
+
+Mizoram                    2,192          0              0          188      0      -79       0        330        0       28
+
+Nagaland                   7,205          0              0          120      0        9      20        126        0       31
+
+Odisha                    28,031          0              0       9,173       0        0       6    13,092         0        7
+
+Punjab                  1,09,748     15,628              0      18,535       -2       0       0      1,985    28,235      23
+
+Rajasthan               1,37,267     48,936           7,846     15,408       0       19      26      9,183        0     152
+
+Sikkim                     4,414          0              0          170      0       73       0        216        0        1
+
+Tamil Nadu              2,51,243     22,815              0      19,578       0      491      27    10,014        14     229
+
+Telangana               1,33,720      8,923              0       8,860       0       72      16      4,546        0       88
+
+Tripura                    6,525          0              0       1,193       0       21       1        884        0        3
+
+Uttar Pradesh           2,35,358     39,134          10,580     55,737       0        1       4    11,058         0       72
+
+Uttarakhand               31,952          0              2       9,427       0        1       5      3,899       36     120
+
+West Bengal             2,49,372          0              2      69,676       0        0       0         33        0       59
+
+NCT Delhi                       0         0              0            0      0        0       0          0        0        0
+
+Puducherry                 5,530          0               0           0      0        0       0          0        0        0
+
+All States and UTs      25,61,387   1,97,270         19,962    4,42,019   1,519    3,401     308   1,34,147   28,593   2,163
+                                                                                                                   (Continued)
+
+
+
+
+                                                              395
+          TABLE 172: STATE-WISE COMPOSITION OF OUTSTANDING LIABILITIES - 2019 (Concld.)
+                                                            (As at end-March)
+                                                                                                                                (₹ Crore)
+                              Loans       Loans                       Loans
+                                                           Total                Provident              Deposit
+                               from        from                         and                Reserve             Contigency    Outstanding
+State/Union Territory                                   Internal                    Fund                  and
+                               other      Banks                    Advances                 Funds                   Funds      Liabilities
+                                                           Debt                      etc.,           Advances
+                        Institutions     and Fls                 from Centre
+1                                12 13= (7 to 12) 14= (2 to 6)+13          15         16       17          18         19    20 = (14 to 19)
+
+Andhra Pradesh                  -53        5,267        1,83,274     17,043       15,730     2,785      45,570        50          2,64,451
+
+Arunachal Pradesh                18          754           4,835          150       2,228    1,031        186          0             8,431
+
+Assam                             0        3,006          41,515      1,314       12,188     4,435        244        100            59,796
+
+Bihar                             8        7,578        1,14,360     11,809         9,089      26       33,411       350          1,69,045
+
+Chhattisgarh                      0        4,296          49,504      2,704         6,832    3,841       6,006        95            68,982
+
+Goa                              55          668          14,019      1,192         2,422     896        1,874        98            20,500
+
+Gujarat                           0       14,166        2,32,877      7,436       10,609    15,503      32,131       200          2,98,755
+
+Haryana                         655        3,659        1,54,966      2,036       15,715     6,316       8,404       200          1,87,636
+
+Himachal Pradesh                 87        2,694          35,363      1,061       14,350      318        3,207         5            54,303
+
+Jammu & Kashmir                 444        3,703          42,221          975     26,242     2,497       6,840         1            78,777
+
+Jharkhand                       463        7,442          58,438      2,339         1,211    1,530      19,860       500            83,878
+
+Karnataka                         0        4,430        1,79,309     14,666       31,023    32,872      28,379        80          2,86,329
+
+Kerala                          810        5,664        1,50,991      7,243       77,397     4,464       3,551       100          2,43,746
+
+Madhya Pradesh                  156        9,903        1,39,962     17,392       16,577     6,490      14,257       500          1,95,178
+
+Maharashtra                     -45       11,880        3,28,448      6,495       25,684     8,088      67,976      2,150         4,38,842
+
+Manipur                          13          452           6,426          290       1,494     819        1,434         0            10,463
+
+Meghalaya                         0          489           7,214          172       1,711     383        1,564       305            11,348
+
+Mizoram                         264          543           2,922          290       2,381     341        1,705         0             7,639
+
+Nagaland                        459          644           7,969          136       1,569    1,074        891          0            11,640
+
+Odisha                          110       13,217          50,421      7,824       23,423     1,330      21,647      1,040         1,05,685
+
+Punjab                           19       30,262        1,74,172      4,957       22,994     6,403       3,390        25          2,11,940
+
+Rajasthan                       475        9,854        2,19,312     13,911       47,478     1,839      28,814       500          3,11,854
+
+Sikkim                           12          303           4,887          112       1,006     566         279          1             6,850
+
+Tamil Nadu                      -61       10,714        3,04,350     17,276        24,110    8,284      47,344       140          4,01,504
+
+Telangana                       710        5,431        1,56,934      1,399        10,117    1,968      19,738        48          1,90,203
+
+Tripura                           1          909           8,627          216       4,734     545         954         10            15,086
+
+Uttar Pradesh                50,958       62,093        4,02,902     11,995       54,413    72,825      25,613        30          5,67,777
+
+Uttarakhand                       1        4,063          45,444          784       7,900    1,762       3,333       164            59,387
+
+West Bengal                   6,921        7,013        3,26,063     14,172       15,637    12,493      36,351        19          4,04,736
+
+NCT Delhi                         0            0               0      3,406            0        0           0          0             3,406
+
+Puducherry                      956          956           6,486          741        674      232         471          1             8,604
+
+All States and UTs           63,439     2,32,051       34,54,208    1,71,534     4,86,939 2,01,956    4,65,422      6,711       47,86,770
+
+
+
+
+                                                                    396
+                TABLE 172: STATE-WISE COMPOSITION OF OUTSTANDING LIABILITIES - 2020
+                                                    (As at end-March)
+                                                                                                                   (₹ Crore)
+                                                                                                              Loans
+                                                                                                               from
+                                               Compensation               WMA     Loans    Loans   Loans             Loans
+                                     Power                                                                       SBI
+State/Union Territory      SDLs                   and other      NSSF     from     from     from    from              from
+                                     Bonds                                                                      and
+                                                     bonds                 RBI       LIC     GIC NABARD              NCDC
+                                                                                                              Other
+                                                                                                              Banks
+1                               2         3              4            5      6        7       8          9       10       11
+
+Andhra Pradesh          1,88,820      8,256           1,500     11,331        -      61      16      5,596         -    119
+
+Arunachal Pradesh          4,295           -              -      1,151        -       1        -       722         -    115
+
+Assam                     41,551           -              -      7,200        -        -       -     3,848         -      32
+
+Bihar                   1,07,401      2,332             19      17,742        -      22       -1     7,988        0     600
+
+Chhattisgarh              50,430        870              0       4,431        -      20       2      4,572         -       8
+
+Goa                       13,010           -              -      2,138        -       3        -       546         -       0
+
+Gujarat                 2,07,924           -             2      35,756        -        -       -   15,968        13        -
+
+Haryana                 1,35,664     25,950               -      9,365        -        -      0      2,865     5,231   4,154
+
+Himachal Pradesh          28,142      2,891               -      5,528        -      25        -     2,756         -    125
+
+Jammu & Kashmir           37,707      3,538               -      3,154     987    1,122       1      2,061         -       -
+
+Jharkhand                 42,767      5,553              6       7,556        -       5       1      7,120        0       72
+
+Karnataka               2,00,390           -             0      15,361        -      73       1      4,647        0     -134
+
+Kerala                  1,42,336           -             1      17,396     530      881     153      3,200         -    480
+
+Madhya Pradesh          1,15,368      7,360              0      26,851        -      24       2      9,863        1     186
+
+Maharashtra             2,84,468      4,960              2      54,755        -       -1      0    16,911         2      -16
+
+Manipur                    5,978           -              -         577       -       6        -       429        0        6
+
+Meghalaya                  7,033        125               -         584       -       0       0        522         -      38
+
+Mizoram                    2,936           -              -         171       -    -102       0        435         -      21
+
+Nagaland                   7,627           -              -         107    663        6      20        113         -      32
+
+Odisha                    34,531           -              -      8,291        -       0       5    14,580         0        4
+
+Punjab                  1,28,218     15,628               -     16,694        -        -       -     1,797    27,288      42
+
+Rajasthan               1,68,859     42,300           7,576     13,824        -      15      22      8,743         -    105
+
+Sikkim                     4,895           -              -         156       -      63        -       181         -       0
+
+Tamil Nadu              3,01,069     22,815               -     17,775        -     429      21    10,304         0     274
+
+Telangana               1,64,417      8,923              0       8,032        -      61      16      4,862         -      75
+
+Tripura                    9,103           -              -      1,074        -       7       1        839         -       4
+
+Uttar Pradesh           2,91,184     37,106           9,486     50,615        -       1       2    12,191          -    118
+
+Uttarakhand               36,452           -              -      8,646     313        2       5      3,861       36     121
+
+West Bengal             2,90,253           -             2      63,336        -       -1      0         32         -      37
+
+NCT Delhi                       -          -              -           -       -        -       -          -        -       -
+
+Puducherry                 6,000           -              -           -       -        -       -          -        -       -
+
+All States and UTs      30,58,827   1,88,607         18,596    4,09,597   2,494    2,721     265   1,47,548   32,570   6,617
+                                                                                                                   (Continued)
+
+
+
+
+                                                              397
+          TABLE 172: STATE-WISE COMPOSITION OF OUTSTANDING LIABILITIES - 2020 (Concld.)
+                                                            (As at end-March)
+                                                                                                                                (₹ Crore)
+                              Loans       Loans                       Loans
+                                                           Total                Provident              Deposit
+                               from        from                         and                Reserve             Contigency    Outstanding
+State/Union Territory                                   Internal                    Fund                  and
+                               other      Banks                    Advances                 Funds                   Funds      Liabilities
+                                                           Debt                      etc.,           Advances
+                        Institutions     and Fls                 from Centre
+1                                12 13= (7 to 12) 14= (2 to 6)+13          15         16       17          18         19    20 = (14 to 19)
+
+Andhra Pradesh                  -83        5,709        2,15,617     17,763       16,745     2,957      54,539        50          3,07,672
+
+Arunachal Pradesh                14          852           6,297          124       2,504    2,937        263          0            12,125
+
+Assam                              -       3,880          52,630      1,275       13,157     5,655        610        200            73,528
+
+Bihar                             8        8,616        1,36,111     12,122         9,279     549       35,123       350          1,93,534
+
+Chhattisgarh                       -       4,601          60,332      2,777         7,618    9,697       5,482       100            86,006
+
+Goa                              48          598          15,746      1,140         2,496    1,105       2,059       100            22,646
+
+Gujarat                            -      15,981        2,59,663      7,457       10,601    16,833      34,598       200          3,29,352
+
+Haryana                         555       12,804        1,83,783      1,885       16,963     8,494       7,921       200          2,19,246
+
+Himachal Pradesh                 61        2,967          39,528      1,046       15,537     2,722       3,380         5            62,218
+
+Jammu & Kashmir                 417        3,601          48,986          861     28,203     2,992       7,675         1            88,719
+
+Jharkhand                       467        7,664          63,547      2,595         1,217    5,548      21,098       500            94,505
+
+Karnataka                         0        4,586        2,20,337     13,918       35,179    37,599      31,552        80          3,38,666
+
+Kerala                          984        5,698        1,65,960      8,680       85,671     3,114       4,136        25          2,67,585
+
+Madhya Pradesh                  136       10,213        1,59,793      1,041       19,034    12,316      18,806       500          2,11,489
+
+Maharashtra                     -27       16,869        3,61,055      6,413       27,450    11,707      73,180      1,150         4,80,955
+
+Manipur                           7          447           7,003          254       1,479    1,211       1,459          -           11,406
+
+Meghalaya                         0          559           8,301          168       1,914     631        1,003       303            12,321
+
+Mizoram                         261          616           3,722          283       2,187     568        2,241         0             9,001
+
+Nagaland                        419          589           8,987          129       2,131    1,628        960          0            13,836
+
+Odisha                        3,185       17,774          60,595      7,859       24,338    21,363      29,246       400          1,43,800
+
+Punjab                            -4      29,122        1,89,662      4,670       22,995     8,457       3,821        25          2,29,630
+
+Rajasthan                       634        9,519        2,42,077     17,286       51,469     8,011      33,839       500          3,53,182
+
+Sikkim                           10          254           5,305          102       1,163    1,023        361          1             7,954
+
+Tamil Nadu                      -61       10,966        3,52,625     17,908       26,475     9,577      55,467       150          4,62,202
+
+Telangana                       573        5,587        1,86,959      1,167       10,901     5,202      21,144        46          2,25,418
+
+Tripura                           1          851          11,028          185       5,169     626        1,162        10            18,179
+
+Uttar Pradesh                50,937       63,248        4,51,640     11,544       57,727     4,526      23,523       600          5,49,559
+
+Uttarakhand                       1        4,025          49,436          806       8,565    4,671       3,835       232            67,545
+
+West Bengal                   6,802        6,870        3,60,462     15,058       17,230    14,025      39,006         8          4,45,790
+
+NCT Delhi                          -            -               -     3,631             -        -           -          -            3,631
+
+Puducherry                      911          911           6,911          669        698      232         506          1             9,017
+
+All States and UTs           66,256     2,55,977       39,34,097    1,60,814     5,26,096 2,05,978    5,17,995      5,737       53,50,716
+
+
+
+
+                                                                    398
+                TABLE 172: STATE-WISE COMPOSITION OF OUTSTANDING LIABILITIES - 2021
+                                                    (As at end-March)
+                                                                                                                    (₹ Crore)
+                                                                                                               Loans
+                                                                                                                from
+                                               Compensation                WMA     Loans    Loans   Loans             Loans
+                                     Power                                                                        SBI
+State/Union Territory      SDLs                   and other      NSSF      from     from     from    from              from
+                                     Bonds                                                                       and
+                                                     bonds                  RBI       LIC     GIC NABARD              NCDC
+                                                                                                               Other
+                                                                                                               Banks
+1                               2         3              4            5       6        7       8          9       10       11
+
+Andhra Pradesh          2,29,318      8,256           1,500     10,158         -      42      12      6,800         -    106
+
+Arunachal Pradesh          5,348           -              -      1,298         -       0        -       869         -    107
+
+Assam                     55,781           -              -      6,445         -        -      -1     4,762         -      27
+
+Bihar                   1,32,086      2,332             19      15,854         -      22       -1     8,691        0     575
+
+Chhattisgarh              60,930        870              0       3,975         -      20       1      4,684         -       7
+
+Goa                       16,064           -              -      1,922         -        -       -       680         -       0
+
+Gujarat                 2,41,204           -             2      32,126         -        -       -   16,691        10        -
+
+Haryana                 1,61,214     25,950               -      8,361         -        -       -     3,511     1,871   2,475
+
+Himachal Pradesh          31,897      2,891               -      4,959         -      22        -     2,969         -    140
+
+Jammu & Kashmir           43,726      3,538               -         -565   1,785    -170       -1       124         -       -
+
+Jharkhand                 51,667      5,553              6       6,787         -       5       1      7,676         -      65
+
+Karnataka               2,62,290           -             0      13,733         -      40       -3     5,214        0     -134
+
+Kerala                  1,65,402           -             1      19,834         -     648     135      3,104         -    524
+
+Madhya Pradesh          1,54,141      7,360              0      30,433         -      16       2    10,501         0     153
+
+Maharashtra             3,34,490      4,960              2      49,374         -       -1      0    19,227         2      -43
+
+Manipur                    7,022           -              -         523     214        6        -       542        0        6
+
+Meghalaya                  8,620        125               -         531        -        -      0        624         -      32
+
+Mizoram                    3,614           -              -         154        -    -124       0        570         -      16
+
+Nagaland                   8,993           -              -          94     692        4      19        106         -      40
+
+Odisha                    35,031           -              -      7,408         -       0       3    15,939          -       0
+
+Punjab                  1,51,685     15,628               -     14,856         -        -       -     1,929    26,248      42
+
+Rajasthan               2,20,038     35,665           7,306     12,239         -      13      18      8,796         -      77
+
+Sikkim                     6,187           -              -         140        -      53        -       211         -       0
+
+Tamil Nadu              3,77,865     22,815               -     15,972         -     371      15    12,533         0     238
+
+Telangana               2,03,199      8,923               -      7,205         -      49      11      4,812         -      66
+
+Tripura                   10,734           -              -         955        -      18        -       928         -       4
+
+Uttar Pradesh           3,54,684     33,845           8,432     45,493         -       0       1    13,724          -      93
+
+Uttarakhand               41,660           -              -      7,865         -       2       5      3,611       36     121
+
+West Bengal             3,40,433           -             2      56,996         -       -1       -        32         -     -38
+
+NCT Delhi                       -          -              -            -       -        -       -          -        -       -
+
+Puducherry                 6,790           -              -            -       -        -       -          -        -       -
+
+All States and UTs      37,22,110   1,78,710         17,272    3,75,124    2,691    1,034     219   1,59,860   28,168   4,701
+                                                                                                                    (Continued)
+
+
+
+
+                                                              399
+          TABLE 172: STATE-WISE COMPOSITION OF OUTSTANDING LIABILITIES - 2021 (Concld.)
+                                                            (As at end-March)
+                                                                                                                                (₹ Crore)
+                              Loans       Loans                       Loans
+                                                           Total                Provident              Deposit
+                               from        from                         and                Reserve             Contigency    Outstanding
+State/Union Territory                                   Internal                    Fund                  and
+                               other      Banks                    Advances                 Funds                   Funds      Liabilities
+                                                           Debt                      etc.,           Advances
+                        Institutions     and Fls                 from Centre
+1                                12 13= (7 to 12) 14= (2 to 6)+13          15         16       17          18         19    20 = (14 to 19)
+
+Andhra Pradesh                  -10        6,952        2,56,184     20,995       23,276     3,688      48,830        50          3,53,021
+
+Arunachal Pradesh                10          986           7,632          330       2,719    3,079        317           -           14,077
+
+Assam                              -       4,788          67,014      2,687       14,045     5,383        381        200            89,709
+
+Bihar                             8        9,295        1,59,586     17,759         9,445     901       39,384       350          2,27,426
+
+Chhattisgarh                       -       4,713          70,489      6,242         8,021    9,181       5,983       100          1,00,016
+
+Goa                              31          711          18,697      2,025         2,534    1,147       2,110       100            26,613
+
+Gujarat                            -      16,701        2,90,033     18,030       10,446     7,984      36,954       200          3,63,647
+
+Haryana                         574        8,431        2,03,956      6,031       17,997     7,824       9,471      1,000         2,46,279
+
+Himachal Pradesh                 41        3,172          42,918      3,271       16,523     2,717       3,462         5            68,896
+
+Jammu & Kashmir                 -46          -92          48,391      3,026         2,186     771        1,356        25            55,754
+
+Jharkhand                       198        7,945          71,959      4,985         1,194    6,320      24,312       500          1,09,271
+
+Karnataka                          -       5,118        2,81,141     26,732        38,811   43,873      30,867        80          4,21,504
+
+Kerala                          827        5,238        1,90,474     14,972       97,219     3,458       4,633       100          3,10,856
+
+Madhya Pradesh                  113       10,785        2,02,719     30,663       19,894    16,753      20,330       500          2,90,859
+
+Maharashtra                     -27       19,159        4,07,984     20,530       28,190    12,308      79,186       150          5,48,348
+
+Manipur                           6          560           8,319          562       1,509    1,271       1,400          -           13,061
+
+Meghalaya                          -         657           9,932          495       2,126     782        1,065       305            14,705
+
+Mizoram                         260          722           4,489          481       2,403     619        2,224         0            10,217
+
+Nagaland                        384          553          10,331          314       1,876    1,755        978          0            15,254
+
+Odisha                        9,140       25,082          67,521     11,998       24,949    20,333      16,209       229          1,41,240
+
+Punjab                            6       28,225        2,10,394     12,999       22,150     9,795       3,904        25          2,59,266
+
+Rajasthan                       638        9,542        2,84,789     23,537       56,326     9,139      36,711       500          4,11,001
+
+Sikkim                            8          271           6,598          296       1,318    1,081        361          1             9,656
+
+Tamil Nadu                      -61       13,096        4,29,748     27,506       29,352    10,233      71,904       150          5,68,893
+
+Telangana                       113        5,052        2,24,379      3,343        11,845    5,418      26,224        50          2,71,259
+
+Tripura                           1          950          12,640          680       5,808     949        1,404        10            21,491
+
+Uttar Pradesh                44,556       58,374        5,00,828     18,285       58,789     5,027      16,680       500          6,00,110
+
+Uttarakhand                       1        3,776          53,301      3,817         8,997    4,911       4,217         8            75,249
+
+West Bengal                   6,590        6,584        4,04,016     20,058       19,518    13,589      40,072        13          4,97,266
+
+NCT Delhi                          -            -               -     9,496             -        -           -          -            9,496
+
+Puducherry                    1,188        1,188           7,978      1,367          419      247         550          1            10,562
+
+All States and UTs           64,549     2,58,531       45,54,438    3,13,511     5,39,887 2,10,535    5,31,477      5,152       61,55,000
+
+
+
+
+                                                                    400
+                TABLE 172: STATE-WISE COMPOSITION OF OUTSTANDING LIABILITIES - 2022
+                                                    (As at end-March)
+                                                                                                                  (₹ Crore)
+                                                                                                             Loans
+                                                                                                              from
+                                               Compensation               WMA    Loans    Loans   Loans             Loans
+                                     Power                                                                      SBI
+State/Union Territory      SDLs                   and other      NSSF     from    from     from    from              from
+                                     Bonds                                                                     and
+                                                     bonds                 RBI      LIC     GIC NABARD              NCDC
+                                                                                                             Other
+                                                                                                             Banks
+1                               2         3              4            5      6       7       8          9       10       11
+
+Andhra Pradesh          2,65,421      8,256           1,500      8,985       0      30       9      7,775        0       92
+
+Arunachal Pradesh          5,592          0              0       1,408       0       0       0      1,022        0       99
+
+Assam                     66,534          0              0       5,690       0       0       -1     5,535        0       23
+
+Bihar                   1,56,575      2,176             19      13,966       0      22       -1     9,618        0     473
+
+Chhattisgarh              61,930        783              0       3,519       0      20       1      4,924        0        7
+
+Goa                       17,514          0              0       1,687       0       0       0      1,090        0        0
+
+Gujarat                 2,54,758          0              2      28,497       0       0       0    16,543         7        0
+
+Haryana                 1,85,358     22,490              0       7,361       0       0       0      4,419      107    5,865
+
+Himachal Pradesh          33,772      2,891              0       4,390       0      19       0      3,164        0     120
+
+Jammu & Kashmir           49,313      3,324              0       4,086     500    -301       -1       280        0        0
+
+Jharkhand                 55,413      4,998              6       6,017       0       5       1      8,039        0       58
+
+Karnataka               3,11,290          0              0      12,105       0       8       -5     5,778        0    -134
+
+Kerala                  1,83,522          0              1      22,567       0     448     118      2,974        0     496
+
+Madhya Pradesh          1,68,041      7,360              0      34,562       0       8       1    11,641         0     145
+
+Maharashtra             3,80,240          0              2      43,993       0      -1       0    20,917         2      -65
+
+Manipur                    8,348          0              0          469    475       6       0        640        0        6
+
+Meghalaya                  9,918        125              0          477      0       0       0        698        0       27
+
+Mizoram                    4,061          0              0          137      0    -141       0        643        0       10
+
+Nagaland                  10,215          0              0           81      0       2      19        103        0       37
+
+Odisha                    28,558          0              0       6,525       0       0       3    16,737         0        0
+
+Punjab                  1,65,099     14,642              0      13,015       0       0       0      2,287    25,106      42
+
+Rajasthan               2,65,187     29,029           7,036     10,654       0      10      14      9,249        0       51
+
+Sikkim                     7,658          0              0          124      0      43       0        238        0        0
+
+Tamil Nadu              4,50,365     22,815              0      14,169       0     314      10    14,357        31     206
+
+Telangana               2,42,455      8,923              0       6,378       0      42       9      5,398        0       59
+
+Tripura                   10,734          0              0          836      0      11       0        950        0        5
+
+Uttar Pradesh           4,01,354     30,584           7,378     40,371       0       0       0    14,375         0     118
+
+Uttarakhand               43,460          0              0       6,754       0       2       5      3,380       36     121
+
+West Bengal             3,85,632          0              2      50,656       0      -1       0         32        0     -119
+
+NCT Delhi                       0         0              0            0      0       0       0          0        0        0
+
+Puducherry                 7,631          0               0           0      0       0       0          0        0        0
+
+All States and UTs      42,35,944   1,58,395         15,948    3,49,478    974     544      182   1,72,802   25,289   7,743
+                                                                                                                  (Continued)
+
+
+
+
+                                                              401
+          TABLE 172: STATE-WISE COMPOSITION OF OUTSTANDING LIABILITIES - 2022 (Concld.)
+                                                            (As at end-March)
+                                                                                                                                (₹ Crore)
+                              Loans       Loans                       Loans
+                                                           Total                Provident              Deposit
+                               from        from                         and                Reserve             Contigency    Outstanding
+State/Union Territory                                   Internal                    Fund                  and
+                               other      Banks                    Advances                 Funds                   Funds      Liabilities
+                                                           Debt                      etc.,           Advances
+                        Institutions     and Fls                 from Centre
+1                                12 13= (7 to 12) 14= (2 to 6)+13          15         16       17          18         19    20 = (14 to 19)
+
+Andhra Pradesh                  -22        7,884        2,92,046     24,495       26,990     4,618      32,351        49          3,80,549
+
+Arunachal Pradesh                 7        1,128           8,128          675       2,963    3,812        347          0            15,925
+
+Assam                             0        5,557          77,780      5,061       14,647     4,251        427        200          1,02,366
+
+Bihar                             8       10,119        1,82,855     26,082         9,522    1,042      37,784       350          2,57,635
+
+Chhattisgarh                      0        4,952          71,185     11,739         8,021    9,627       5,779       100          1,06,451
+
+Goa                              30        1,120          20,321      2,942         2,510    1,153       2,182       100            29,209
+
+Gujarat                           0       16,550        2,99,807     30,760       10,180    10,745      36,891       200          3,88,583
+
+Haryana                         608       11,000        2,26,208     13,278       18,395     8,849      11,724      1,000         2,79,453
+
+Himachal Pradesh                 20        3,324          44,376      6,754       17,006     1,974       3,427         5            73,541
+
+Jammu & Kashmir                 -66          -88          57,134      6,752         1,591     920        1,686        25            68,109
+
+Jharkhand                         3        8,106          74,540      7,997         1,001    5,941      23,590       500          1,13,568
+
+Karnataka                         0        5,647        3,29,042     45,391       42,333    53,046      33,675       500          5,03,988
+
+Kerala                          667        4,702        2,10,792     23,687      1,15,667    3,373       6,419       100          3,60,037
+
+Madhya Pradesh                1,256       13,050        2,23,013     41,356        19,311   21,335      19,179      1,000         3,25,193
+
+Maharashtra                     -27       20,826        4,45,061     37,949       29,157    12,300      81,790       150          6,06,407
+
+Manipur                          19          671           9,963          772       1,513    1,625       1,462         0            15,334
+
+Meghalaya                         0          726          11,245          917       2,273     899        1,089       505            16,928
+
+Mizoram                         256          767           4,965          768       2,696     681        1,844         0            10,954
+
+Nagaland                        338          499          10,795          609       1,607    1,900        923          0            15,835
+
+Odisha                        2,154       18,894          53,977     18,524       25,258    23,883      16,961       400          1,39,002
+
+Punjab                            6       27,441        2,20,196     25,093       22,188    12,637       4,785        25          2,84,923
+
+Rajasthan                       577        9,902        3,21,807     31,740       58,786     6,328      44,171      1,000         4,63,833
+
+Sikkim                            5          286           8,068          586       1,416    1,035        376          1            11,482
+
+Tamil Nadu                      -61       14,857        5,02,205     39,682       32,033    11,288      82,617       150          6,67,975
+
+Telangana                      -223        5,285        2,63,041      7,616       12,912     3,786      27,447        50          3,14,853
+
+Tripura                           1          967          12,537      1,172         6,111    1,399       1,210        10            22,439
+
+Uttar Pradesh                40,205       54,697        5,34,383     27,282       59,315     8,920      15,221      1,200         6,46,321
+
+Uttarakhand                       1        3,545          53,758      7,443         9,331    4,653       3,536       231            78,952
+
+West Bengal                   6,660        6,573        4,42,864     27,017       21,436    14,748      42,210        -39         5,48,236
+
+NCT Delhi                         0            0               0     15,689            0        0           0          0            15,689
+
+Puducherry                    1,020        1,020           8,650      2,386          479      307         587          1            12,410
+
+All States and UTs           53,443     2,60,004       50,20,744    4,92,213     5,76,646 2,37,072    5,41,690      7,814       68,76,179
+
+
+
+
+                                                                    402
+                    TABLE 172: STATE-WISE COMPOSITION OF OUTSTANDING LIABILITIES - 2023
+                                                           (As at end-March)
+                                                                                                                                     (₹ Crore)
+                                                                                                                              Loans
+                                                                                                                               from
+                                                      Compensation                   WMA      Loans     Loans   Loans                Loans
+                                          Power                                                                                  SBI
+State/Union Territory          SDLs                      and other        NSSF       from      from      from    from                 from
+                                          Bonds                                                                                 and
+                                                            bonds                     RBI        LIC      GIC NABARD                 NCDC
+                                                                                                                              Other
+                                                                                                                              Banks
+1                                   2            3                4             5        6         7        8            9        10         11
+
+Andhra Pradesh              3,11,234.9     8,256.0           1,500.1      7,812.5         -     19.1       9.1     8,675.3           -    143.4
+
+Arunachal Pradesh              5,980.5            -                -      1,216.0         -       0.2        -     1,210.1           -     97.3
+
+Assam                         82,639.0            -                -      4,934.7         -         -     -1.9     6,853.7           -     18.0
+
+Bihar                       1,84,275.0     1,943.2                 -     12,077.3         -     21.6      -1.3     9,332.0        -0.1    423.1
+
+Chhattisgarh                  59,730.0       696.1               0.1      3,063.4         -     20.3       0.6     5,235.1           -       7.2
+
+Goa                           18,014.0            -                -      1,519.9         -         -        -     1,456.8           -       0.2
+
+Gujarat                     2,83,057.4            -              2.3     24,867.6         -         -        -    17,343.3         3.9         -
+
+Haryana                     2,19,185.5    17,300.0                 -      6,356.5         -         -        -     5,092.2        92.7   4,082.1
+
+Himachal Pradesh              46,002.1     2,601.5                 -      3,820.7         -     15.8         -     3,437.8           -     97.1
+
+Jharkhand                     55,812.7     4,442.7                 -      5,247.9         -       4.7      0.9     8,193.6           -     52.1
+
+Karnataka                   3,37,289.8            -              0.4     10,476.9         -     -24.1     -8.3     6,292.8         0.2    -133.6
+
+Kerala                      1,99,142.0            -              0.9     23,600.0         -    267.0     101.0     2,797.6           -    696.6
+
+Madhya Pradesh              1,95,625.4     6,624.0               0.4     35,921.7         -      -0.7      0.3    13,096.0         0.4    124.9
+
+Maharashtra                 4,23,054.0            -              0.6     38,612.7         -      -1.1      0.2    23,923.8         2.0     -75.1
+
+Manipur                        9,495.0            -                -         414.8   453.6        5.9        -       768.5         0.1       6.1
+
+Meghalaya                     11,285.5       112.5                 -         422.0        -         -        -       792.9           -     21.6
+
+Mizoram                        5,190.0            -                -         119.8        -    -153.9      0.1       686.0           -       6.6
+
+Nagaland                      11,414.0            -                -          67.4        -       1.0     19.1       100.5           -     29.5
+
+Odisha                        21,058.0            -                -      5,642.8         -         -      1.3    17,994.8           -         -
+
+Punjab                      2,00,898.5    12,502.7                 -     11,173.0         -         -        -     2,717.7    23,652.9     20.9
+
+Rajasthan                   3,02,202.8    22,393.0           6,766.0      9,069.3         -       7.7     10.2    10,002.5           -     28.8
+
+Sikkim                         8,978.0            -                -         108.0        -     34.3         -       272.8           -         -
+
+Tamil Nadu                  5,18,367.0    20,533.5                 -     12,365.9         -    258.8       4.4    15,713.1      294.0     158.4
+
+Telangana                   2,74,268.8     8,030.6                 -      5,550.5         -     36.1       7.4     5,526.2           -     50.3
+
+Tripura                       10,088.8            -                -         717.4        -       3.9        -     1,272.7           -     13.5
+
+Uttar Pradesh               4,47,465.0    27,322.7           6,324.2     35,248.4         -         -      0.2    14,812.1           -    132.6
+
+Uttarakhand                   44,910.0            -                -      5,312.7         -       1.5      5.4     3,216.5        35.5     74.8
+
+West Bengal                 4,28,131.5            -              2.3     44,316.4         -      -0.6        -        32.2           -    -200.2
+
+Jammu & Kashmir               55,636.0     2,969.8                 -      3,237.4    -576.1    -432.8     -1.1       560.6           -         -
+
+NCT Delhi                            -            -                -             -        -         -        -            -          -         -
+
+Puducherry                     8,329.2            -                -             -        -         -        -            -          -         -
+
+All States and UTs         47,78,760.4   1,35,728.3         14,597.2    3,13,293.6   -122.4     84.8     147.5   1,87,409.3   24,081.7   5,876.4
+                                                                                                                                     (Continued)
+
+
+
+
+                                                                       403
+           TABLE 172: STATE-WISE COMPOSITION OF OUTSTANDING LIABILITIES - 2023 (Concld.)
+                                                            (As at end-March)
+                                                                                                                                     (₹ Crore)
+                              Loans       Loans                       Loans
+                                                           Total                 Provident                 Deposit
+                               from        from                         and                 Reserve                Contigency     Outstanding
+State/Union Territory                                   Internal                     Fund                     and
+                               other      Banks                    Advances                  Funds                      Funds       Liabilities
+                                                           Debt                       etc.,              Advances
+                        Institutions     and Fls                 from Centre
+1                                12 13= (7 to 12) 14= (2 to 6)+13          15           16         17           18         19    20 = (14 to 19)
+
+Andhra Pradesh                 -25.6      8,821.2      3,37,624.6    31,330.9     28,277.5    6,446.9     28,258.9       49.9        4,31,988.7
+
+Arunachal Pradesh              14.1       1,321.7        8,518.2      2,213.4       3,117.6   3,867.6        340.8           -         18,057.6
+
+Assam                              -      6,869.8       94,443.5      9,336.8     14,747.1    7,226.7      1,449.5     2,000.0       1,29,203.6
+
+Bihar                            8.4      9,783.7      2,08,079.1    34,772.0       9,396.9   2,626.6     38,188.0      350.0        2,93,412.6
+
+Chhattisgarh                       -      5,263.2       68,752.8     15,209.2       9,327.0   9,606.0      6,139.9      100.0        1,09,135.0
+
+Goa                           183.1       1,640.1       21,174.1      3,437.5       2,445.4     882.6      2,355.1      100.0          30,394.8
+
+Gujarat                            -    17,347.2       3,25,274.5    35,461.7       9,993.8 14,728.3      37,303.6      179.7        4,22,941.7
+
+Haryana                       671.8       9,938.7      2,52,780.8    14,333.0     18,663.8 10,259.0       12,109.5     1,000.0       3,09,146.1
+
+Himachal Pradesh                 0.2      3,550.9       55,975.1      7,390.5     17,682.2    1,934.7      3,608.5         5.0         86,596.0
+
+Jharkhand                     -178.9      8,072.4       73,575.7     11,362.1       1,017.0   5,131.8     26,937.4      500.0        1,18,524.0
+
+Karnataka                          -      6,127.1      3,53,894.2    49,145.5     45,736.2 60,327.7       59,867.4      500.0        5,69,471.1
+
+Kerala                        532.0       4,394.2      2,27,137.0    25,314.1    1,24,190.9   3,452.2      7,603.7      100.0        3,87,797.9
+
+Madhya Pradesh                 34.8     13,255.8       2,51,427.3    49,802.8     18,019.7 23,969.7       21,707.8      980.6        3,65,907.9
+
+Maharashtra                   262.7      24,112.7      4,85,780.0    47,153.3     29,733.4 12,551.3       85,512.2      150.0        6,60,880.1
+
+Manipur                          1.1       781.8        11,145.2      1,301.2       1,513.4   1,789.0      1,378.2           -         17,127.1
+
+Meghalaya                          -       814.5        12,634.5      1,999.2       2,399.0     990.0      1,457.2      505.0          19,984.9
+
+Mizoram                       254.3        793.0         6,102.9      1,048.1       2,443.9     722.5      1,101.0         0.1         11,418.5
+
+Nagaland                      279.9        430.0         11,911.4     1,105.7       1,463.1   1,602.4        897.4         0.4         16,980.4
+
+Odisha                        834.4     18,830.5        45,531.3     18,389.5     24,755.7 39,398.1       19,763.7      400.0        1,48,238.4
+
+Punjab                           5.9    26,397.4       2,50,971.6    25,486.1     22,404.3 16,795.7        4,912.8       25.0        3,20,595.6
+
+Rajasthan                     481.3     10,530.5       3,50,961.6    37,413.1     64,122.9    7,444.2     45,619.6     1,000.0       5,06,561.5
+
+Sikkim                           2.8       309.9         9,395.9      1,129.3       1,453.4   1,003.8        362.1         1.0         13,345.5
+
+Tamil Nadu                     -60.8    16,367.9       5,67,634.3    48,209.3     33,884.0 14,020.2       95,033.7      150.0        7,58,931.5
+
+Telangana                     -340.5      5,279.5      2,93,129.4     9,601.5     14,961.7    3,588.2     28,396.8       50.0        3,49,727.6
+
+Tripura                          1.2      1,291.4       12,097.7      1,496.9       6,220.7   1,746.0      1,150.1       10.0          22,721.3
+
+Uttar Pradesh              35,815.9     50,760.7       5,67,120.9    34,384.9     59,727.4 12,612.0       18,820.2     1,199.9       6,93,865.3
+
+Uttarakhand                      1.3      3,334.9       53,557.6      8,598.7       9,453.6   4,824.6      3,880.2      321.5          80,636.3
+
+West Bengal                 7,513.2       7,344.6      4,79,794.8    30,574.6     22,627.4 16,964.9       48,203.0      189.0        5,98,353.6
+
+Jammu & Kashmir                -91.9         34.9       61,302.0      6,631.9       1,017.7   1,295.7      2,393.1       25.0          72,665.4
+
+NCT Delhi                          -            -               -    15,689.1             -          -            -     100.0          15,789.1
+
+Puducherry                    159.6        159.6         8,488.8      2,244.1        528.3      400.3        625.0         0.5         12,287.1
+
+All States and UTs         46,360.2    2,63,959.9    55,06,217.0    5,81,566.1   6,01,325.1 2,88,208.7   6,05,376.6    9,992.7      75,92,686.2
+
+
+
+
+                                                                    404
+                    TABLE 172: STATE-WISE COMPOSITION OF OUTSTANDING LIABILITIES - 2024
+                                                           (As at end-March)
+                                                                                                                                      (₹ Crore)
+                                                                                                                               Loans
+                                                                                                                                from
+                                                      Compensation                   WMA       Loans     Loans   Loans                Loans
+                                          Power                                                                                   SBI
+State/Union Territory          SDLs                      and other        NSSF       from       from      from    from                 from
+                                          Bonds                                                                                  and
+                                                            bonds                     RBI         LIC      GIC NABARD                 NCDC
+                                                                                                                               Other
+                                                                                                                               Banks
+1                                   2            3                4             5         6         7        8            9        10         11
+
+Andhra Pradesh              3,66,564.5     8,256.0           1,500.0      6,639.5     594.5        8.8      3.5     9,335.6          –     281.3
+
+Arunachal Pradesh              6,652.5           –                –       1,041.6         –        0.1       –      1,577.1          –      95.5
+
+Assam                         98,639.0           –                –       4,179.8         –        0.0     -2.4     9,142.8          –      13.5
+
+Bihar                       2,14,418.0     1,710.0                –      10,188.9         –      21.6      -1.3     9,468.1        -0.1    372.6
+
+Chhattisgarh                  86,030.0       609.1               0.1      2,607.5         –      20.3       0.6     5,781.0          –        7.2
+
+Goa                           19,574.0           –                –       1,318.5         –         –        –      1,782.2          –        0.2
+
+Gujarat                     2,95,005.2           –               2.3     21,238.2         –         –        –     18,962.7         1.0        –
+
+Haryana                     2,52,739.4    12,110.0                –       5,352.1         –         –        –      6,108.2      105.0    3,466.8
+
+Himachal Pradesh              52,147.1     2,312.4                –       3,251.6         –      12.9        –      3,640.2          –      75.1
+
+Jharkhand                     53,862.7     3,887.4                –       4,478.4         –        4.7      0.9     8,822.1         0.0     49.8
+
+Karnataka                   4,00,292.5           –               0.4      8,849.0         –      -55.4    -10.3     8,512.0         0.2    -133.6
+
+Kerala                      2,25,780.0           –               0.1     27,418.0         –     146.6      86.2     2,754.8          –     560.3
+
+Madhya Pradesh              2,22,625.5     5,888.0               0.4     39,178.3         –       -0.9     -0.1    14,589.3         0.4    104.0
+
+Maharashtra                 5,02,792.2           –               0.6     33,232.0         –       -1.1      0.2    25,605.4         2.0    481.8
+
+Manipur                       10,571.0           –                –          360.8    369.5        5.9       –        841.5         0.1       6.1
+
+Meghalaya                     12,209.5       100.0                –          368.3    260.9         –       0.0       865.8          –      16.2
+
+Mizoram                        5,831.0           –                –          102.8        –     -162.5      0.1       861.5          –        6.9
+
+Nagaland                      13,430.0           –                –           54.3        –        0.9     18.8       116.3          –      22.3
+
+Odisha                        16,400.1           –                –       4,760.3         –         –       0.6    19,298.8         0.0        –
+
+Punjab                      2,32,555.6    10,363.1                –       9,331.5    1,367.3        –        –      2,987.7    22,092.8     13.9
+
+Rajasthan                   3,58,826.8    15,757.3           6,496.0      7,484.5         –        5.7      6.9    10,851.4          –        7.4
+
+Sikkim                        10,679.0           –                –           91.9        –      26.1        –        298.1          –         –
+
+Tamil Nadu                  5,96,619.2    18,252.0                –      10,562.8         –     204.9       0.1    16,424.1      493.9      97.7
+
+Telangana                   3,14,545.7     7,138.3                –       4,723.2     999.6      30.3       7.4     5,447.4          –      42.9
+
+Tripura                        9,538.8           –                –          598.4        –        0.8       –      1,783.4          –        6.8
+
+Uttar Pradesh               5,37,115.6    24,062.5           5,270.2     30,126.3         –        0.0      0.2    16,027.1          –      97.8
+
+Uttarakhand                   48,710.0           –                –       4,531.7     607.1        1.5      5.4     3,301.0        35.5    184.6
+
+West Bengal                 4,77,042.2           –               2.3     37,976.4         –       -0.6      0.0        32.2          –     -281.4
+
+Jammu & Kashmir               69,893.5     2,616.0                –       2,388.8     -692.1    -558.0     -1.0     1,018.2        59.8        –
+
+NCT Delhi                            –           –                –             –         –         –        –            –          –         –
+
+Puducherry                     8,804.2           –                –             –         –         –        –            –          –         –
+
+All States and UTs         55,19,895.0   1,13,062.2         13,272.5    2,82,435.5   3,506.8    -287.8    115.9   2,06,236.0   22,790.7   5,596.0
+                                                                                                                                      (Continued)
+
+
+
+
+                                                                       405
+           TABLE 172: STATE-WISE COMPOSITION OF OUTSTANDING LIABILITIES - 2024 (Concld.)
+                                                            (As at end-March)
+                                                                                                                                     (₹ Crore)
+                              Loans       Loans                       Loans
+                                                           Total                 Provident                 Deposit
+                               from        from                         and                 Reserve                Contigency     Outstanding
+State/Union Territory                                   Internal                     Fund                     and
+                               other      Banks                    Advances                  Funds                      Funds       Liabilities
+                                                           Debt                       etc.,              Advances
+                        Institutions     and Fls                 from Centre
+1                                12 13= (7 to 12) 14= (2 to 6)+13          15           16         17           18         19    20 = (14 to 19)
+
+Andhra Pradesh                 -25.6      9,603.5      3,93,158.0    33,332.0     29,791.7    7,285.0     28,951.6       50.0        4,92,568.3
+
+Arunachal Pradesh              25.5       1,698.3        9,392.4      4,551.4       3,273.3   4,788.6        -431.5         –          21,574.3
+
+Assam                             –       9,153.9      1,11,972.7    14,422.6     14,376.3    7,453.6        676.5     2,000.0       1,50,901.8
+
+Bihar                            8.4      9,869.3      2,36,186.2    40,964.7       9,141.1   3,849.3     39,416.6      350.0        3,29,907.9
+
+Chhattisgarh                   82.3       5,891.4       95,138.2     16,487.9     10,848.7 10,694.7         6,398.2      86.5        1,39,654.3
+
+Goa                           641.4       2,423.8       23,316.3      3,515.5       2,427.5     503.3       2,553.1      52.1          32,367.8
+
+Gujarat                           –     18,963.7       3,35,209.4    33,277.9     10,019.8 18,452.7       46,633.8      200.0        4,43,793.7
+
+Haryana                       890.8     10,570.8       2,80,772.2    12,576.8     18,762.3 12,238.6       14,556.7      454.0        3,39,360.6
+
+Himachal Pradesh                  –       3,728.3       61,439.3      7,683.6     19,337.6    2,279.8       3,646.0        5.0         94,391.2
+
+Jharkhand                     -451.8      8,425.7       70,654.1     14,943.0       1,557.4   6,982.7     30,847.9      500.0        1,25,485.2
+
+Karnataka                        0.0      8,312.9      4,17,454.9    44,589.0     49,290.5 67,969.3       67,341.0      500.0        6,47,144.7
+
+Kerala                        411.8       3,959.8      2,57,157.9    21,135.1    1,23,944.2   4,156.7       7,672.2     100.0        4,14,166.0
+
+Madhya Pradesh                130.3     14,823.1       2,82,515.3    58,974.8     16,976.4 27,571.1       20,541.0      985.0        4,07,563.7
+
+Maharashtra                   739.8     26,828.1       5,62,852.9    47,269.6     30,259.9 14,290.0       95,590.9      150.0        7,50,413.3
+
+Manipur                          1.1       854.7        12,156.1      1,849.6       1,459.8   1,951.3       1,443.0         –          18,859.8
+
+Meghalaya                         –        882.1        13,820.8      3,259.9       2,488.8   1,155.4       1,671.0     505.0          22,900.9
+
+Mizoram                       248.9        954.9         6,888.7      1,778.2       1,963.5     760.2       1,185.9        0.1         12,576.6
+
+Nagaland                      221.4        379.7        13,864.0      2,078.8       1,387.1   1,724.3        869.6         0.4         19,924.1
+
+Odisha                     10,524.0     29,823.4        50,983.8     18,982.6     23,955.4 50,168.0       25,412.0      125.7        1,69,627.6
+
+Punjab                         40.8     25,135.2       2,78,752.8    19,139.6     23,005.3 20,682.9         5,071.8      25.0        3,46,677.4
+
+Rajasthan                     421.5      11,292.9      3,99,857.5    43,431.9     70,219.4    8,555.7     46,208.7     1,000.0       5,69,273.2
+
+Sikkim                           0.4       324.6        11,095.5      1,917.3       1,452.3   1,029.2        419.1         1.0         15,914.5
+
+Tamil Nadu                     -60.8    17,159.9       6,42,593.9    56,991.1     35,199.4    9,598.6     99,004.1      144.5        8,43,531.6
+
+Telangana                     -471.6      5,056.4      3,32,463.2     9,374.2     16,861.6    4,195.7      32,110.3      49.3        3,95,054.2
+
+Tripura                          1.1      1,792.1       11,929.4      1,990.6       6,460.8   2,046.5       1,108.0      10.0          23,545.2
+
+Uttar Pradesh              31,410.0     47,535.1       6,44,109.8    48,167.7     60,675.3 17,190.7       21,084.2     1,074.4       7,92,302.2
+
+Uttarakhand                      1.3      3,529.2       57,378.0      8,882.2       9,671.2   5,738.1       4,462.9     191.2          86,323.7
+
+West Bengal                 8,629.3       8,379.4      5,23,400.3    33,561.1     23,872.1 21,103.0       53,891.5      147.0        6,55,975.0
+
+Jammu & Kashmir             -6,550.1     -6,031.1       68,175.1      4,818.6       2,166.0   1,807.1       2,838.2      25.0          79,830.0
+
+NCT Delhi                         –            –               –     11,860.7             –         –            –      100.0          11,960.7
+
+Puducherry                    381.6        381.6         9,185.9      1,549.7        602.4      553.4        682.3         0.5         12,574.3
+
+All States and UTs         47,251.9    2,81,702.8    62,13,874.7    6,23,357.8   6,21,447.2 3,36,775.5   6,61,856.8    8,831.8      84,66,143.8
+
+
+
+
+                                                                    406
+                    TABLE 172: STATE-WISE COMPOSITION OF OUTSTANDING LIABILITIES - 2025
+                                                         (As at end-March)
+                                                                                                                                    (₹ Crore)
+                                                                                                                             Loans
+                                                                                                                              from
+                                                    Compensation                   WMA       Loans     Loans   Loans                Loans
+                                         Power                                                                                  SBI
+State/Union Territory          SDLs                    and other        NSSF       from       from      from    from                 from
+                                         Bonds                                                                                 and
+                                                          bonds                     RBI         LIC      GIC NABARD                 NCDC
+                                                                                                                             Other
+                                                                                                                             Banks
+1                                   2          3                4             5         6         7        8            9        10         11
+
+Andhra Pradesh              4,23,687.2    8,256.0          1,500.0      5,506.5    2,094.5      -1.1      3.5     8,954.1         0.0    196.3
+
+Arunachal Pradesh              7,356.5        0.0              0.0         867.3       0.0       0.0      0.0     1,766.9         0.0    103.4
+
+Assam                       1,12,489.0        0.0              0.0      3,424.8        0.0       0.0     -2.4    13,018.5         0.0       9.0
+
+Bihar                       2,45,541.0    1,476.8              0.0      8,300.6        0.0     21.6      -1.3    10,193.8        -0.1    269.6
+
+Chhattisgarh                1,03,030.0     522.1               0.1      2,147.5        0.0     20.2       0.6     8,501.0         0.0       7.2
+
+Goa                           19,824.0        0.0              0.0       1,116.5       0.0       0.0      0.0     2,204.5         0.0       0.3
+
+Gujarat                     3,11,285.2        0.0              2.3     17,608.9        0.0       0.0      0.0    23,262.9         0.0       0.0
+
+Haryana                     2,89,639.4    6,920.0              0.0      4,347.7        0.0       0.0      0.0     7,463.2      105.0    2,128.8
+
+Himachal Pradesh              57,161.1    2,023.4              0.0      2,682.5        0.0     10.1       0.0     3,852.6         0.0     56.8
+
+Jharkhand                     52,412.7    3,332.0              0.0      3,708.9        0.0       4.7      0.9    10,247.1         0.0    149.8
+
+Karnataka                   4,71,817.7        0.0              0.4      7,221.1        0.0     -78.0    -10.3    10,830.6         0.2    -133.6
+
+Kerala                      2,63,746.0        0.0              0.1     30,956.4        0.0     55.3      86.2     2,772.8         0.0    555.7
+
+Madhya Pradesh              2,70,567.5    5,152.0              0.4     42,623.3        0.0      -1.1     -0.1    16,439.3         0.4    122.4
+
+Maharashtra                 5,93,709.2        0.0              0.6     27,851.3        0.0      -1.1      0.2    24,948.1         2.0    484.4
+
+Manipur                       11,608.0        0.0              0.0         306.7    369.5      -12.4      0.0     1,042.5         0.1       6.1
+
+Meghalaya                     13,218.5       87.5              0.0         314.3       0.0       0.0      0.0       940.8         0.0     10.8
+
+Mizoram                        6,770.0        0.0              0.0          85.8       0.0    -168.0      0.1       974.6         0.0     10.0
+
+Nagaland                      14,380.0        0.0              0.0          41.0       0.0       0.8     18.8       140.3         0.0     15.2
+
+Odisha                        34,180.1        0.0              0.0      3,877.8        0.0       0.0      0.6    22,545.7         0.0       0.0
+
+Punjab                      2,67,161.0    8,223.5              0.0      7,490.1    1,367.3       0.0      0.0     3,385.7    20,410.4       7.0
+
+Rajasthan                   4,15,211.8   10,201.5          5,146.0      5,899.8        0.0       3.8      6.9    11,640.6         0.0       3.7
+
+Sikkim                        12,300.0        0.0              0.0          75.8       0.0     19.0       0.0       319.0         0.0       0.0
+
+Tamil Nadu                  6,88,794.3   15,970.5              0.0      8,759.7        0.0    153.1       0.1    16,955.0      721.7      43.6
+
+Telangana                   3,57,637.1    6,246.1              0.0      3,334.2     999.6      19.8       7.4     5,391.2         0.0     36.4
+
+Tripura                        9,388.8        0.0              0.0         498.4       0.0       0.0      0.0     2,163.4         0.0       0.1
+
+Uttar Pradesh               5,64,615.6   20,800.4          4,216.1     25,004.2        0.0       0.0      0.2    17,469.7         0.0     97.8
+
+Uttarakhand                   56,710.0        0.0              0.0      3,781.7     607.1        1.5      5.4     3,351.0        35.5    134.6
+
+West Bengal                 5,31,642.1        0.0              2.3     31,636.4        0.0      -0.6      0.0        32.2         0.0    -358.8
+
+Jammu & Kashmir               81,663.5    2,262.3              0.0      1,540.1     -692.1    -660.9     -1.0     1,455.2        59.8       0.0
+
+NCT Delhi                          0.0        0.0              0.0           0.0       0.0       0.0      0.0          0.0        0.0       0.0
+
+Puducherry                     9,683.9        0.0              0.0           0.0       0.0       0.0      0.0       128.5         0.0       0.0
+
+All States and UTs         62,97,231.1   91,474.0         10,868.3    2,51,009.4   4,745.9    -613.3    115.9   2,32,390.6   21,335.0   3,956.6
+                                                                                                                                    (Continued)
+
+
+
+
+                                                                     407
+           TABLE 172: STATE-WISE COMPOSITION OF OUTSTANDING LIABILITIES - 2025 (Concld.)
+                                                            (As at end-March)
+                                                                                                                                     (₹ Crore)
+                              Loans       Loans                       Loans
+                                                           Total                 Provident                 Deposit
+                               from        from                         and                 Reserve                Contigency     Outstanding
+State/Union Territory                                   Internal                     Fund                     and
+                               other      Banks                    Advances                  Funds                      Funds       Liabilities
+                                                           Debt                       etc.,              Advances
+                        Institutions     and Fls                 from Centre
+1                                12 13= (7 to 12) 14= (2 to 6)+13          15           16         17           18         19    20 = (14 to 19)
+
+Andhra Pradesh                 -31.2      9,121.6      4,50,165.8    48,103.6     31,187.7    7,230.5     28,796.7       50.0        5,65,534.2
+
+Arunachal Pradesh              25.0       1,895.4       10,119.2      6,823.9      3,626.2    5,417.6        -372.9        0.0         25,614.0
+
+Assam                           -0.2    13,024.9       1,28,938.7    22,501.4     13,725.4    7,453.6       3,439.9    2,000.0       1,78,058.9
+
+Bihar                         275.2     10,758.8       2,66,077.2    52,114.6      9,241.1    3,949.3     39,216.6      350.0        3,70,948.8
+
+Chhattisgarh                   95.2       8,624.3      1,14,324.0    23,064.6     11,348.7 10,694.7         6,398.2      86.5        1,65,916.9
+
+Goa                           893.7       3,098.5       24,039.0      4,729.9      2,420.3      802.0       2,745.4      52.1          34,788.7
+
+Gujarat                          0.0    23,262.9       3,52,159.3    45,443.1     10,181.0 18,504.3       48,916.6      200.0        4,75,404.3
+
+Haryana                     -4,131.2      5,565.8      3,06,472.9    14,092.0     18,851.8 12,945.7       13,753.2     1,000.0        3,67,115.5
+
+Himachal Pradesh              -272.3      3,647.1       65,514.0      9,108.4     20,687.6    2,279.8       3,646.0        5.0       1,01,240.7
+
+Jharkhand                     -894.2      9,508.3       68,961.9     19,412.5        767.4    7,207.8     32,097.9      500.0        1,28,947.6
+
+Karnataka                     348.0     10,956.9       4,89,996.1    49,804.7     52,918.8 67,421.3       71,327.0      500.0        7,31,967.8
+
+Kerala                        277.2       3,747.2      2,98,449.7    23,642.0    1,27,791.0   4,291.8       7,762.2     100.0        4,62,036.7
+
+Madhya Pradesh                -106.1    16,454.8       3,34,798.1    71,479.7     14,308.7 24,748.1       16,525.8      985.0        4,62,845.5
+
+Maharashtra                 2,596.4     28,030.1       6,49,591.1    62,186.6     29,366.0 14,613.0       89,087.9      150.0        8,44,994.7
+
+Manipur                        23.8       1,060.2       13,344.3      3,064.9      1,440.3    1,929.7       1,443.0        0.0         21,222.2
+
+Meghalaya                     -150.4       801.3        14,421.6      3,322.7      2,574.6    1,155.4       1,585.2     505.0          23,564.5
+
+Mizoram                       243.4       1,060.1        7,915.9      2,354.0      1,642.5      760.2        874.9         0.1         13,547.6
+
+Nagaland                      187.8        362.9        14,783.9      3,696.8      1,337.1    1,724.3        569.6         0.4         22,112.0
+
+Odisha                     14,241.1     36,787.4        74,845.2     23,525.9     24,955.4 47,946.2       23,990.4      125.7        1,95,388.9
+
+Punjab                      -1,898.8    21,904.2       3,06,146.0    21,522.6     22,686.8 21,582.6         7,490.6      25.0        3,79,453.7
+
+Rajasthan                   -6,366.2      5,288.7      4,41,747.9    55,441.9     77,280.2    7,486.1     47,392.0     1,000.0       6,30,348.1
+
+Sikkim                           0.3       338.3        12,714.1      3,441.7      1,440.4    1,052.2        439.1         1.0         19,088.5
+
+Tamil Nadu                  -2,345.9    15,527.5       7,29,052.0    65,509.4     36,454.7    9,430.8     97,416.7      494.5        9,38,358.0
+
+Telangana                   -1,495.6      3,959.2      3,72,176.2    11,476.5     17,816.2    2,237.4      37,114.0      49.3        4,40,869.5
+
+Tripura                       122.1       2,285.6       12,172.9      4,568.1      6,860.8    2,131.5       1,023.0      10.0          26,766.3
+
+Uttar Pradesh              27,004.9     44,572.6       6,59,208.9    68,958.0     61,669.0 17,061.0       18,177.0     1,074.4       8,26,148.4
+
+Uttarakhand                      1.0      3,529.0       64,627.8     10,296.7      9,994.4    5,603.0       4,701.9     326.2          95,549.9
+
+West Bengal                10,202.8       9,875.5      5,73,156.2    47,071.6     26,068.5 22,653.7       55,948.8      200.0        7,25,098.9
+
+Jammu & Kashmir             -8,636.7     -7,783.7       76,990.2      4,697.5      2,166.0    1,827.1       2,838.2      25.0          88,543.8
+
+NCT Delhi                        0.0          0.0             0.0    10,926.4           0.0       0.0           0.0     100.0          11,026.4
+
+Puducherry                    619.3        747.8        10,431.7      1,410.2        625.2      553.4        721.4         0.5         13,742.5
+
+All States and UTs          30,828.4   2,88,013.1     69,43,341.9   7,93,791.9   6,41,433.8 3,32,694.0   6,65,066.2    9,915.8       93,86,243.6
+
+
+
+
+                                                                    408
+                    TABLE 172: STATE-WISE COMPOSITION OF OUTSTANDING LIABILITIES - 2026
+                                                         (As at end-March)
+                                                                                                                                    (₹ Crore)
+                                                                                                                             Loans
+                                                                                                                              from
+                                                    Compensation                   WMA       Loans     Loans   Loans                Loans
+                                         Power                                                                                  SBI
+State/Union Territory          SDLs                    and other        NSSF       from       from      from    from                 from
+                                         Bonds                                                                                 and
+                                                          bonds                     RBI         LIC      GIC NABARD                 NCDC
+                                                                                                                             Other
+                                                                                                                             Banks
+1                                   2          3                4             5         6         7        8            9        10         11
+
+Andhra Pradesh              4,84,057.7    8,256.0          1,500.0      4,515.9    2,094.5      -6.1      3.5     8,837.8         0.0    116.0
+
+Arunachal Pradesh              8,343.7        0.0              0.0         630.5       0.0      -0.0      0.0     2,000.8         0.0     111.4
+
+Assam                       1,28,339.0        0.0              0.0      2,817.3       -0.0      -0.0     -2.4    15,600.5         0.0       4.5
+
+Bihar                       2,79,799.0    1,476.8              0.0      6,861.4        0.0     21.6      -1.3    10,808.0        -0.1    203.1
+
+Chhattisgarh                1,21,557.2     522.1               0.1      1,687.5        0.0     20.2       0.6      9,011.0        0.0       7.1
+
+Goa                           21,420.0        0.0              0.0         914.5       0.0       0.0      0.0     2,591.3         0.0       0.4
+
+Gujarat                     3,50,524.7        0.0              2.3     14,386.6        0.0       0.0      0.0    30,779.4         0.0       0.0
+
+Haryana                     3,28,039.4    6,920.0              0.0      3,505.5        0.0       0.0      0.0     8,714.1      105.0    2,108.8
+
+Himachal Pradesh              64,430.9    2,023.4              0.0      2,227.0        0.0       7.2      0.0     3,799.2         0.0     41.6
+
+Jharkhand                     57,862.7    3,332.0              0.0      3,035.2        0.0       4.7      0.9    11,827.1         0.0    243.8
+
+Karnataka                   5,55,630.2        0.0              0.4      5,792.5     -100.0     -95.0    -10.3    12,580.6         0.2    -133.6
+
+Kerala                      2,98,252.7        0.0              0.1     33,389.7        0.0       0.0     86.2     2,890.4         0.0    466.4
+
+Madhya Pradesh              3,31,978.1    5,152.0              0.4     46,296.2        0.0      -1.1     -0.1    18,239.3         0.4    158.7
+
+Maharashtra                 6,86,208.2        0.0              0.6     22,974.8        0.0      -1.1      0.2    24,172.0         2.0    487.2
+
+Manipur                       12,508.0        0.0              0.0         252.5    369.5      -12.4      0.0     1,237.5         0.1       6.1
+
+Meghalaya                     15,481.2       87.5              0.0         271.1       0.0       0.0      0.0       995.8         0.0       5.4
+
+Mizoram                        7,720.0        0.0              0.0          72.2       0.0    -173.1      0.1     1,068.7         0.0     13.3
+
+Nagaland                      15,924.8        0.0              0.0          27.8       0.0       0.7     18.8       165.6         0.0       7.4
+
+Odisha                        49,642.1        0.0              0.0      2,995.2       -0.0       0.0      0.6    26,295.4         0.0       0.0
+
+Punjab                      3,03,861.0    8,223.5              0.0      5,938.7    1,367.3       0.0      0.0     3,652.0    18,600.0      -0.0
+
+Rajasthan                   4,82,363.8   10,201.5          5,146.0      4,535.0        0.0       2.3      6.9    12,675.2         0.0       0.8
+
+Sikkim                        14,301.3        0.0              0.0          63.1       0.0     14.0       0.0       334.7         0.0       0.0
+
+Tamil Nadu                  7,87,919.3   15,970.5              0.0      7,101.0       -0.0    103.6       0.1    17,920.5     1,338.6     14.2
+
+Telangana                   4,06,327.9    6,246.1              0.0      1,691.0     999.6      16.7       7.4     5,318.4         0.0     36.4
+
+Tripura                       10,038.8        0.0              0.0         378.4       0.0       0.0      0.0     2,961.5         0.0      -6.6
+
+Uttar Pradesh               6,11,765.6   20,800.4          4,216.1     20,899.4        0.0      -0.0      0.2    18,168.1         0.0     97.8
+
+Uttarakhand                   67,810.0        0.0              0.0      3,081.7     607.1        1.5      5.4     3,601.0        35.5     74.6
+
+West Bengal                 5,89,614.4        0.0              2.3     26,275.7        0.0      -0.6     -0.0        32.2         0.0    -436.8
+
+Jammu and Kashmir             91,328.5    2,262.3              0.0         758.7    -692.1    -762.8     -1.0     2,500.1      259.8        0.0
+
+NCT Delhi                          0.0        0.0              0.0           0.0       0.0       0.0      0.0          0.0        0.0       0.0
+
+Puducherry                    10,615.3        0.0              0.0           0.0       0.0       0.0      0.0       255.5         0.0       0.0
+
+All States and UTs         71,93,665.4   91,474.0         10,868.3    2,23,376.3   4,645.9    -859.7    115.9   2,59,034.0   20,341.5   3,628.1
+                                                                                                                                    (Continued)
+
+
+
+
+                                                                     409
+            TABLE 172: STATE-WISE COMPOSITION OF OUTSTANDING LIABILITIES - 2026 (Concld.)
+                                                                        (As at end-March)
+                                                                                                                                                              (₹ Crore)
+                                    Loans           Loans                         Loans
+                                                                       Total                     Provident                   Deposit
+                                     from            from                           and                     Reserve                  Contigency            Outstanding
+ State/Union Territory                                              Internal                         Fund                       and
+                                     other          Banks                      Advances                      Funds                        Funds              Liabilities
+                                                                       Debt                           etc.,                Advances
+                              Institutions         and Fls                   from Centre
+ 1                                       12 13= (7 to 12) 14= (2 to 6)+13                  15             16         17             18             19    20 = (14 to 19)
+ Andhra Pradesh                       -33.1        8,918.1        5,09,342.1        68,153.6       31,227.8      7,466.9      29,220.7           50.0         6,45,461.1
+ Arunachal Pradesh                     25.0        2,137.2           11,111.4       10,086.4         3,916.7     6,078.0         -311.3            0.0          30,881.2
+ Assam                                  -0.2      15,602.3        1,46,758.7        31,523.2       12,928.7      7,453.6       5,944.2        2,000.0         2,06,608.3
+ Bihar                                441.9       11,473.1        2,99,610.3        51,499.4         9,141.1     4,049.3      39,216.6          350.0         4,03,866.8
+ Chhattisgarh                         158.2        9,197.2        1,32,964.1        27,424.6        11,848.7 10,694.7          6,398.2           86.5         1,89,416.9
+ Goa                                1,062.3        3,654.1          25,988.6          5,544.3        2,402.4     1,000.6         620.4           52.1           35,608.5
+ Gujarat                                0.0       30,779.4        3,95,693.1        57,814.0       10,300.8 18,608.0          51,723.2          200.0         5,34,339.1
+ Haryana                           -9,166.6        1,761.3        3,40,226.2        15,899.9       18,915.7 13,341.8          13,436.4        1,000.0         4,02,820.0
+ Himachal Pradesh                    -549.3        3,298.8          71,980.0         10,211.4      21,887.6      2,279.8       3,646.0             5.0        1,10,009.7
+ Jharkhand                         -1,270.5       10,806.0          75,035.9        24,592.0         1,367.4     7,357.8      32,447.9          500.0         1,41,301.1
+ Karnataka                            846.3       13,188.2        5,74,511.2        54,815.1       56,643.7 58,732.7          69,075.0          500.0         8,14,277.7
+ Kerala                               351.2        3,794.2        3,35,436.8        27,503.2     1,32,553.4      3,211.3       7,882.2          100.0         5,06,686.9
+ Madhya Pradesh                       -42.1       18,355.1        4,01,781.9        83,266.5       13,587.4 17,890.5          13,501.6          985.0         5,31,012.8
+ Maharashtra                        3,775.4       28,435.8        7,37,619.4        72,005.8       28,241.3 14,735.0          84,408.0          150.0         9,37,159.6
+ Manipur                             -586.5          644.9          13,774.9          5,010.2        1,420.8     1,897.9       1,443.0             0.0          23,546.8
+ Meghalaya                           -112.9          888.4          16,728.1          3,399.1        2,667.5     1,155.4       1,585.2          505.0           26,040.3
+ Mizoram                              300.6        1,209.7            9,001.9         3,075.1        1,155.5      753.2          529.9             0.1          14,515.8
+ Nagaland                             139.9          332.4          16,284.9          3,695.7        1,237.1     1,724.3         519.6             0.4          23,462.0
+ Odisha                           15,161.9        41,458.0          94,095.2        27,475.9       25,955.4 45,502.2          22,426.6          125.7         2,15,581.1
+ Punjab                            -3,838.4       18,413.5        3,37,804.0        21,565.8       22,368.4 22,990.7           8,901.0           25.0         4,13,654.8
+ Rajasthan                        -13,003.3          -318.0       5,01,928.3        71,297.0       84,661.7      8,843.2      47,262.7        1,000.0         7,14,993.0
+ Sikkim                                 0.2          348.9          14,713.3          4,489.9        1,428.7      952.0          439.1             1.0          22,024.0
+ Tamil Nadu                        -4,629.8       14,747.1        8,25,737.9        73,823.6       37,706.8      9,678.4      95,416.9          494.5        10,42,858.2
+ Telangana                         -2,515.1        2,863.8        4,18,128.4        15,035.6       20,096.1      2,966.3      38,105.1           49.3         4,94,380.8
+ Tripura                              321.1        3,276.0          13,693.3          6,629.7        7,260.8     2,186.5         968.0           10.0           30,748.3
+ Uttar Pradesh                    22,599.9        40,866.0        6,98,547.5        91,525.9       62,479.8 16,174.9          14,174.7        1,074.4         8,83,977.1
+ Uttarakhand                          250.8        3,968.8          75,467.6         11,921.3      10,222.7      5,706.7       4,832.9          376.2         1,08,527.4
+ West Bengal                       11,468.3       11,063.1        6,26,955.4        56,312.1       27,899.7 23,121.7          55,748.8          200.0         7,90,237.7
+ Jammu and Kashmir                 -9,907.0        -7,910.9         85,746.5          4,594.5        2,196.0     1,862.0       2,838.2           25.0           97,262.1
+ NCT Delhi                              0.0             0.0               0.0       21,664.7             0.0         0.0            0.0         100.0           21,764.7
+ Puducherry                           770.3        1,025.8          11,641.1          1,303.2          637.2      553.4          761.6             0.5          14,897.0
+ All States and UTs                12,018.4      2,94,278.1       78,18,308.0      9,63,158.8     6,64,356.8 3,18,969.2      6,53,162.4        9,965.8      1,04,27,920.8
+
+‘–’ : Nil/Negligible. SDLs: State Development Loans. WMA: Ways and Means Advance. NSSF: National Small Saving Funds.
+Notes: 1. For 2016–2025, negative balances, wherever reported, are mainly due to accounting for payments without corresponding credits that are under investigation/recon-
+       ciliation by the Comptroller and Auditor General (CAG).
+       2. For 2016–2022, as the detailed break-up of discharge of internal debt was not available for Arunachal Pradesh, the corresponding amounts have been included
+       under ‘Loans from Other Institutions’.
+       3. As reported by the UT of Jammu and Kashmir, the data on liabilities, including both apportioned and un-apportioned portion of UT of Ladakh are as follows: NSSF
+       (₹4,128.53 crore), WMA from RBI (₹0.0), Loans from LIC (₹386.06 crore), Loans from GIC (₹0.0), Loans from NABARD (₹4,372.99 crore), Loans from SBI (₹260
+       crore), Loans from other institutions (₹346 crore), Loans from Banks and FIs (₹5,365 crore), Internal debt (₹1,03,680.58 crore), Loans from the Centre (₹486.01),
+       Provident Fund (₹27,860 crore), Reserve Fund (₹5,418 crore), Deposits and advances (₹9,576 crore) and total outstanding liabilities (₹1,47,045.59 crore). In the
+       previous and this edition, the data in statement 18 include only apportioned portion of their liabilities.
+Sources: Land Use Statistics - At a Glance, Ministry of Agriculture and Farmers’ Welfare, Government of India.
+
+
+
+
+                                                                                   410
+

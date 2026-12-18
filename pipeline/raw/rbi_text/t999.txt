@@ -1,0 +1,716 @@
+NOTES ON TABLES
+•   State/Union Territory figures may not add up to the All-India total, as the All-India total includes all
+    States and Union Territories.
+
+•   The State of Kerala has been renamed as “Keralam” with effect from August 25, 2026. Since
+    the data presented in this publication relate to the period up to FY 2025-26, the state has been
+    depicted as “Kerala” throughout the publication.
+
+•   The new Union Territory of Dadra and Nagar Haveli and Daman and Diu has been formed by
+    merging the two erstwhile Union Territories of Dadra and Nagar Haveli and Daman and Diu, with
+    effect from January 26, 2020.
+
+•   Two Union Territories, Ladakh and Jammu & Kashmir have been formed upon the bifurcation of
+    the State of Jammu & Kashmir, with effect from October 31, 2019.
+
+•   “(Contd.)” and “(Concld.)” denote “continued” and “concluded” respectively.
+
+SOCIAL AND DEMOGRAPHIC INDICATORS (Table 1-13)
+
+Table 1:
+
+•   Gross Enrolment Ratio (GER) indicates total enrolment in a particular level of education, regardless
+    of age, expressed as percentage of the population of the official age- group which corresponds to
+    the given level of school education in a given school year.
+
+•   GER values exceeding 100 may occur due to enrolment of under-age and over-age students,
+    repetition at a particular level, inter State migration etc.
+
+Table 2:
+
+•   The birth rate indicates the number of live births occurring during the year per 1,000 population.
+
+Table 3:
+
+•   The death rate indicates the number of deaths occurring during the year per 1,000 population.
+
+Table 4:
+
+•   Infant mortality rate is the number of deaths of children less than one year of age per 1000 live
+    births.
+
+Table 5:
+
+•   Maternal mortality ratio is defined as the number of maternal deaths during pregnancy or within
+    42 days of termination of pregnancy, irrespective of the duration and site of the pregnancy, per
+    100,000 live births.
+
+Table 6:
+
+•   Total fertility rate indicates the average number of children a woman would bear during her lifetime
+    if she experienced the prevailing age-specific fertility rates at each age during her reproductive
+    period.
+
+
+
+
+                                                    431
+Table 7:
+
+•   Life expectancy is the average number of years that is likely to be lived by an infant exposed to
+    the same mortality conditions until they die.
+
+•   Life expectancy is calculated using the abridged life tables which been generated using mortality
+    package for life table estimation (MORTPAK 4), which is a United Nation’s software package for
+    mortality measurements.
+
+Table 8 and 9:
+
+•   Unemployment Rate (UR) is defined as the percentage of unemployed persons among persons
+    in the labour force.
+
+•   The labour force according to the usual status (ps+ss) is obtained by considering the usual
+    principal status and the subsidiary status together. The estimate of the labour force in the usual
+    status (ps+ss) includes (a) the persons who either worked or were seeking/available for work for
+    a relatively long part of the 365 days preceding the date of survey and also (b) those persons
+    among the remaining population who had worked at least for 30 days during the reference period
+    of 365 days preceding the date of survey.
+
+•   Labour force comprises persons who are either employed or unemployed but seeking and/or
+    available for work.
+
+Table 10:
+
+•   The Multi-dimensional Poverty Index (MPI) measures acute deprivations experienced by
+    households across multiple dimensions including health, education and living standards.
+
+•   Headcount Ratio (H) represents the proportion of multidimensionally poor in the population, which
+    is arrived at by dividing number of multidimensionally poor persons by total population.
+
+•   Intensity of Poverty (A) represents the Average proportion of deprivations which is experienced
+    by multidimensionally poor individuals. To compute intensity, the weighted deprivation scores of
+    all poor people are summed and then divided by the total number of poor people.
+
+•   MPI is computed as the product of the Headcount Ratio and Intensity of Poverty (MPI = H × A).
+
+Table 11:
+
+•   Natural Population Growth Rate is generally calculated as the difference between the Crude Birth
+    Rate (CBR) and Crude Death Rate (CDR).
+
+•   Natural Population Growth Rate refers to the excess of births over deaths during a year, excluding
+    the impact of migration.
+
+Table 12:
+
+•   Gender Parity Index (GPI) is calculated as the ratio of female GER to male GER at a given level
+    of education.
+
+•   GER represents total enrolment in a specific level of education, irrespective of age, expressed as
+    a percentage of the population in the official age group corresponding to that level.
+
+•   A GPI value of one indicates gender parity in enrolment; values greater than one indicate relatively
+    higher female participation, while values less than one indicate relatively higher male participation.
+
+
+                                                   432
+Table 13:
+
+•   The data on domestic tourist visits are published annually in the Tourism Data Compendium
+    report (earlier India Tourism Statistics) of Ministry of Tourism. The ministry compiles the number
+    of Domestic Tourist Visits to different States and Union Territories (UTs) based on the information
+    received from them. The compilation of domestic tourism statistics is undertaken by the
+    Departments of Tourism of State Governments /UT Administrations. These statistics are generally
+    based on the monthly returns collected from hotels and other accommodation establishments. All
+    India trends and data obtained from other administrative sources like Bureau of Immigration are
+    also used to estimate domestic and foreign tourist visits to the States/UTs, wherever required.
+
+    Definition of Domestic Tourists:
+
+    A domestic tourist is a person who travels within the country to a place other than his usual place
+    of residence and stays at hotels or other accommodation establishments run on commercial basis
+    or in dharamshalas / sarais / musafirkhanas / agrashalas / choultries etc. for a duration of not
+    less than 24 hours or one night and for not more than 12 months at a time for any of the following
+    purposes: -
+
+    •   Pleasure (holiday, leisure, sports, etc.);
+
+    •   Pilgrimage, religious and social functions;
+
+    •   Business conferences and meetings; and
+
+    •   Study and health.
+
+    The following are not regarded as domestic tourists:
+
+    •   Persons arriving with or without a contract to take up an occupation or engage in activities
+        remunerated from within the State/Centre.
+
+    •   Persons coming to establish more or less permanent residence in the State/ Centre.
+
+    •   Persons visiting their hometowns or native places on leave or a short visit for meeting relations
+        and friends, attending social and religious functions etc. and staying in their own homes or
+        with relatives and friends and not using any sightseeing facilities.
+
+    •   Foreigners resident in India.
+
+HEALTH (Table 14-18)
+
+Table 14 and 15:
+
+•   Children Aged 6-59 Months and Pregnant women aged 15–49 years are Anaemic when the
+    haemoglobin level in blood is lower than the threshold (<11.0 grams per decilitre) prescribed by
+    the World Health Organization (WHO) and adopted in NFHS reporting.
+
+•   Anaemia prevalence is estimated based on haemoglobin testing conducted during the survey.
+
+Table 16:
+
+•   Doctors and specialists refer to Allopathic Doctors deployed in public healthcare institutions
+    including Primary Health Centres (PHCs), Community Health Centres (CHCs), Sub-Centres and
+    other government health facilities, as applicable.
+
+
+
+                                                     433
+Table 18:
+
+•   Public expenditure on health of a State/ UT includes health expenditure by all government
+    agencies (Union/State/Local Bodies) including quasi-governmental organizations and donors in
+    case funds are channeled through government organizations), all household health expenditures,
+    all expenditures by Enterprises, Not for Profit Institutions Serving Households (NPISH/ NGO) and
+    external donors.
+
+STATE DOMESTIC PRODUCT (Table 19-52)
+
+Table 19-52:
+
+•   The Ministry of Statistics and Programme Implementation (MOSPI) decided to merge the Central
+    Statistical Office (CSO) and the National Sample Survey Office (NSSO) into National Statistical
+    Office (NSO) effective May 23, 2019.
+
+•   For the years 2011-12 till 2018-19, figures relate to Jammu and Kashmir & Ladakh and for the
+    years 2019-20 to 2024-25, relate to UT of Jammu and Kashmir.
+
+•   Ladakh has been included for the first time from 2022-23 onwards. The figures are available only
+    at current prices.
+
+Table 19-24:
+
+•   In the 2011-12 series, GSDP and NSDP are at market prices.
+
+Table 29-32:
+
+•   Agriculture sector includes only crop production.
+
+Table 41-44:
+
+•   Data on Industry comprise: (1) Mining & Quarrying, (2) Manufacturing (i. Registered, and ii.
+    Unregistered), (3) Construction, (4) Electricity, Gas, Water Supply & Other Utility Services.
+Table 45-48:
+
+•   The data pertain to financial services. Compared to banking and insurance of the earlier series,
+    the coverage of the financial sector in new series has been expanded by including stock brokers,
+    stock exchanges, asset management companies, mutual funds, and pension funds, as well as
+    the regulatory bodies, SEBI, PFRDA, and IRDA.
+
+Table 49-52:
+
+•   Data on Services consists of: (1) Transport, Storage, Communication & Services related to
+    Broadcasting, (2) Trade, Repair, Hotels and Restaurants, (3) Financial Services, (4) Real estate,
+    Ownership of Dwellings & Professional Services; (5) Public Administration, and (6) Other Services.
+
+AGRICULTURE AND ALLIED (Table 53-98)
+
+Table 53-57:
+
+Gross Cropped Area/ Gross Sown Area
+
+•   This represents the total area sown once and/or more than once in a particular year, i.e. the area
+
+
+
+                                                 434
+    is counted as many times as there are sowings in a year. This total area is also known as total
+    cropped area or total area sown.
+
+Net Area Sown
+
+•   This represents the total area sown with crops and orchards. Area sown more than once in the
+    same year is counted only once.
+
+Area Sown More Than Once
+
+•   This represents the area on which crops are cultivated more than once during the agricultural
+    year and is obtained by deducting Net Area Sown from Gross Cropped Area.
+
+Irrigated Area
+
+•   The area is assumed to be irrigated for cultivation through sources such as canals (Government
+    and Private), tanks, tube-wells, other wells and other sources.
+
+Gross Irrigated Area
+
+•   It is the total area under crops, irrigated once and/or more than once in a year. It is counted as
+    many times as the number of times the areas are cropped and irrigated in a year.
+
+Net Irrigated Area
+
+•   It is the area irrigated through any source once in a year for a particular crop.
+
+Cropping Intensity
+
+•   It is the ratio of Total Cropped Area to the Net Sown Area.
+
+Table 58-88:
+
+Yield
+
+•   Yield rate is defined as production per unit of area. The yield estimates of major crops are obtained
+    through analysis of Crop Cutting Experiments (CCE) conducted under scientifically designed
+    General Crop Estimation Surveys (GCES).
+
+Nine Oilseeds
+
+•   Wherever “Nine oilseeds” is mentioned in this publication, it includes castor seed, groundnut,
+    linseed, niger seed, safflower, sesame, soya bean, sunflower, and rapeseed-mustard (R&M).
+
+Table 89:
+
+•   N, P & K refer to Nitrogen, Phosphorus and Potassium, the three major plant nutrients commonly
+    used for reporting fertiliser consumption statistics.
+
+Table 90 - 94:
+
+•   The Integrated Sample Survey is the principal annual survey used by the Department of Animal
+
+
+
+
+                                                  435
+    Husbandry and Dairying to estimate the four Major Livestock Products—milk, eggs, meat and
+    wool—at State/UT and All-India levels.
+
+Table 95:
+
+•   RIDF stands for Rural Infrastructure Development Fund. The table records State/UT-wise projects
+    sanctioned and the associated NABARD financial assistance and disbursement under the Fund.
+
+•   Number of Projects represents the count of projects sanctioned under the relevant RIDF tranche
+    or cumulative tranche grouping, as applicable.
+
+•   RIDF Loan/Amount Sanctioned represents the amount of financial assistance sanctioned by
+    NABARD under RIDF for the projects covered by the corresponding State/UT and tranche.
+
+•   Disbursement represents the amount actually released against sanctioned RIDF assistance up to
+    the reporting date. It should therefore not be treated as equivalent to the sanctioned amount.
+
+•   Figures for Total Tranches (I–XXIII) represent cumulative sanctions and disbursements under
+    Tranches I to XXIII. Tranches I to XXIII are closed. Further disbursements may occur under the
+    ongoing Tranches XXIV to XXIX.
+
+Table 96 - 97:
+
+•   The Storage Capacity of Foodgrains refers to the physical capacity available for storage of
+    foodgrains under the Central Pool storage system.
+
+•   The series covers capacity available with FCI—both owned and hired—and State Government
+    agencies including relevant covered storage as well as CAP (Cover and Plinth) storage.
+
+•   Stocks Held represents the physical quantity of foodgrains held in the storage system.
+
+•   Utilisation Percentage indicates the extent of use of available storage capacity by the stocks held.
+
+ENVIRONMENT (Table 99-107)
+
+Table 99:
+
+•   Forest cover refers to all lands, more than one hectare with a tree canopy density of more than or
+    equal to 10% irrespective of ownership, legal status and land use. Such lands may not necessarily
+    be a recorded forest area. It also includes orchards, bamboo and palm.
+
+•   Forest cover mapping has been carried out using medium-resolution indigenous satellite data by
+    the Forest Survey of India (FSI).
+
+Table 101:
+
+•   Tree cover comprises all tree patches outside the forest area, which are less than one hectare
+    in extent including all the scattered trees found in the rural and urban settings, and not captured
+    under the forest cover assessment.
+
+Table 105:
+
+•   The Expenditure on relief on natural calamities refers to revenue expenditure incurred by State
+    Governments for disaster relief, emergency assistance, rehabilitation and restoration measures
+    arising from natural disasters.
+
+
+
+                                                  436
+Table 106:
+
+•   The The Sustainable Development Goals (SDGs) are a set of 17 global goals adopted by the
+    United Nations under the 2030 Agenda for Sustainable Development covering social, economic
+    and environmental dimensions of development.
+
+•   The SDG India Index is developed by NITI Aayog to monitor and measure the progress of States
+    and Union Territories towards achieving the Sustainable Development Goals in India.
+
+•   The composite SDG score represents the aggregate performance of a State or Union Territory
+    across selected SDG indicators included in the index framework.
+
+•   Higher scores generally indicate better progress towards achievement of SDG targets.
+
+Table 107:
+
+•   Ground Water Resource Assessment is carried out at periodical intervals jointly by State Ground
+    Water Departments and Central Ground Water Board under the guidance of the respective State
+    Level Committee on Ground Water Assessment at State Levels and under the overall supervision
+    of the Central Level Expert Group (CLEG). Such joint exercises have been taken up earlier in
+    1980, 1995, 2004, 2009, 2011, 2013, 2017, 2020 and 2022. From 2022, the exercise is being
+    carried out annually.
+
+•   Annual extractable groundwater resource refers to the quantity of groundwater available for
+    extraction for various uses on a sustainable basis after accounting for natural recharge and other
+    hydrological factors.
+
+•   Annual groundwater extraction refers to the quantity of groundwater withdrawn annually for
+    irrigation, domestic and industrial uses.
+
+•   Stage of groundwater extraction represents the level of groundwater development and is calculated
+    as the percentage ratio of annual groundwater extraction to annual extractable groundwater
+    resources.
+
+PRICES AND WAGES (Table 108-115)
+
+Table 108-111:
+
+•   Average inflation rate has been calculated using the average of monthly inflation rates available
+    for that year.
+
+Table 112-115:
+
+•   Average annual wage rate has been calculated using the average of monthly wage rates available
+    for that year.
+
+INDUSTRY (Table 116-133)
+
+Table 117:
+
+•   Fixed capital represents the depreciated value of fixed assets owned by the factory as on the
+    closing day of the accounting year. Fixed assets are those that have a normal productive life of
+    more than one year. Fixed capital includes land including lease- hold land, buildings, plant and
+    machinery, furniture and fixtures, transport equipment, water system and roadways and other
+    fixed assets such as hospitals, schools, etc. used for the benefit of the factory personnel.
+
+
+                                                 437
+Table 118:
+
+•   Working capital is the sum total of physical working capital, cash deposits in hand and at bank and
+    the net balance receivable over amounts payable at the end of the accounting year. Working capital,
+    however, excludes unused overdraft facility, fixed deposits (irrespective of duration), advances for
+    acquisition of fixed assets, loans and advances by proprietors and partners (irrespective of their
+    purpose and duration), long-term loans (including interest thereon) and investments.
+
+Table 119:
+
+•   Physical working capital is the total inventories comprising raw materials and components, fuels
+    and lubricants, spares, stores and others, semi-finished goods and finished goods as on the
+    closing day of the accounting year. However, it does not include the stock of materials, fuels,
+    stores, etc. supplied by others to the factory for processing and finished goods processed by the
+    factory from raw materials supplied by others.
+
+Table 120:
+
+•   Productive capital is the total of fixed capital and working capital.
+
+Table 121:
+
+•   Invested capital is the total of fixed capital and physical working capital.
+
+Table 124:
+
+•   Emoluments refer to all payments made to employees. same way as wages but paid to all
+    employees plus imputed value of benefits in kind i.e., the net cost to the employers on those
+    goods and services provided to employees free of charge or at markedly reduced cost which are
+    clearly and primarily of benefit to the employees as consumers.
+
+Table 125:
+
+•   Total Input comprises gross value of fuels, materials etc. consumed and also other inputs viz. (a)
+    cost of non-industrial services received from others, (b) cost of materials consumed for repair and
+    maintenance of factory’s fixed assets including cost of work done by others to the factory’s fixed
+    assets, (c) cost of contract and commission work done by others on materials supplied by the
+    factory, (d) cost of office supplies and products reported for sale during last year & used for further
+    manufacture during the accounting year and (e) rent paid for buildings and plant & machinery and
+    other fixed assets, (f) expenses on Research & Development (R&D).
+
+Table 126:
+
+•   Value of Gross Output represents the total value of products and by-products manufactured,
+    industrial services rendered and other operating income generated by factories during the
+    accounting year
+
+Table 127:
+
+•   Net Value Added is arrived at by deducting total input costs and depreciation from total value of
+    output.
+
+
+
+
+                                                   438
+Table 128:
+
+•     Gross Value Added (GVA) is the value of output less the value of intermediate consumption. Value
+      added represents the contribution of labour and capital to the production process. When the value
+      of taxes on products (less subsidies on products) is added, the sum of value added for all resident
+      units gives the value of gross domestic product.
+
+Table 130:
+
+•     Gross Fixed Capital formation refers to the net increase in physical assets (investment minus
+      disposals) within the measurement period. It comprises total ex-factory value of products and
+      by-products manufactured as well as other receipts such as receipts from non-industrial services
+      rendered to others, work done for others using materials supplied by them, value of electricity
+      produced and sold, sale value of goods sold in the same condition as purchased, addition in stock
+      of semi- finished goods and own construction.
+
+Table 133:
+
+•     Mandays Worked by Employees represent the aggregate number of days worked by all employees
+      during the accounting year.
+
+INFRASTRUCTURE (Table 134 to 147)
+
+Table 134:
+
+•     Per capita availability of power is calculated as a ratio of availability of power to the population
+      census for each state published by the Government of India.
+
+The method used for per capita availability is detailed below:
+
+i)    Per capita availability for 2004-05 to 2010-11 was calculated based on the census population data
+      of 2001 for all States.
+
+ii)   Per capita availability for 2011-12 to 2024-25 was calculated based on the Report of the Technical
+      group of Population Projection, released by the Ministry of Health & Family Welfare.
+
+Table 136:
+
+•     Installed capacity means the summation of guaranteed rated capacity of the generating units at
+      rated head, or the capacity as decided in consultation with the Central Electricity Authority from
+      time to time considering the uprating, de-rating etc. The installed Capacity of Andhra Pradesh
+      has been bifurcated in the ratio of 53.89 and 46.11 for Telangana and New Andhra Pradesh,
+      respectively.
+
+•     Installed capacity includes conventional sources such as thermal including Coal, Lignite, Gas and
+      Diesel, nuclear power, as well as renewable energy sources including SHP, BP, U&I, Solar and
+      Wind Energy were covered by the source publication.
+
+Table 137:
+
+•     The data pertain to state-wise energy power requirement.
+
+
+
+
+                                                    439
+Table 138:
+
+•   Peak Demand refers to the highest electrical load or maximum demand recorded in a State or
+    Union Territory during the reference year.
+
+•   Peak Met refers to the highest level of demand that was actually served by the available power
+    system during the year.
+
+•   The difference between Peak Demand and Peak Met indicates the extent of peak shortage, if
+    any, experienced during the period. A higher ratio of Peak Met to Peak Demand indicates a better
+    ability of the power system to meet consumer demand during periods of maximum load.
+
+Table 141:
+
+•   Indian Railways generally represent the Railway Route length as an aggregate Route Kilometers
+    of Broad Gauge, Meter Gauge and Narrow-Gauge railway lines within a State or Union Territory.
+
+•   Route kilometers differ from Running Track Kilometers and Total Track Kilometers. While route
+    kilometers measure the length of railway routes, running track kilometers include multiple tracks
+    on the same route and total track kilometers additionally include sidings, yards and other tracks.
+
+BANKING (Table 148-159)
+
+Table 148-158:
+
+•   Deposits and Credit of scheduled commercial banks in India are as per returns submitted under
+    Section 42(2) of the Reserve Bank of India Act, 1934 and relate to the last Friday of the reference
+    period.
+
+•   Credit-Deposit Ratio (C-D Ratio) is the ratio of bank lending to deposits. The ratio may be
+    represented as:
+
+
+
+
+•   Place of Sanction refers to the geographical location according to which the credit is classified on
+    the basis of where the loan/credit is sanctioned.
+
+•   Place of Utilisation refers to the geographical location to which credit is attributed on the basis of
+    where the borrowed funds are utilised.
+
+•   Total Deposits includes current, savings and term deposits. Deposits shown under this table
+    exclude inter-bank deposits.
+
+Table 153-154:
+
+•   Credit to agriculture is bifurcated into two categories viz., direct finance and indirect finance. The
+    total Credit to Agriculture is calculated across Rural, Semi-Urban, Urban and Metropolitan centres
+    of the states over time. Similarly, credit to Industry has many sub categories (see BSR, RBI
+    various issues), which is calculated across Rural, Semi-Urban, Urban and Metropolitan centres
+    of the states over time.
+
+
+
+
+                                                   440
+Table 155:
+
+•   Personal loans by scheduled commercial banks comprise three categories viz., Loans for
+    Purchase of Consumer Durables, Loans for Housing and others. This table is compiled across
+    Rural, Semi-Urban, Urban and Metropolitan centres of the states over time.
+
+Table 157-158:
+
+•   Credit figures for Regional Rural Banks (RRBs) for the period 2004–18 are sourced from Table
+    2.2 of the BSR-1 in the Database on Indian Economy (DBIE). For the years 2019–25, data are
+    taken from Table 2.12 of the BSR-1 in the DBIE.
+
+FISCAL (Table 160-176)
+
+Table 160-171:
+
+•   Gross fiscal deficit (GFD) is the excess of total expenditure (including loans net of recovery) over
+    revenue receipts (including external grants) and non-debt capital receipts. Since 1999-2000, GFD
+    excludes States’ share in small savings as per the new system of accounting.
+
+•   Revenue deficit denotes the difference between revenue receipts and revenue expenditure.
+
+Table 172:
+
+Methodology for Debt Statistics
+
+•   The Reserve Bank has compiled (since 2005-06) a consistent data series for outstanding liabilities
+    of state Governments. The revised series also includes reserve funds, deposits and advances
+    and contingency funds of the state Governments. The debt series has been compiled by taking
+    the data provided by the CAG in ‘Combined Finances and Revenue Accounts of Union and State
+    Governments in India’. In the absence of data for any particular head in the said publication,
+    corresponding data from the State Budgets have been incorporated.
+
+•   The item-wise outstanding liabilities as at End-March 2000 of the 3 bifurcated States (Bihar,
+    Madhya Pradesh and Uttar Pradesh) have been apportioned to the respective 3 newly formed
+    States (Jharkhand, Chhattisgarh and Uttarakhand) in their respective population ratios to facilitate
+    research.
+
+•   The Combined Finance and Revenue Accounts of the Union Government and State Governments
+    in India published by the Comptroller and Auditor General of India, State Budgets and data from
+    the Reserve Bank records have been utilised for compiling the data series on debt.
+
+Revised Coverage
+
+•   The revised coverage used in the compilation of the new debt series for the states is as follows:
+    Total outstanding liabilities comprise various accounts items under the consolidated fund, public
+    accounts and contingency fund.
+
+
+
+
+                                                  441
+I. Consolidated Fund
+
+Public Debt
+
+    a) Open Market Borrowings,
+
+    b) Borrowings from Banks and FIs,
+
+    c) Special Securities issued to NSSF,
+
+    d) Bonds/Debentures which are issued by the state Governments,
+
+    e) Loans from the Centre, and
+
+    f)   Others.
+
+II. Public Accounts
+
+    a) State Provident Funds,
+
+    b) Small Savings, Insurance and Pension Funds, Trust and Endowments, etc.,
+
+    c) Deposits and Advances,
+
+    d) Reserve Funds/Sinking Funds, and
+
+    e) Other Items in Public Accounts.
+
+Table 175:
+
+•   The channel of NPS is available to all of the citizens of India on a voluntary basis since May 1,
+    2009.
+
+Table 176:
+
+•   The Government of India introduced a pension scheme called the Atal Pension Yojana (APY),
+    with effect from 1st June, 2015, pursuant to the announcement in the budget for 2015-16 on
+    creating a universal social security system for all Indians, especially the poor, the underprivileged
+    and the workers in the unorganised sector. APY is being administered by the Pension Fund
+    Regulatory and Development Authority (PFRDA) under the overall administrative and institutional
+    architecture of the National Pension System (NPS).
+
+EXTERNAL (Table 177 - 178)
+
+Table 177:
+
+•   State-wise export figures are compiled on the basis of the state-of-origin code reported by the
+    exporters in the shipping bills. The export figures compiled from the daily trade returns received
+    from the Customs are subjected to the certain reporting limitations as highlighted by DGCI&S.
+
+Table 178:
+
+•   The data on foreign tourist visits are published annually in the Tourism Data Compendium report
+    (earlier India Tourism Statistics) of Ministry of Tourism. The ministry compiles the number of
+
+
+
+
+                                                  442
+Foreign Tourist Visits to different States and Union Territories (UTs) based on the information
+received from them. These statistics are generally based on the monthly returns collected from
+hotels and other accommodation establishments. All India trends and data obtained from other
+administrative sources like Bureau of Immigration are also used to estimate foreign tourist visits
+to the States/UTs, wherever required.
+
+Definition of Foreign Tourists:
+
+A foreign tourist is a person visiting India on a foreign passport, staying at least 24 hours in the
+country, the purpose of whose journey can be classified under one of the following headings:
+
+•   Leisure (recreation, holiday, health, study, religion and support);
+
+•   Business, family mission, meeting.
+
+The following are not regarded as ‘foreign tourists’:
+
+•   Person arriving with or without a contract, to take up an occupation or engage in activities
+    remunerated from within the country;
+
+•   Persons coming to establish residence in the country;
+
+•   “Same Day Visitors” i.e. temporary visitors staying less than twenty-four hours in the country
+    (including travellers on cruises).
+
+
+
+
+                                              443
+

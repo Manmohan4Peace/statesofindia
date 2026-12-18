@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>State profile · StatesOfIndia</title>
+<link rel="icon" href="assets/favicon-a-compare.svg"><link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="cmp-head">
+  <div class="wrap" style="display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap">
+    <div style="flex:1;min-width:260px"><span class="small muted" id="kind"></span><h1 id="name" style="margin:2px 0 0"></h1></div>
+    <label class="small muted" style="display:flex;flex-direction:column;gap:4px;font-weight:700">Choose a state<select id="sel"></select></label>
+    <label class="small muted" style="display:flex;flex-direction:column;gap:4px;font-weight:700">Compare with<select id="cmp"><option value="">Pick a state…</option></select></label>
+  </div>
+</div>
+<main class="wrap">
+  <section style="padding-bottom:0"><div class="grid g4" id="facts"></div></section>
+  <section style="padding-bottom:0">
+    <div class="grid g2">
+      <div class="card"><h3>Where it does best, relative to its peers</h3><p class="small muted" id="peerNote"></p><div id="strong"></div></div>
+      <div class="card"><h3>Where it is furthest behind its peers</h3><p class="small muted">These are signals to look into, not verdicts.</p><div id="weak"></div></div>
+    </div>
+  </section>
+  <section>
+    <h2>All indicators</h2>
+    <div class="legend" style="margin-bottom:8px"><span><i style="background:var(--a)"></i><span id="lg"></span></span><span><i style="background:#B9C0CE"></i>Other states and UTs</span><span><i style="background:#14274E;border-radius:1px;width:3px"></i>India</span></div>
+    <div id="rows"></div>
+  </section>
+</main>
+<script src="assets/core.js"></script>
+<script>
+(async () => {
+  const D = await SOI.load(); SOI.header('state');
+  let s = SOI.qs('s') || 'bihar'; if (!D.stateBy[s]) s = 'bihar';
+  const sel = document.getElementById('sel'), cmp = document.getElementById('cmp');
+  sel.onchange = () => { s = sel.value; render(); };
+  cmp.onchange = () => { if (cmp.value) location.href = `compare.html?a=${s}&b=${cmp.value}`; };
+  SOI.bindStripTips(document.getElementById('rows'));
+  const item = (i, k) => `<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)"><a href="indicator.html?id=${i.id}" style="text-decoration:none">${SOI.esc(i.label)}</a><span class="val" style="white-space:nowrap"><b>${SOI.show(D.values[i.id][k], i)}</b> <span class="tiny muted">#${SOI.rank(i.id, k, SOI.groupPool(k)).r} of ${SOI.rank(i.id, k, SOI.groupPool(k)).n}</span></span></div>`;
+  function render() {
+    SOI.setQs({ s });
+    const st = D.stateBy[s];
+    SOI.stateOptions(sel, s);
+    cmp.innerHTML = '<option value="">Pick a state…</option>' + D.states.filter(x => x.slug !== s).map(x => `<option value="${x.slug}">${SOI.esc(x.name)}</option>`).join('');
+    document.title = `${st.name} · StatesOfIndia`;
+    document.getElementById('name').textContent = st.name;
+    document.getElementById('kind').textContent = `${st.type} · peer group: ${SOI.GROUPS[st.group]}`;
+    document.getElementById('lg').textContent = st.name;
+    const f = ['pcnsdp', 'pop', 'gsdp_cagr', 'imr', 'mpi', 'debt', 'le', 'w_sec'];
+    document.getElementById('facts').innerHTML = f.map(id => {
+      const i = D.indBy[id], v = D.values[id][s]; const r = v !== undefined ? SOI.rank(id, s) : null;
+      return `<div class="card"><div class="small muted">${SOI.esc(i.label)}</div><div class="val"><span class="n" style="color:var(--navy)">${SOI.show(v, i)}</span> <span class="small muted">${i.unit !== '%' && i.unit !== '₹' ? SOI.esc(i.unit) : ''}</span></div>
+      <div class="tiny muted">${i.year}${r && i.dir !== 0 ? ` · rank ${r.r} of ${r.n}` : ''}${i.india != null ? ' · India ' + SOI.show(i.india, i) : ''}</div></div>`;
+    }).join('');
+    const pool = SOI.groupPool(s);
+    document.getElementById('peerNote').textContent = `Ranked within the ${pool.length} ${SOI.GROUPS[st.group]}.`;
+    const scored = D.indicators.filter(i => i.dir !== 0 && D.values[i.id][s] !== undefined && i.id !== 'pcnsdp_k')
+      .map(i => ({ i, p: SOI.pctile(i.id, s, pool) })).filter(x => x.p !== null);
+    scored.sort((x, y) => y.p - x.p);
+    document.getElementById('strong').innerHTML = scored.slice(0, 6).map(x => item(x.i, s)).join('');
+    document.getElementById('weak').innerHTML = scored.slice(-6).reverse().map(x => item(x.i, s)).join('');
+    let html = '', last = '';
+    SOI.PILLARS.forEach(p => D.indicators.filter(i => i.pillar === p).forEach(i => {
+      const v = D.values[i.id][s]; if (v === undefined) return;
+      const sec = p + ' · ' + i.sector; if (sec !== last) { html += `<div class="sector">${SOI.esc(sec)}</div>`; last = sec; }
+      const r = SOI.rank(i.id, s), rg = SOI.rank(i.id, s, pool);
+      html += `<div class="row" data-ind="${i.id}"><div class="lab"><a href="indicator.html?id=${i.id}">${SOI.esc(i.label)}</a><div class="meta"><span class="grade ${i.grade}">${i.grade}</span> ${SOI.esc(i.unit)} · ${SOI.esc(i.year)} · ${SOI.esc(i.origin || i.source)}</div></div>
+        <div class="val a"><span class="n">${SOI.show(v, i)}</span><div class="rk">#${r.r} of ${r.n} · #${rg.r} of ${rg.n} in group</div></div>
+        <div class="val"><span class="small muted">India</span><div>${SOI.show(i.india, i)}</div></div>
+        <div class="strip">${SOI.strip(i.id, s, null)}</div></div>`;
+    }));
+    document.getElementById('rows').innerHTML = html;
+  }
+  render();
+})();
+</script>
+</body>
+</html>

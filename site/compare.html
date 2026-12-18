@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare states · StatesOfIndia</title>
+<meta name="description" content="Compare any two Indian states side by side on income, jobs, health, education, gender, infrastructure and state finances, with the source for every number.">
+<link rel="icon" href="assets/favicon-a-compare.svg"><link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="cmp-head">
+  <div class="wrap">
+    <div class="vs">
+      <div class="side a"><span class="small muted">State A</span><select id="selA" aria-label="State A"></select></div>
+      <div class="mid"><button class="swap" id="swap" title="Swap states" aria-label="Swap states">⇄</button></div>
+      <div class="side b"><span class="small muted">State B</span><select id="selB" aria-label="State B"></select></div>
+    </div>
+    <div class="score" id="score"></div>
+  </div>
+</div>
+<main class="wrap">
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="legend" style="margin:6px 0 4px">
+    <span><i style="background:var(--a)"></i><span id="lgA"></span></span>
+    <span><i style="background:var(--b)"></i><span id="lgB"></span></span>
+    <span><i style="background:#B9C0CE"></i>Other states and UTs</span>
+    <span><i style="background:#14274E;border-radius:1px;width:3px"></i>India</span>
+    <span>Ranks: among all states and UTs with data · among peer group</span>
+  </div>
+  <div id="rows"></div>
+  <p class="small muted" style="margin-top:18px">Survey figures (grade B) carry a margin of error; small differences between two states may not be real. Ranks put 1 as the best performer where higher or lower is clearly better; for neutral measures they run from highest to lowest. <a href="data.html">How the comparison works</a>.</p>
+  <p><button class="btn ghost" id="copy">Copy link to this comparison</button> <button class="btn ghost" id="csv">Download this comparison (CSV)</button></p>
+</main>
+<script src="assets/core.js"></script>
+<script>
+(async () => {
+  const D = await SOI.load(); SOI.header('compare');
+  let a = SOI.qs('a') || 'bihar', b = SOI.qs('b') || 'tamil-nadu', tab = SOI.qs('view') || 'core';
+  if (!D.stateBy[a]) a = 'bihar'; if (!D.stateBy[b]) b = 'tamil-nadu';
+  const selA = document.getElementById('selA'), selB = document.getElementById('selB');
+  const tabs = [['core', 'Core indicators'], ...SOI.PILLARS.map(p => [p, p]), ['all', 'Everything']];
+  document.getElementById('tabs').innerHTML = tabs.map(([k, t]) => `<button role="tab" data-t="${SOI.esc(k)}">${t}</button>`).join('');
+  document.getElementById('tabs').onclick = e => { const t = e.target.dataset.t; if (t) { tab = t; render(); } };
+  selA.onchange = () => { a = selA.value; render(); }; selB.onchange = () => { b = selB.value; render(); };
+  document.getElementById('swap').onclick = () => { [a, b] = [b, a]; render(); };
+  document.getElementById('copy').onclick = () => navigator.clipboard.writeText(location.href).then(() => document.getElementById('copy').textContent = 'Link copied');
+  SOI.bindStripTips(document.getElementById('rows'));
+
+  // years behind using a series: when did the leader last have the trailer's current value?
+  function yearsBehind(indId, lead, trail) {
+    const ind = D.indBy[indId], s = (D.series[indId] || {})[lead], tv = D.values[indId][trail], lv = D.values[indId][lead];
+    if (!s || tv == null || lv == null) return null;
+    const ys = Object.keys(s).filter(y => s[y] != null).sort();
+    const latest = ys[ys.length - 1]; let hit = null;
+    for (const y of ys) { const v = s[y]; if (ind.dir === 1 ? v <= tv : v >= tv) hit = y; }
+    if (!hit) return { before: ys[0] };
+    const n = parseInt(latest) - parseInt(hit);
+    return n > 0 ? { n, year: hit } : null;
+  }
+  function insight(ind, va, vb) {
+    const A = D.stateBy[a].name, B = D.stateBy[b].name;
+    const bt = SOI.better(ind, va, vb); if (!bt) return '';
+    const [lead, trail] = bt === 1 ? [a, b] : [b, a];
+    const L = D.stateBy[lead].name, T = D.stateBy[trail].name;
+    const parts = [];
+    if (['imr', 'pcnsdp_k', 'mmr'].includes(ind.id)) {
+      const yb = yearsBehind(ind.id, lead, trail);
+      if (yb && yb.n) parts.push(`${T}'s figure today is where ${L} was in ${yb.year}, about ${yb.n} years behind.`);
+      else if (yb && yb.before) parts.push(`${T}'s figure today is below anything ${L} recorded since ${yb.before}, the start of this series.`);
+    }
+    const lv = D.values[ind.id][lead], tv = D.values[ind.id][trail];
+    if (lv && tv && ind.dir === 1 && lv / tv >= 1.5) parts.push(`${L} is ${(lv / tv).toFixed(1)} times ${T}.`);
+    if (lv && tv && ind.dir === -1 && tv / lv >= 1.5) parts.push(`${T}'s rate is ${(tv / lv).toFixed(1)} times ${L}'s.`);
+    return parts.join(' ');
+  }
+  function row(ind) {
+    const va = D.values[ind.id][a], vb = D.values[ind.id][b];
+    if (va === undefined && vb === undefined) return '';
+    const bt = SOI.better(ind, va, vb);
+    const cell = (k, v, cls, lead) => {
+      if (v === undefined) return `<div class="val ${cls}"><span class="na">No data</span></div>`;
+      const r = SOI.rank(ind.id, k), rg = SOI.rank(ind.id, k, SOI.groupPool(k));
+      return `<div class="val ${cls}"><span class="n">${SOI.show(v, ind)}</span>${lead ? '<span class="lead">AHEAD</span>' : ''}
+        <div class="rk">#${r.r} of ${r.n} · #${rg.r} of ${rg.n} ${SOI.GROUPS[D.stateBy[k].group]}</div></div>`;
+    };
+    const ins = insight(ind, va, vb);
+    return `<div class="row" data-ind="${ind.id}">
+      <div class="lab"><a href="indicator.html?id=${ind.id}">${SOI.esc(ind.label)}</a>
+        <div class="meta"><span class="grade ${ind.grade}" title="Data quality grade ${ind.grade}">${ind.grade}</span> ${SOI.esc(ind.unit)} · ${SOI.esc(ind.year)} · ${SOI.esc(ind.origin || ind.source)}${ind.india != null ? ' · India ' + SOI.show(ind.india, ind) : ''}</div></div>
+      ${cell(a, va, 'a', bt === 1)}${cell(b, vb, 'b', bt === -1)}
+      <div class="strip">${SOI.strip(ind.id, a, b)}</div>
+      ${ins ? `<div class="insight">${SOI.esc(ins)}</div>` : ''}
+    </div>`;
+  }
+  function render() {
+    SOI.setQs({ a, b, view: tab === 'core' ? '' : tab });
+    SOI.stateOptions(selA, a); SOI.stateOptions(selB, b);
+    const A = D.stateBy[a].name, B = D.stateBy[b].name;
+    document.title = `${A} vs ${B} · StatesOfIndia`;
+    document.getElementById('lgA').textContent = A; document.getElementById('lgB').textContent = B;
+    document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x.dataset.t === tab));
+    // scoreboard
+    const tally = SOI.PILLARS.map(p => {
+      let wa = 0, wb = 0;
+      D.indicators.filter(i => i.pillar === p && i.dir !== 0).forEach(i => { const r = SOI.better(i, D.values[i.id][a], D.values[i.id][b]); if (r === 1) wa++; if (r === -1) wb++; });
+      return `<div class="tile"><div class="small muted">${p}</div><b style="color:var(--a)">${wa}</b> <span class="muted">vs</span> <b style="color:var(--b)">${wb}</b> <span class="small muted">indicators ahead</span></div>`;
+    }).join('');
+    document.getElementById('score').innerHTML = tally;
+    let list = D.indicators.filter(i => tab === 'all' || (tab === 'core' ? i.core : i.pillar === tab));
+    let html = '', last = '';
+    SOI.PILLARS.forEach(p => list.filter(i => i.pillar === p).forEach(i => {
+      const sec = (tab === 'core' || tab === 'all') ? p + ' · ' + i.sector : i.sector;
+      if (sec !== last) { html += `<div class="sector">${SOI.esc(sec)}</div>`; last = sec; }
+      html += row(i);
+    }));
+    document.getElementById('rows').innerHTML = html;
+  }
+  document.getElementById('csv').onclick = () => {
+    const A = D.stateBy[a].name, B = D.stateBy[b].name;
+    const q = s => '"' + String(s ?? '').replace(/"/g, '""') + '"';
+    const lines = [['Indicator', 'Unit', 'Year', A, B, 'India', 'Source'].map(q).join(',')];
+    D.indicators.forEach(i => lines.push([i.label, i.unit, i.year, D.values[i.id][a], D.values[i.id][b], i.india, i.source].map(q).join(',')));
+    const url = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' }));
+    const l = document.createElement('a'); l.href = url; l.download = `${a}-vs-${b}.csv`; l.click();
+  };
+  render();
+})();
+</script>
+</body>
+</html>

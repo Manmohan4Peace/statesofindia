@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Indicator · StatesOfIndia</title>
+<link rel="icon" href="assets/favicon-a-compare.svg"><link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="cmp-head"><div class="wrap">
+  <span class="small muted" id="crumb"></span>
+  <h1 id="title" style="margin:4px 0 6px"></h1>
+  <div id="meta" class="small"></div>
+</div></div>
+<main class="wrap">
+  <section>
+    <div class="grid" style="grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:20px" id="layout">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+          <h3 style="margin:0">Every state, ranked</h3>
+          <label class="small muted">Show <select id="grp"><option value="">All states and UTs</option><option>Large</option><option>Small and hill</option><option>North East</option><option>Union Territory</option></select></label>
+        </div>
+        <table class="bars" id="tbl"></table>
+      </div>
+      <div>
+        <div class="card"><h3>About this measure</h3><div id="about" class="small"></div></div>
+        <div class="card" style="margin-top:16px"><h3>Download</h3><p class="small muted">All states, this indicator, with source and year.</p><button class="btn ghost" id="dl">Download CSV</button></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="assets/core.js"></script>
+<script>
+(async () => {
+  const D = await SOI.load(); SOI.header('indicators');
+  const id = D.indBy[SOI.qs('id')] ? SOI.qs('id') : 'pcnsdp', ind = D.indBy[id], vals = D.values[id];
+  document.title = `${ind.label} · StatesOfIndia`;
+  document.getElementById('crumb').innerHTML = `<a href="indicators.html">Indicators</a> · ${SOI.esc(ind.pillar)} · ${SOI.esc(ind.sector)}`;
+  document.getElementById('title').textContent = ind.label;
+  document.getElementById('meta').innerHTML = `<span class="grade ${ind.grade}">${ind.grade}</span> ${SOI.esc(ind.unit)} · ${SOI.esc(ind.year)} · ${ind.dir === 1 ? 'Higher is better' : ind.dir === -1 ? 'Lower is better' : 'Neither higher nor lower is better in itself'}${ind.india != null ? ' · India: <b>' + SOI.show(ind.india, ind) + '</b>' : ''}`;
+  const grades = { A: 'Official count or administrative data', B: 'Official sample survey, with a margin of error', C: 'Derived, modelled or composite figure', D: 'Non-government source' };
+  document.getElementById('about').innerHTML = `${ind.note ? `<p>${SOI.esc(ind.note)}</p>` : ''}
+    <p><b>Compiled from:</b> <a href="${ind.url}" rel="noopener" target="_blank">${SOI.esc(ind.source)}</a></p>
+    ${ind.origin ? `<p><b>Original producer:</b> ${SOI.esc(ind.origin)}</p>` : ''}
+    <p><b>Quality grade ${ind.grade}:</b> ${grades[ind.grade]}.</p>
+    <p class="muted">Cite as: StatesOfIndia, "${SOI.esc(ind.label)}", from ${SOI.esc(ind.source)}, ${SOI.esc(ind.year)}.</p>`;
+  const grp = document.getElementById('grp');
+  function render() {
+    const g = grp.value;
+    const ks = Object.keys(vals).filter(k => !g || D.stateBy[k].group === g).sort((x, y) => (ind.dir === -1 ? 1 : -1) * (vals[x] - vals[y]));
+    const max = Math.max(...ks.map(k => Math.abs(vals[k])), Math.abs(ind.india || 0)) || 1;
+    let rows = ks.map((k, i) => ({ k, r: i + 1 }));
+    if (ind.india != null && !g) { rows.push({ k: 'india' }); rows.sort((x, y) => (ind.dir === -1 ? 1 : -1) * ((x.k === 'india' ? ind.india : vals[x.k]) - (y.k === 'india' ? ind.india : vals[y.k]))); }
+    document.getElementById('tbl').innerHTML = `<thead><tr><th class="num">#</th><th>State or UT</th><th class="num">Value</th><th style="width:40%"></th><th>Trend</th></tr></thead><tbody>` +
+      rows.map(({ k, r }) => {
+        const v = k === 'india' ? ind.india : vals[k];
+        const name = k === 'india' ? 'India' : `<a href="state.html?s=${k}">${SOI.esc(D.stateBy[k].name)}</a>`;
+        const sp = k !== 'india' && D.series[id] ? SOI.spark(D.series[id][k], '#14274E') : '';
+        return `<tr class="${k === 'india' ? 'india' : ''}"><td class="num muted">${r || ''}</td><td>${name}</td><td class="num">${SOI.show(v, ind)}</td><td><div class="bar" style="width:${Math.max(1, Math.abs(v) / max * 100)}%;${k === 'india' ? 'background:var(--saffron)' : ''}"></div></td><td>${sp}</td></tr>`;
+      }).join('') + '</tbody>';
+  }
+  grp.onchange = render; render();
+  if (innerWidth < 800) document.getElementById('layout').style.gridTemplateColumns = '1fr';
+  document.getElementById('dl').onclick = () => {
+    const q = s => '"' + String(s ?? '').replace(/"/g, '""') + '"';
+    const lines = [['State or UT', ind.label + ' (' + ind.unit + ')', 'Year', 'Source'].map(q).join(',')];
+    Object.keys(vals).forEach(k => lines.push([D.stateBy[k].name, vals[k], ind.year, ind.source].map(q).join(',')));
+    if (ind.india != null) lines.push(['India', ind.india, ind.year, ind.source].map(q).join(','));
+    const l = document.createElement('a'); l.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' })); l.download = id + '.csv'; l.click();
+  };
+})();
+</script>
+</body>
+</html>
