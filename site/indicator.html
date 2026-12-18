@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Indicator · StatesOfIndia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-<link rel="icon" href="assets/favicon-a-compare.svg"><link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <div class="cmp-head"><div class="wrap">
@@ -29,7 +29,7 @@
     </div>
   </section>
 </main>
-<script src="assets/core.js"></script>
+<script src="assets/i18n.js"></script><script src="assets/core.js"></script>
 <script>
 (async () => {
   const D = await SOI.load(); SOI.header('indicators');
@@ -55,7 +55,7 @@
       rows.map(({ k, r }) => {
         const v = k === 'india' ? ind.india : vals[k];
         const name = k === 'india' ? 'India' : `<a href="state.html?s=${k}">${SOI.esc(D.stateBy[k].name)}</a>`;
-        const sp = k !== 'india' && D.series[id] ? SOI.spark(D.series[id][k], '#14274E') : '';
+        const sp = k !== 'india' && D.series[id] ? SOI.spark(SOI.seriesPts(id, k), '#14274E') : '';
         return `<tr class="${k === 'india' ? 'india' : ''}"><td class="num muted">${r || ''}</td><td>${name}</td><td class="num">${SOI.show(v, ind)}</td><td><div class="bar" style="width:${Math.max(1, Math.abs(v) / max * 100)}%;${k === 'india' ? 'background:var(--saffron)' : ''}"></div></td><td>${sp}</td></tr>`;
       }).join('') + '</tbody>';
   }

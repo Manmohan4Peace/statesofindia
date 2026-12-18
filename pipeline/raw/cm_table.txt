@@ -1,0 +1,94 @@
+State	CM Net Salary per month (including other emoluments and allowances)
+Telangana	â¹400,000 (US$4,300) (Including Salary received as MLC/MLA)
+Delhi	â¹390,000 (US$4,200) (Including Salary received as MLA)
+Uttar Pradesh	â¹365,000 (US$3,900) (Including Salary received as MLC/MLA)
+Maharashtra	â¹340,000 (US$3,600) (Including Salary received as MLC/MLA)
+Andhra Pradesh	â¹335,000 (US$3,600) (Including Salary received as MLC/MLA)
+Gujarat	â¹321,000 (US$3,400) (Including Salary received as MLA)
+Himachal Pradesh	â¹310,000 (US$3,300) (Including Salary received as MLA)
+Haryana	â¹288,000 (US$3,100) (Including Salary received as MLA)
+Jharkhand	â¹272,000 (US$2,900) (Including Salary received as MLA)
+Madhya Pradesh	â¹255,000 (US$2,700) (Including Salary received as MLA)
+Chhattisgarh	â¹230,000 (US$2,500) (Including Salary received as MLA)
+Punjab	â¹230,000 (US$2,500) (Including Salary received as MLA)
+Goa	â¹220,000 (US$2,400) (Including Salary received as MLA)
+Bihar	â¹215,000 (US$2,300) (Including Salary received as MLC/MLA)
+West Bengal	â¹210,000 (US$2,200) (Including Salary received as MLA)
+Tamil Nadu	â¹285,000 (US$3,000) (Including Salary received as MLA)
+Karnataka	â¹200,000 (US$2,100) (Including Salary received as MLC/MLA)
+Sikkim	â¹190,000 (US$2,000) (Including Salary received as MLA)
+Kerala	â¹185,000 (US$2,000) (Including Salary received as MLA)
+Rajasthan	â¹300,000 (US$3,200) (Including Salary received as MLA)
+Uttarakhand	â¹175,000 (US$1,900) (Including Salary received as MLA)
+Assam	â¹160,000 (US$1,700) (Including Salary received as MLA)
+Odisha	â¹160,000 (US$1,700)(Including Salary received as MLA)
+Meghalaya	â¹150,000 (US$1,600) (Including Salary received as MLA)
+Arunachal Pradesh	â¹133,000 (US$1,400) (Including Salary received as MLA)
+Manipur	â¹120,000 (US$1,300) (Including Salary received as MLA)
+Mizoram 	â¹120,000 (US$1,300) (Including Salary received as MLA)
+Puducherry	â¹120,000 (US$1,300) (Including Salary received as MLA)
+Nagaland	â¹110,000 (US$1,200) (Including Salary received as MLA)
+Tripura	â¹105,000 (US$1,100) (Including Salary received as MLA)
+#TABLE
+State/UT	List	Portrait	Officeholder	Took office (tenure length)	Political Party	National Alliance	State/UT Alliance (Regional Alliance)	Ministry	Constituency	Election	Appointed by	Ref
+Andhra Pradesh	List		N. Chandrababu Naidu	12 June 2024 (2 years, 189 days)	TDP		NDA{rs9}	Kutami	Naidu IV	Kuppam	2024	Syed Abdul Nazeer	
+Arunachal Pradesh	List		Pema Khandu	17 July 2016 (10 years, 154 days)	BJP{rs8}	{rs8}	NEDA{rs2}	Khandu V	Mukto	2024	Kaiwalya Trivikram Parnaik	
+Assam	List		Himanta Biswa Sarma	10 May 2021 (5 years, 222 days)	Sarma II	Jalukbari	2026	Lakshman Acharya	
+Bihar	List		Samrat Choudhary	15 April 2026 (247 days)	NDA{rs6}	Choudhary	Tarapur	2025	Syed Ata Hasnain	
+Chhattisgarh	List		Vishnu Deo Sai	13 December 2023 (3 years, 5 days)	Sai	Kunkuri	2023	Biswabhusan Harichandan	
+Delhi	List		Rekha Gupta	20 February 2025 (1 year, 301 days)	Gupta	Shalimar Bagh	2025	V. K. Saxena	
+Goa	List		Pramod Sawant	19 March 2019 (7 years, 274 days)	Sawant II	Sanquelim	2022	P. S. Sreedharan Pilliai	
+Gujarat	List		Bhupendrabhai Patel	13 September 2021 (5 years, 96 days)	Patel II	Ghatlodia	2022	Acharya Devvrat	
+Haryana	List		Nayab Singh Saini	12 March 2024 (2 years, 281 days)	Saini II	Ladwa	2024	Bandaru Dattatreya	
+Himachal Pradesh	List		Sukhvinder Singh Sukhu	11 December 2022 (4 years, 7 days)	INC		INDIA{rs5}	INDIA	Sukhu	Nadaun	2022	Rajendra Arlekar	
+Jammu and Kashmir	List		Omar Abdullah	16 October 2024 (2 years, 63 days)	JKNC		JKNC-led INDIA	Abdullah II	Ganderbul	2024	Manoj Sinha	
+Jharkhand	List		Hemant Soren	4 July 2024 (2 years, 167 days)	JMM		MGB	Soren IV	Barhi	2024	Santosh Kumar Gangwar	
+Karnataka	List		D. K. Shivakumar	3 June 2026 (198 days)	INC{rs2}	{rs2}	INDIA	Shivakumar	Kanakapura	2023	Thawar Chand Gehlot	
+Kerala	List		V. D. Satheesan	18 May 2026 (214 days)	UDF	Satheesan	Paravur	2026	Rajendra Arlekar	
+Madhya Pradesh	List		Mohan Yadav	13 December 2023 (3 years, 5 days)	BJP{rs3}	{rs3}	NDA{rs4}	NDA	Yadav	Ujjain South	2023	Mangubhai C. Patel	
+Maharashtra	List		Devendra Fadnavis	5 December 2024 (2 years, 13 days)	MY	Fadnavis III	Nagpur South West	2024	C. P. Radhakrishnan	
+Manipur	List		Yumnam Khemchand Singh	4 February 2026 (317 days)	NEDA	Singh	Singjamei	2022	Ajay Kumar Bhalla	
+Meghalaya	List		Conrad Sangma	6 March 2018 (8 years, 287 days)	NPP		MDA (NEDA)	Sangma II	South Tura	2023	Phagu Chauhan	
+Mizoram	List		Lalduhoma	8 December 2023 (3 years, 10 days)	ZPM		None	None	Lalduhoma	Serchhip	2023	Kambhampati Hari Babu	
+Nagaland	List		Neiphiu Rio	8 March 2018 (8 years, 285 days)	NPF		NDA{rs3}	PDA (NEDA)	Rio V	Northern Angami II	2023	La. Ganesan	
+Odisha	List		Mohan Charan Majhi	12 June 2024 (2 years, 189 days)	BJP		NDA	Majhi	Keonjhar	2024	Raghubar Das	
+Puducherry	List		N. Rangaswamy	7 May 2021 (5 years, 225 days)	AINRC		AINRC+	Rangasamy V	Mangalam	2026	Kuniyil Kailashnathan	
+Punjab	List		Bhagwant Mann	16 March 2022 (4 years, 277 days)	AAP		None	None	Mann	Dhuri	2022	Banwarilal Purohit	
+Rajasthan	List		Bhajan Lal Sharma	15 December 2023 (3 years, 3 days)	BJP		NDA{rs2}	NDA	Sharma	Sanganer	2023	Kalraj Mishra	
+Sikkim	List		Prem Singh Tamang	27 May 2019 (7 years, 205 days)	SKM		NEDA	Tamang II	Rhenock	2024	Lakshman Acharya	
+Tamil Nadu	List		C. Joseph Vijay	10 May 2026 (222 days)	TVK		INDIA{rs2}	TVK+	Vijay	Perambur	2026	Rajendra Vishwanath Arlekar	
+Telangana	List		Revanth Reddy	7 December 2023 (3 years, 11 days)	INC		INDIA	Reddy	Kodangal	2023	Tamilisai Soundrararajan	
+Tripura	List		Manik Saha	15 May 2022 (4 years, 217 days)	BJP{rs4}	{rs4}	NDA{rs4}	NEDA	Saha II	Town Bordowali	2023	Satyadev Narayan Arya	
+Uttar Pradesh	List		Yogi Adityanath	19 March 2017 (9 years, 274 days)	NDA{rs3}	Yogi II	Gorakhpur Urban	2022	Anandiben Patel	
+Uttarakhand	List		Pushkar Singh Dhami	4 July 2021 (5 years, 167 days)	Dhami II	Champawat	2022	Gurmit Singh	
+West Bengal	List		Suvendu Adhikari	9 May 2026 (223 days)	Adhikari	Bhabanipur	2026	R. N. Ravi	
+
+#TABLE
+State	List	Portrait	Officeholder	Took office (tenure length)	Party	Chief Minister	Chief Minister's Party	State/UT Alliance (Regional Alliance)	National Alliance	Ref
+Andhra Pradesh	List		Konidela Pawan Kalyan	12 June 2024 2 years, 189 days	JSP		N. Chandrababu Naidu	TDP		Kutami	NDA{rs7}	
+Arunachal Pradesh	List		Chowna Mein	16 July 2016 10 years, 155 days	BJP		Pema Khandu	BJP{rs6}		NDA (NEDA)	
+Bihar{rs2}	List{rs2}		Bijendra Prasad Yadav	15 April 2026 247 days{rs2}	JD (U){rs2}	{rs2}	Samrat Chaudhary{rs2}	{rs2}	NDA{rs5}	
+	Vijay Kumar Chaudhary	
+Chhattisgarh{rs2}	List{rs2}		Arun Sao	13 December 2023 3 years, 5 days{rs2}	BJP{rs3}	{rs3}	Vishnu Deo Sai{rs2}	{rs3}	{rs2}
+	Vijay Sharma
+Gujarat	List		Harsh Rameshbhai Sanghavi	17 October 2025 1 year, 62 days	Bhupendrabhai Patel	
+Himachal Pradesh	List		Mukesh Agnihotri	11 December 2022 4 years, 7 days	INC		Sukhvinder Singh Sukhu	INC		INDIA	INDIA{rs3}	
+Jammu and Kashmir	List		Surinder Kumar Choudhary	16 October 2024 2 years, 63 days	JKNC		Omar Abdullah	JKNC		JKNC-led INDIA	
+Karnataka	List		G. Parameshwara	3 June 2026 198 days	INC		D. K. Shivakumar	INC		INDIA	
+Madhya Pradesh{rs2}	List{rs2}		Rajendra Shukla	13 December 2023 3 years, 5 days{rs2}	BJP{rs2}	{rs2}	Mohan Yadav{rs2}	BJP{rs6}	{rs2}	NDA{rs2}	NDA{rs14}	
+	Jagdish Devda	
+Maharashtra{rs2}	List{rs2}		Eknath Sambhaji Shinde	5 December 2024 2 years, 13 days	SHS		Devendra Fadnavis{rs2}	{rs2}	MY{rs2}	{rs2}
+	Sunetra Ajit Pawar	31 January 2026 321 days	NCP	
+Manipur{rs2}	List{rs2}		Nemcha Kipgen	4 February 2026 317 days{rs2}	BJP		Y. Khemchand Singh{rs2}	{rs2}	NDA (NEDA){rs2}	
+	Losii Dikho	NPF		
+Meghalaya{rs2}	List{rs2}		Prestone Tynsong	6 March 2018 8 years, 287 days	NPP{rs2}	{rs2}	Conrad Sangma{rs2}	NPP{rs2}	{rs2}	MDA (NEDA){rs2}	
+	Sniawbhalang Dhar	7 March 2023 3 years, 286 days	
+Nagaland{rs2}	List{rs2}		Yanthungo Patton	9 March 2018 8 years, 284 days	BJP		Neiphiu Rio{rs2}	NPF{rs2}	{rs2}	PDA (NEDA){rs2}	
+	Taditui Rangkau Zeliang	7 March 2023 3 years, 286 days	NPF		
+Odisha{rs2}	List{rs2}		Kanak Vardhan Singh Deo	12 June 2024 2 years, 189 days{rs2}	BJP{rs4}	{rs4}	Mohan Charan Majhi{rs2}	BJP{rs4}	{rs4}	NDA{rs4}	
+	Pravati Parida	
+Rajasthan{rs2}	List{rs2}		Diya Kumari	15 December 2023 3 years, 3 days{rs2}	Bhajan Lal Sharma{rs2}	
+	Prem Chand Bairwa	
+Telangana	List		Mallu Bhatti Vikramarka	7 December 2023 3 years, 11 days	INC		Revanth Reddy	INC		INDIA	
+Uttar Pradesh{rs2}	List{rs2}		Keshav Prasad Maurya	19 March 2017 9 years, 274 days	BJP{rs2}	{rs4}	Yogi Adityanath{rs2}	BJP{rs2}	{rs4}	NDA{rs2}	
+	Brajesh Pathak	25 March 2022 4 years, 268 days	

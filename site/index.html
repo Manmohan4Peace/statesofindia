@@ -1,82 +1,80 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>StatesOfIndia · Compare states. Plan better.</title>
-<meta name="claude:search" content="A free website for comparing any two Indian states side by side on public data: income, growth, jobs, health, schooling, gender, infrastructure and state finances. Visitors pick two states and see values, ranks, where every state sits and how many years one is behind the other, with the source and year for each figure. Navy and saffron design with strip charts and ranked bar tables, like a state dashboard or data explorer.">
-<meta name="description" content="Compare any two Indian states side by side on public data: income, jobs, health, education, gender, infrastructure and state finances. Every number cited.">
-<meta property="og:title" content="StatesOfIndia · Compare states. Plan better."><meta property="og:image" content="assets/social-card-a-compare.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-<link rel="icon" href="assets/favicon-a-compare.svg"><link rel="stylesheet" href="assets/style.css">
-</head>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StatesOfIndia · The state of India, state by state</title>
+<meta name="claude:search" content="StatesOfIndia: a free website that asks why Indian states are poor, unequal and volatile. Visitors compare many states at once, sector by sector (health, education, agriculture, industry, jobs, government budget, crime, exports), over a chosen span of years, with ranked bar charts, trend lines, a colour-coded India map and per-state highlight cards. A Know the state page shows the Chief Minister, Governor, High Court Chief Justice and assembly, a full profile, and projections from past trends. Navy and saffron design, available in 22 Indian languages.">
+<meta name="description" content="Why are states poor, unequal and volatile? Compare every Indian state, every sector, across time. Free, with every figure cited.">
+<meta property="og:title" content="StatesOfIndia · The state of India, state by state"><meta property="og:image" content="assets/social-card.svg">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css"></head>
 <body>
 <div class="hero">
-  <img class="hero-mark" src="assets/icon-a-compare.svg" alt="">
+  <img class="hero-mark" src="assets/icon.svg" alt="">
   <div class="wrap">
-    <div class="kicker">Compare states · Plan better</div>
-    <h1>Why are states poor, unequal and volatile? How can they become rich, equal and stable?</h1>
-    <p class="lede">Put any two Indian states side by side on income, jobs, health, schooling, women's lives, infrastructure and state finances. Every figure comes from an official public source, with its year and a quality grade.</p>
-    <form class="picker" action="compare.html">
-      <label>First state<select name="a" id="a"></select></label>
-      <label>Second state<select name="b" id="b"></select></label>
-      <button class="btn" type="submit">Compare</button>
-    </form>
+    <div class="kicker" data-t="strap"></div>
+    <h1 data-t="hero_h"></h1>
+    <p class="sub" data-t="hero_sub"></p>
+    <div class="picker" style="display:block">
+      <div class="small" style="font-weight:800;color:var(--slate);margin-bottom:8px" data-t="choose"></div>
+      <div class="chips" id="chips"></div>
+      <div style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-top:14px">
+        <label style="min-width:220px;flex:1"><span data-t="sector"></span><select id="sec"></select></label>
+        <a class="btn" id="go" href="compare.html" data-t="compare"></a>
+      </div>
+    </div>
   </div>
 </div>
 <main>
   <section class="wrap">
-    <h2>Popular comparisons</h2>
-    <div class="quick">
-      <a href="compare.html?a=bihar&b=tamil-nadu">Bihar vs Tamil Nadu</a>
-      <a href="compare.html?a=uttar-pradesh&b=maharashtra">Uttar Pradesh vs Maharashtra</a>
-      <a href="compare.html?a=kerala&b=gujarat">Kerala vs Gujarat</a>
-      <a href="compare.html?a=odisha&b=west-bengal">Odisha vs West Bengal</a>
-      <a href="compare.html?a=telangana&b=andhra-pradesh">Telangana vs Andhra Pradesh</a>
-      <a href="compare.html?a=jharkhand&b=chhattisgarh">Jharkhand vs Chhattisgarh</a>
-      <a href="compare.html?a=assam&b=tripura">Assam vs Tripura</a>
-      <a href="compare.html?a=punjab&b=haryana">Punjab vs Haryana</a>
+    <div class="two">
+      <div class="card"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px"><h2 style="margin:0" data-t="map"></h2><select id="mapind" style="flex:1;min-width:220px"></select></div>
+        <div id="map"></div><p class="tiny muted">Click a state to know it.</p></div>
+      <div><h2>The gap at a glance</h2><p class="small muted">Best and furthest-behind larger state on headline measures.</p><div class="grid" id="glance" style="gap:10px"></div></div>
     </div>
   </section>
   <section class="wrap" style="padding-top:0">
-    <div class="grid g3" id="stats"></div>
+    <h2>Compare by sector</h2>
+    <div class="grid g4" id="sectors"></div>
   </section>
-  <section class="wrap" style="padding-top:0">
-    <h2>The gap at a glance</h2>
-    <p class="muted">Highest and lowest among the larger states (population above about 20 million) on a few headline measures. Click any measure for every state.</p>
-    <div class="grid g2" id="glance"></div>
-  </section>
-  <section class="wrap" style="padding-top:0">
-    <div class="grid g4">
-      <div class="card"><h3>Four pillars</h3><p class="small muted">Economy; People; Infrastructure and environment; Governance, fiscal and political. Each indicator sits in one sector of one pillar.</p></div>
-      <div class="card"><h3>Fair comparisons</h3><p class="small muted">Ranks are shown among all states and within peer groups, so Goa is not judged against Uttar Pradesh.</p></div>
-      <div class="card"><h3>Sources you can check</h3><p class="small muted">RBI, MoSPI, SRS, NFHS, UDISE+, NITI Aayog and the Census. Each figure links to its source and carries a grade from A to D.</p></div>
-      <div class="card"><h3>Built in phases</h3><p class="small muted">Sector pages, hypotheses, composite indices and a states-versus-countries view are next. <a href="about.html">See the roadmap</a>.</p></div>
-    </div>
-  </section>
+  <section class="wrap" style="padding-top:0"><div class="grid g3" id="stats"></div></section>
 </main>
-<script src="assets/core.js"></script>
+<script src="assets/i18n.js"></script><script src="assets/core.js"></script>
 <script>
 (async () => {
   const D = await SOI.load(); SOI.header('home');
-  SOI.stateOptions(document.getElementById('a'), 'bihar'); SOI.stateOptions(document.getElementById('b'), 'tamil-nadu');
-  const n = D.indicators.length, cnt = Object.values(D.values).reduce((s, v) => s + Object.keys(v).length, 0);
-  document.getElementById('stats').innerHTML = [
-    [D.states.length, 'states and union territories'], [n, 'indicators in this first release'], [cnt.toLocaleString('en-IN'), 'state-level data points, each with its source']
-  ].map(([v, t]) => `<div class="card"><div style="font-size:2rem;font-weight:800;color:var(--navy)">${v}</div><div class="muted">${t}</div></div>`).join('');
+  const { T, esc, show, PAL } = SOI;
+  let sel = ['bihar', 'uttar-pradesh', 'maharashtra', 'tamil-nadu', 'kerala'];
+  const secSel = document.getElementById('sec');
+  function chips() {
+    document.getElementById('chips').innerHTML = sel.map((k, i) => `<span class="chip"><i style="background:${PAL[i]}"></i>${esc(D.stateBy[k].name)}<button data-k="${k}" aria-label="Remove">×</button></span>`).join('') +
+      (sel.length < SOI.MAXSEL ? `<span class="chip add"><select id="add" aria-label="Add a state"></select></span>` : '');
+    const a = document.getElementById('add'); if (a) { SOI.stateOptions(a, '', '+ ' + T('add')); [...a.options].forEach(o => o.disabled = sel.includes(o.value)); a.onchange = () => { if (a.value) { sel.push(a.value); chips(); } }; }
+    secSel.innerHTML = `<option value="all">${esc(T('all'))}</option>` + D.secOrder.map(s => `<option value="${esc(s)}"${s === (secSel.value || 'Health') ? ' selected' : ''}>${esc(T(s))}</option>`).join('');
+    link();
+  }
+  const link = () => document.getElementById('go').href = `compare.html?s=${sel.join(',')}&sector=${encodeURIComponent(secSel.value || 'Health')}`;
+  secSel.onchange = link;
+  document.getElementById('chips').onclick = e => { const b = e.target.closest('button[data-k]'); if (b) { sel = sel.filter(k => k !== b.dataset.k); chips(); } };
+  const ms = document.getElementById('mapind');
+  ms.innerHTML = D.secOrder.map(s => `<optgroup label="${esc(s)}">` + D.indicators.filter(i => i.sector === s).map(i => `<option value="${i.id}"${i.id === 'pcnsdp' ? ' selected' : ''}>${esc(i.label)}</option>`).join('') + '</optgroup>').join('');
+  const drawMap = () => SOI.map(document.getElementById('map'), ms.value, [], k => location.href = 'state.html?s=' + k);
+  ms.onchange = drawMap; drawMap();
   const large = D.states.filter(s => s.group === 'Large').map(s => s.slug);
-  const show = ['pcnsdp', 'imr', 'mpi', 'w_sec', 'stunting', 'debt'];
-  document.getElementById('glance').innerHTML = show.map(id => {
+  document.getElementById('glance').innerHTML = ['pcnsdp', 'imr', 'mpi', 'ur_urban', 'conviction', 'debt'].map(id => {
     const ind = D.indBy[id], v = D.values[id];
-    const ks = large.filter(k => v[k] !== undefined).sort((x, y) => (ind.dir === -1 ? 1 : -1) * (v[x] - v[y]));
-    const best = ks[0], worst = ks[ks.length - 1];
-    return `<div class="card"><a href="indicator.html?id=${id}" style="font-weight:700;text-decoration:none">${SOI.esc(ind.label)}</a>
-      <div class="small muted">${SOI.esc(ind.unit)} · ${ind.year}${ind.india != null ? ' · India ' + SOI.show(ind.india, ind) : ''}</div>
-      <div style="display:flex;justify-content:space-between;margin-top:10px;gap:10px">
-        <div><div class="tiny muted">Best large state</div><b>${D.stateBy[best].name}</b><div class="val"><span class="n">${SOI.show(v[best], ind)}</span></div></div>
-        <div style="text-align:right"><div class="tiny muted">Furthest behind</div><b>${D.stateBy[worst].name}</b><div class="val"><span class="n">${SOI.show(v[worst], ind)}</span></div></div>
-      </div><a class="small" href="compare.html?a=${worst}&b=${best}">Compare these two →</a></div>`;
+    const ks = large.filter(k => v[k] != null).sort((x, y) => (ind.dir === -1 ? 1 : -1) * (v[x] - v[y])), b = ks[0], w = ks[ks.length - 1];
+    return `<div class="card" style="padding:12px 14px"><a href="indicator.html?id=${id}" style="font-weight:700;text-decoration:none">${esc(ind.label)}</a> <span class="tiny muted">${esc(ind.year)}</span>
+      <div style="display:flex;justify-content:space-between;gap:10px;margin-top:6px;font-size:.92rem"><span><span style="color:var(--green);font-weight:800">▲</span> ${esc(D.stateBy[b].name)} <b>${show(v[b], ind)}</b></span><span><span style="color:#B3401E;font-weight:800">▼</span> ${esc(D.stateBy[w].name)} <b>${show(v[w], ind)}</b></span></div></div>`;
   }).join('');
+  const counts = {}; D.indicators.forEach(i => counts[i.sector] = (counts[i.sector] || 0) + 1);
+  function sectors() {
+    document.getElementById('sectors').innerHTML = D.secOrder.map(s => `<a class="card" style="text-decoration:none;padding:14px 16px" href="compare.html?s=${sel.join(',')}&sector=${encodeURIComponent(s)}"><b style="color:var(--navy)">${esc(T(s))}</b><div class="tiny muted">${counts[s]} measures · ${esc(T(D.sectors.find(x => x.id === s).pillar))}</div></a>`).join('');
+  }
+  const n = D.indicators.length, cnt = Object.values(D.values).reduce((s, v) => s + Object.keys(v).length, 0) + Object.values(D.series).reduce((s, v) => s + Object.values(v).reduce((a, x) => a + Object.keys(x).length, 0), 0);
+  document.getElementById('stats').innerHTML = [[D.states.length, 'states and union territories'], [n, 'measures across ' + D.secOrder.length + ' sectors'], [cnt.toLocaleString('en-IN'), 'data points, each with its source']]
+    .map(([v, t]) => `<div class="card"><div style="font-size:2rem;font-weight:800;color:var(--navy)">${v}</div><div class="muted">${t}</div></div>`).join('');
+  chips(); sectors();
+  document.addEventListener('soi-lang', () => { chips(); sectors(); });
 })();
-</script>
-</body>
-</html>
+</script></body></html>

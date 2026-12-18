@@ -4,16 +4,16 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Indicators · StatesOfIndia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-<link rel="icon" href="assets/favicon-a-compare.svg"><link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <div class="cmp-head"><div class="wrap">
   <h1>Indicators</h1>
-  <p class="muted" style="max-width:760px">Every measure on the site, grouped by pillar and sector. Core indicators appear in every two-state comparison. Click a measure to see every state ranked, its source and a CSV.</p>
+  <p class="muted" style="max-width:760px">Every measure on the site, grouped by pillar and sector (social, economic, political, infrastructure, demography). Click a measure to see every state ranked, its source and a CSV.</p>
   <input type="search" id="q" placeholder="Search indicators, e.g. infant mortality, debt, women" style="width:100%;max-width:520px">
 </div></div>
 <main class="wrap" id="list"></main>
-<script src="assets/core.js"></script>
+<script src="assets/i18n.js"></script><script src="assets/core.js"></script>
 <script>
 (async () => {
   const D = await SOI.load(); SOI.header('indicators');

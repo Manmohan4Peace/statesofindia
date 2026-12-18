@@ -1,158 +1,288 @@
-/* StatesOfIndia — shared data and layout helpers */
+/* StatesOfIndia — shared data, charts, language and layout helpers (no build step). */
 const SOI = (() => {
-  const PILLARS = ['Economy', 'People', 'Infrastructure and environment', 'Governance, fiscal and political'];
+  const PILLARS = ['Social', 'Economic', 'Political', 'Infrastructure', 'Demography'];
   const GROUPS = { 'Large': 'large states', 'Small and hill': 'small and hill states', 'North East': 'North East states', 'Union Territory': 'Union Territories' };
-  let DATA = null;
+  // Validated 8-slot categorical palette (dataviz reference instance). Colour follows the state, never its rank.
+  const PAL = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647'];
+  const MAXSEL = 8;
+  const SEQ = ['#cce3fd', '#9dc8f7', '#6aabf1', '#338ced', '#2370cd', '#1757ac', '#0e3d7e'];
+  let DATA = null, MAP = null;
 
+  /* ---------- language ---------- */
+  let LANG = localStorage.getItem('soi-lang') || 'en';
+  function T(k) { return (SOI_STR[LANG] && SOI_STR[LANG][k]) || SOI_STR.en[k] || k; }
+  function applyLang(root = document) {
+    document.documentElement.lang = LANG;
+    root.querySelectorAll('[data-t]').forEach(e => { e.textContent = T(e.dataset.t); e.dir = 'auto'; });
+    if (LANG !== 'en' && SOI_FONTS[LANG] && !document.getElementById('font-' + LANG)) {
+      const l = document.createElement('link'); l.id = 'font-' + LANG; l.rel = 'stylesheet';
+      l.href = `https://fonts.googleapis.com/css2?family=${SOI_FONTS[LANG]}:wght@400;700&display=swap`; document.head.appendChild(l);
+    }
+    const n = document.getElementById('lang-note');
+    if (n) { n.hidden = LANG === 'en'; n.textContent = T('lang_note'); n.dir = SOI_RTL.includes(LANG) ? 'rtl' : 'ltr'; }
+  }
+  function setLang(l) { LANG = l; localStorage.setItem('soi-lang', l); applyLang(); document.dispatchEvent(new Event('soi-lang')); }
+
+  /* ---------- data ---------- */
   async function load() {
     if (DATA) return DATA;
-    const r = await fetch('data/states.json');
-    DATA = await r.json();
-    const secOrder = [];
-    DATA.indicators.forEach(i => { const k = i.pillar + '|' + i.sector; if (!secOrder.includes(k)) secOrder.push(k); });
-    DATA.indicators = DATA.indicators.map((x, n) => [x, n]).sort((x, y) =>
-      (PILLARS.indexOf(x[0].pillar) - PILLARS.indexOf(y[0].pillar)) || (secOrder.indexOf(x[0].pillar + '|' + x[0].sector) - secOrder.indexOf(y[0].pillar + '|' + y[0].sector)) || (x[1] - y[1])).map(x => x[0]);
+    DATA = await (await fetch('data/states.json')).json();
     DATA.stateBy = Object.fromEntries(DATA.states.map(s => [s.slug, s]));
     DATA.indBy = Object.fromEntries(DATA.indicators.map(i => [i.id, i]));
+    DATA.secOrder = DATA.sectors.map(s => s.id);
     return DATA;
   }
+  async function loadMap() { if (!MAP) MAP = await (await fetch('data/map.json')).json(); return MAP; }
 
-  function fmt(v, ind) {
+  function fmt(v, ind, dp) {
     if (v === null || v === undefined || Number.isNaN(v)) return '–';
-    const dp = ind && ind.dp !== undefined ? ind.dp : 1;
+    if (dp === undefined) dp = ind && ind.dp !== undefined ? ind.dp : 1;
     return Number(v).toLocaleString('en-IN', { minimumFractionDigits: dp, maximumFractionDigits: dp });
   }
-  function unitShort(ind) {
-    const u = ind.unit;
-    if (u === '%' ) return '%';
-    if (u === '₹') return '';
-    return '';
-  }
-  function show(v, ind) {
+  function show(v, ind, dp) {
     if (v === null || v === undefined) return '–';
-    if (ind.unit === '₹') return '₹' + fmt(v, ind);
-    if (ind.unit === '%') return fmt(v, ind) + '%';
-    return fmt(v, ind);
+    if (ind.unit === '₹') return '₹' + fmt(v, ind, dp);
+    if (ind.unit === '%' || ind.unit.startsWith('% of')) return fmt(v, ind, dp) + '%';
+    return fmt(v, ind, dp);
   }
-
-  // Rank: 1 = best. dir 0 (neutral) ranks from highest.
+  function unit(ind) { return ind.unit === '%' || ind.unit === '₹' ? '' : ind.unit.startsWith('% of') ? ind.unit.slice(2) : ind.unit; }
   function rank(indId, slug, pool) {
     const ind = DATA.indBy[indId], vals = DATA.values[indId] || {};
     if (vals[slug] === undefined) return null;
     const keys = Object.keys(vals).filter(k => !pool || pool.includes(k));
     const d = ind.dir === -1 ? 1 : -1;
     const sorted = keys.sort((x, y) => d * (vals[x] - vals[y]));
-    const v = vals[slug];
-    const r = sorted.findIndex(k => vals[k] === v) + 1;
-    return { r, n: keys.length };
+    return { r: sorted.findIndex(k => vals[k] === vals[slug]) + 1, n: keys.length };
   }
-  function groupPool(slug) {
-    const g = DATA.stateBy[slug].group;
-    return DATA.states.filter(s => s.group === g).map(s => s.slug);
-  }
-  // percentile 0..1 where 1 = best, within a pool
-  function pctile(indId, slug, pool) {
-    const rk = rank(indId, slug, pool);
-    if (!rk || rk.n < 2) return null;
-    return 1 - (rk.r - 1) / (rk.n - 1);
-  }
+  function groupPool(slug) { const g = DATA.stateBy[slug].group; return DATA.states.filter(s => s.group === g).map(s => s.slug); }
+  function pctile(indId, slug, pool) { const rk = rank(indId, slug, pool); return rk && rk.n > 1 ? 1 - (rk.r - 1) / (rk.n - 1) : null; }
   function better(ind, a, b) {
-    if (a === undefined || b === undefined || a === null || b === null || ind.dir === 0 || a === b) return 0;
+    if (a == null || b == null || ind.dir === 0 || a === b) return 0;
     return (ind.dir === 1 ? a > b : a < b) ? 1 : -1;
   }
+  // "2011-12" -> 2011.5, "2019-21" -> 2020, "2024" -> 2024
+  function yx(y) {
+    const m = String(y).match(/^(\d{4})(?:-(\d{2,4}))?/); if (!m) return null;
+    const a = +m[1]; if (!m[2]) return a;
+    const b = m[2].length === 2 ? Math.floor(a / 100) * 100 + +m[2] : +m[2];
+    return (a + b) / 2;
+  }
+  function seriesPts(indId, slug, lo = -1e9, hi = 1e9) {
+    const s = ((DATA.series[indId] || {})[slug]) || {};
+    return Object.entries(s).filter(([, v]) => v != null).map(([y, v]) => ({ y, x: yx(y), v })).filter(p => p.x != null && p.x >= lo && p.x <= hi + .99).sort((a, b) => a.x - b.x);
+  }
 
+  /* ---------- projection: least-squares trend with an 80% prediction interval ---------- */
+  const T80 = [0, 3.078, 1.886, 1.638, 1.533, 1.476, 1.440, 1.415, 1.397, 1.383, 1.372, 1.363, 1.356, 1.350, 1.345, 1.341, 1.337, 1.333, 1.330, 1.328, 1.325];
+  function project(pts, ind, toX, maxN = 10) {
+    const p = pts.slice(-maxN); if (p.length < 4) return null;
+    // Log scale (proportional change) for positive counts, money and rates; straight line for shares, years and scores.
+    const logm = !/^%|years|score/.test(ind.unit) && ind.dir !== 0 || ['pop', 'birth_rate'].includes(ind.id);
+    const tf = v => logm ? Math.log(v) : v, inv = v => logm ? Math.exp(v) : v;
+    if (logm && p.some(q => q.v <= 0)) return null;
+    const n = p.length, xs = p.map(q => q.x), ys = p.map(q => tf(q.v));
+    const xm = xs.reduce((a, b) => a + b) / n, ym = ys.reduce((a, b) => a + b) / n;
+    let sxx = 0, sxy = 0; xs.forEach((x, i) => { sxx += (x - xm) ** 2; sxy += (x - xm) * (ys[i] - ym); });
+    const b = sxy / sxx, a = ym - b * xm;
+    let sse = 0; xs.forEach((x, i) => sse += (ys[i] - (a + b * x)) ** 2);
+    const s = Math.sqrt(sse / (n - 2)), t = T80[Math.min(n - 2, 20)] || 1.282;
+    const lastX = xs[n - 1], out = [];
+    const clamp = v => (ind.unit.startsWith('%') && !/GSDP|GSVA|a year/.test(ind.unit)) ? Math.max(0, Math.min(100, v)) : (logm || ind.dir !== 0 ? Math.max(0, v) : v);
+    for (let x = Math.floor(lastX) + 1; x <= toX; x++) {
+      const se = s * Math.sqrt(1 + 1 / n + (x - xm) ** 2 / sxx);
+      const m = a + b * x;
+      out.push({ x, v: clamp(inv(m)), lo: clamp(inv(m - t * se)), hi: clamp(inv(m + t * se)) });
+    }
+    return { pts: out, slope: b, log: logm, n, from: p[0].y, to: p[n - 1].y };
+  }
+
+  /* ---------- small DOM helpers ---------- */
   function qs(k) { return new URLSearchParams(location.search).get(k); }
   function setQs(obj) {
     const p = new URLSearchParams(location.search);
     Object.entries(obj).forEach(([k, v]) => v ? p.set(k, v) : p.delete(k));
     history.replaceState(null, '', location.pathname + '?' + p.toString());
   }
-  function el(tag, attrs = {}, html = '') {
-    const e = document.createElement(tag);
-    Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v));
-    if (html) e.innerHTML = html;
-    return e;
-  }
+  function el(tag, attrs = {}, html = '') { const e = document.createElement(tag); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); if (html) e.innerHTML = html; return e; }
   function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
-
-  function stateOptions(sel, current, exclude) {
+  function stateOptions(sel, current, placeholder) {
     const groups = {};
     DATA.states.forEach(s => (groups[s.type] = groups[s.type] || []).push(s));
-    sel.innerHTML = Object.entries(groups).map(([t, list]) =>
-      `<optgroup label="${t}s">` + list.map(s => `<option value="${s.slug}"${s.slug === current ? ' selected' : ''}>${esc(s.name)}</option>`).join('') + '</optgroup>'
-    ).join('');
+    sel.innerHTML = (placeholder ? `<option value="">${esc(placeholder)}</option>` : '') + Object.entries(groups).map(([t, list]) =>
+      `<optgroup label="${t}s">` + list.map(s => `<option value="${s.slug}"${s.slug === current ? ' selected' : ''}>${esc(s.name)}</option>`).join('') + '</optgroup>').join('');
   }
-
-  // Tooltip
   let tipEl;
   function tip(e, html) {
     if (!tipEl) { tipEl = el('div', { class: 'tip', role: 'status' }); document.body.appendChild(tipEl); }
     if (!html) { tipEl.style.opacity = 0; return; }
     tipEl.innerHTML = html; tipEl.style.opacity = 1;
-    const x = Math.min(e.clientX + 12, innerWidth - tipEl.offsetWidth - 8);
-    tipEl.style.left = x + 'px'; tipEl.style.top = (e.clientY - 34) + 'px';
+    const x = Math.min(e.clientX + 14, innerWidth - tipEl.offsetWidth - 8);
+    tipEl.style.left = x + 'px'; tipEl.style.top = Math.max(8, e.clientY - tipEl.offsetHeight - 10) + 'px';
+  }
+  function csv(rows, name) {
+    const body = rows.map(r => r.map(c => /[",\n]/.test(String(c ?? '')) ? '"' + String(c).replace(/"/g, '""') + '"' : (c ?? '')).join(',')).join('\n');
+    const a = el('a', { href: 'data:text/csv;charset=utf-8,' + encodeURIComponent(body), download: name }); document.body.appendChild(a); a.click(); a.remove();
   }
 
-  // Strip plot: every state as a faint dot on one axis, A and B highlighted, India as a tick.
-  function strip(indId, a, b) {
+  /* ---------- charts ---------- */
+  function niceTicks(lo, hi, n = 4) {
+    const span = hi - lo || 1, step0 = span / n, mag = 10 ** Math.floor(Math.log10(step0));
+    const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= step0) || step0;
+    const out = []; for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(10));
+    return out;
+  }
+  function short(v) {
+    const a = Math.abs(v);
+    if (a >= 1e5) return (v / 1e5).toLocaleString('en-IN', { maximumFractionDigits: 1 }) + 'L';
+    if (a >= 1e3) return (v / 1e3).toLocaleString('en-IN', { maximumFractionDigits: 1 }) + 'k';
+    return v.toLocaleString('en-IN', { maximumFractionDigits: a < 10 ? 1 : 0 });
+  }
+
+  // Ranked bars: every state with data, chosen states coloured and labelled, India as a reference line.
+  function bars(indId, sel, opts = {}) {
     const ind = DATA.indBy[indId], vals = DATA.values[indId] || {};
-    const ks = Object.keys(vals); if (!ks.length) return '';
-    let lo = Math.min(...ks.map(k => vals[k])), hi = Math.max(...ks.map(k => vals[k]));
-    const showIndia = ind.india != null && ind.india <= hi * 1.5 && ind.india >= lo - Math.abs(lo) * .5;
-    if (showIndia) { lo = Math.min(lo, ind.india); hi = Math.max(hi, ind.india); }
-    if (hi === lo) hi = lo + 1;
-    const W = 300, P = 8, X = v => P + (v - lo) / (hi - lo) * (W - 2 * P);
-    // "better" end on the right for readability
-    const flip = ind.dir === -1;
-    const XX = v => flip ? W - X(v) : X(v);
-    let s = `<svg viewBox="0 0 ${W} 46" role="img" aria-label="${esc(ind.label)}: all states on one scale">`;
-    s += `<line x1="${P}" x2="${W - P}" y1="22" y2="22" stroke="#E4DFD5" stroke-width="2"/>`;
-    ks.forEach(k => {
-      if (k === a || k === b) return;
-      s += `<circle class="dot" data-k="${k}" cx="${XX(vals[k]).toFixed(1)}" cy="22" r="4" fill="#B9C0CE" fill-opacity=".7"/>`;
+    let ks = Object.keys(vals); if (opts.only) ks = ks.filter(k => sel.includes(k));
+    if (!ks.length) return `<p class="na">No data for the chosen states.</p>`;
+    const d = ind.dir === -1 ? 1 : -1; ks.sort((x, y) => d * (vals[x] - vals[y]));
+    const srt = ks.map(k => vals[k]).sort((a, b) => a - b), p90 = srt[Math.floor(srt.length * .9)] || srt[srt.length - 1];
+    const lo = Math.min(0, srt[0]); let hi = Math.max(srt[srt.length - 1], ind.india != null && ind.india < srt[srt.length - 1] * 1.6 ? ind.india : -Infinity);
+    const clip = srt.length > 8 && p90 > 0 && hi > 3 * p90 ? 3 * p90 : null; if (clip) hi = clip;
+    const many = ks.length > 12, bh = many ? 9 : 20, gap = many ? 3 : 6, L = many ? 8 : 150, R = 150, W = opts.w || 640;
+    const H = ks.length * (bh + gap) + 22, X = v => L + (v - lo) / ((hi - lo) || 1) * (W - L - R);
+    let s = `<svg class="chart bars" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(ind.label)} by state, ${ind.dir === 0 ? 'highest first' : 'best first'}">`;
+    ks.forEach((k, i) => {
+      const y = i * (bh + gap) + 4, on = sel.includes(k), c = on ? PAL[sel.indexOf(k)] : '#CBD2DD';
+      const vv = clip ? Math.min(vals[k], clip) : vals[k], x0 = X(Math.min(0, vv)), w = Math.max(1, Math.abs(X(vv) - X(0)));
+      s += `<g class="hit" data-k="${k}"><rect x="0" y="${y - gap / 2}" width="${W}" height="${bh + gap}" fill="transparent"/>`;
+      s += `<rect x="${x0}" y="${y}" width="${w}" height="${bh}" rx="${Math.min(4, bh / 2)}" fill="${c}"/>`;
+      if (clip && vals[k] > clip) s += `<path d="M${X(vv) - 10},${y - 1}l4,${bh + 2}M${X(vv) - 5},${y - 1}l4,${bh + 2}" stroke="#fff" stroke-width="2"/>`;
+      if (!many) s += `<text x="${L - 8}" y="${y + bh / 2 + 4}" text-anchor="end" font-size="12" fill="${on ? '#16203A' : '#5B6478'}" font-weight="${on ? 700 : 400}">${esc(DATA.stateBy[k].name.replace('Dadra and Nagar Haveli and Daman and Diu', 'DNH and DD').replace('Andaman and Nicobar Islands', 'Andaman and Nicobar'))}</text>`;
+      if (on || !many || (clip && vals[k] > clip)) s += `<text x="${X(Math.max(0, vv)) + 5}" y="${y + bh / 2 + 4}" font-size="${many ? 10 : 12}" fill="#16203A" font-weight="${on ? 700 : 400}">${many ? esc(DATA.stateBy[k].name.replace('Dadra and Nagar Haveli and Daman and Diu', 'DNH and DD').replace('Andaman and Nicobar Islands', 'Andaman and Nicobar')) + ' ' : ''}${show(vals[k], ind)}</text>`;
+      s += '</g>';
     });
-    if (showIndia) s += `<line x1="${XX(ind.india)}" x2="${XX(ind.india)}" y1="10" y2="34" stroke="#14274E" stroke-width="2"/><text x="${XX(ind.india)}" y="44" font-size="9" text-anchor="middle" fill="#5B6478">India</text>`;
-    [[a, 'var(--a)'], [b, 'var(--b)']].forEach(([k, c]) => {
-      if (k && vals[k] !== undefined) s += `<circle class="dot" data-k="${k}" cx="${XX(vals[k]).toFixed(1)}" cy="22" r="7" fill="${c}" stroke="#fff" stroke-width="2"/>`;
-    });
-    s += `<text x="${P}" y="8" font-size="9" fill="#9aa1b1">${ind.dir === 0 ? 'lower' : 'worse'}</text><text x="${W - P}" y="8" font-size="9" fill="#9aa1b1" text-anchor="end">${ind.dir === 0 ? 'higher' : 'better'}</text>`;
+    if (ind.india != null && ind.india >= lo && ind.india <= hi) {
+      const x = X(ind.india); s += `<line x1="${x}" x2="${x}" y1="0" y2="${H - 16}" stroke="#14274E" stroke-width="1.5" stroke-dasharray="3 3"/><text x="${x}" y="${H - 4}" font-size="11" text-anchor="middle" fill="#14274E">${T('india')} ${show(ind.india, ind)}</text>`;
+    }
     return s + '</svg>';
   }
-  function bindStripTips(root) {
+  function bindBarTips(root, indId) {
     root.addEventListener('mousemove', e => {
-      const d = e.target.closest('.dot');
-      if (!d) return tip(e, null);
-      const row = e.target.closest('[data-ind]'); if (!row) return;
-      const ind = DATA.indBy[row.dataset.ind], k = d.dataset.k;
-      tip(e, `<b>${esc(DATA.stateBy[k].name)}</b> · ${show(DATA.values[ind.id][k], ind)} ${ind.unit !== '%' && ind.unit !== '₹' ? esc(ind.unit) : ''}`);
+      const g = e.target.closest('.hit'); if (!g) return tip(e, null);
+      const ind = DATA.indBy[g.closest('[data-ind]')?.dataset.ind || indId], k = g.dataset.k, rk = rank(ind.id, k);
+      tip(e, `<b>${esc(DATA.stateBy[k].name)}</b><br>${show(DATA.values[ind.id][k], ind)} ${esc(unit(ind))}<br><span style="opacity:.8">${T('rank')} ${rk.r} of ${rk.n}</span>`);
     });
     root.addEventListener('mouseleave', e => tip(e, null));
   }
 
-  function spark(series, color) {
-    const ys = Object.keys(series || {}).filter(y => series[y] != null).sort();
-    if (ys.length < 3) return '';
-    const v = ys.map(y => series[y]); const lo = Math.min(...v), hi = Math.max(...v) || 1;
-    const W = 120, H = 32, X = i => 2 + i / (ys.length - 1) * (W - 4), Y = x => H - 3 - (x - lo) / ((hi - lo) || 1) * (H - 6);
-    return `<svg class="spark" viewBox="0 0 ${W} ${H}"><polyline fill="none" stroke="${color}" stroke-width="2" points="${v.map((x, i) => X(i).toFixed(1) + ',' + Y(x).toFixed(1)).join(' ')}"/><circle cx="${X(v.length - 1)}" cy="${Y(v[v.length - 1])}" r="3" fill="${color}"/></svg>`;
+  // Multi-line chart over a year range. lines: [{k, name, color, pts:[{x,v,y}], dash}] ; proj: {pts:[{x,v,lo,hi}], color}
+  function lines(ind, L, opts = {}) {
+    const all = L.flatMap(l => l.pts); const pj = opts.proj ? opts.proj.pts : [];
+    if (all.length < 2) return `<p class="na">Not enough years of data for a trend.</p>`;
+    const xs = all.map(p => p.x).concat(pj.map(p => p.x)), vs = all.map(p => p.v).concat(pj.flatMap(p => [p.lo, p.hi]));
+    let x0 = Math.min(...xs), x1 = Math.max(...xs); if (x1 === x0) x1 = x0 + 1;
+    let v0 = Math.min(...vs), v1 = Math.max(...vs); const pad = (v1 - v0) * .08 || 1; v0 = v0 - pad; v1 = v1 + pad;
+    if (v0 > 0 && v0 < (v1 - v0) * .6) v0 = 0;
+    const W = opts.w || 640, H = opts.h || 260, Lm = 48, Rm = opts.endLabels === false ? 14 : 120, Tm = 12, Bm = 26;
+    const X = x => Lm + (x - x0) / (x1 - x0) * (W - Lm - Rm), Y = v => Tm + (1 - (v - v0) / (v1 - v0)) * (H - Tm - Bm);
+    let s = `<svg class="chart lines" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(ind.label)} over time">`;
+    niceTicks(v0, v1).forEach(t => s += `<line x1="${Lm}" x2="${W - Rm}" y1="${Y(t)}" y2="${Y(t)}" stroke="#ECE7DD"/><text x="${Lm - 6}" y="${Y(t) + 4}" font-size="11" text-anchor="end" fill="#5B6478">${short(t)}</text>`);
+    niceTicks(x0, x1, 6).filter(t => Number.isInteger(t)).forEach(t => s += `<text x="${X(t)}" y="${H - 8}" font-size="11" text-anchor="middle" fill="#5B6478">${t}</text>`);
+    if (opts.proj && pj.length) {
+      const last = opts.proj.from; const band = [last ? { x: last.x, lo: last.v, hi: last.v, v: last.v } : null, ...pj].filter(Boolean);
+      s += `<path d="M${band.map(p => X(p.x) + ',' + Y(p.hi)).join('L')}L${band.slice().reverse().map(p => X(p.x) + ',' + Y(p.lo)).join('L')}Z" fill="${opts.proj.color}" fill-opacity=".14"/>`;
+      s += `<polyline fill="none" stroke="${opts.proj.color}" stroke-width="2" stroke-dasharray="5 4" points="${band.map(p => X(p.x) + ',' + Y(p.v)).join(' ')}"/>`;
+      const e = pj[pj.length - 1];
+      s += `<text x="${X(e.x) + 6}" y="${Y(e.v) + 4}" font-size="11" fill="#16203A">${show(e.v, ind)} in ${e.x}</text>`;
+    }
+    const ends = [];
+    L.forEach(l => {
+      if (!l.pts.length) return;
+      const pts = l.pts.map(p => X(p.x).toFixed(1) + ',' + Y(p.v).toFixed(1)).join(' ');
+      s += `<polyline fill="none" stroke="${l.color}" stroke-width="${l.dash ? 1.5 : 2}" ${l.dash ? 'stroke-dasharray="4 3"' : ''} points="${pts}"/>`;
+      l.pts.forEach(p => s += `<circle cx="${X(p.x)}" cy="${Y(p.v)}" r="${l.pts.length > 14 ? 2 : 3}" fill="${l.color}" stroke="#fff" stroke-width="1"/>`);
+      const e = l.pts[l.pts.length - 1]; ends.push({ y: Y(e.v), x: X(e.x), name: l.name, color: l.color });
+    });
+    if (opts.endLabels !== false) {
+      ends.sort((a, b) => a.y - b.y); for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 13) ends[i].y = ends[i - 1].y + 13;
+      ends.forEach(e => s += `<rect x="${W - Rm + 6}" y="${e.y - 5}" width="8" height="8" rx="2" fill="${e.color}"/><text x="${W - Rm + 18}" y="${e.y + 3}" font-size="11" fill="#16203A">${esc(e.name.length > 16 ? e.name.slice(0, 15) + '…' : e.name)}</text>`);
+    }
+    s += `<line class="xh" x1="0" x2="0" y1="${Tm}" y2="${H - Bm}" stroke="#14274E" stroke-opacity=".35" visibility="hidden"/><rect class="hov" x="${Lm}" y="${Tm}" width="${W - Lm - Rm}" height="${H - Tm - Bm}" fill="transparent"/>`;
+    s += '</svg>';
+    const wrap = el('div', { class: 'linewrap' }, s);
+    const svg = wrap.firstChild, xh = svg.querySelector('.xh');
+    svg.querySelector('.hov')?.addEventListener('mousemove', e => {
+      const r = svg.getBoundingClientRect(), mx = (e.clientX - r.left) / r.width * W, xv = x0 + (mx - Lm) / (W - Lm - Rm) * (x1 - x0);
+      let best = null; L.forEach(l => l.pts.forEach(p => { if (!best || Math.abs(p.x - xv) < Math.abs(best.x - xv)) best = p; }));
+      pj.forEach(p => { if (!best || Math.abs(p.x - xv) < Math.abs(best.x - xv)) best = { x: p.x, proj: p }; });
+      if (!best) return;
+      xh.setAttribute('x1', X(best.x)); xh.setAttribute('x2', X(best.x)); xh.setAttribute('visibility', 'visible');
+      let h;
+      if (best.proj) h = `<b>${best.x}</b> (${T('proj').toLowerCase()})<br>${show(best.proj.v, ind)}; ${T('range80')} ${show(best.proj.lo, ind)} to ${show(best.proj.hi, ind)}`;
+      else h = `<b>${best.y}</b><br>` + L.map(l => { const p = l.pts.find(q => q.x === best.x); return p ? `<span style="color:${l.color}">■</span> ${esc(l.name)}: ${show(p.v, ind)}` : ''; }).filter(Boolean).join('<br>');
+      tip(e, h);
+    });
+    svg.querySelector('.hov')?.addEventListener('mouseleave', e => { tip(e, null); xh.setAttribute('visibility', 'hidden'); });
+    return wrap;
+  }
+
+  // Choropleth map. sel: chosen states (outlined). onClick(slug).
+  async function map(host, indId, sel = [], onClick) {
+    const M = await loadMap(); const ind = DATA.indBy[indId], vals = DATA.values[indId] || {};
+    const ks = Object.keys(vals), sorted = ks.map(k => vals[k]).sort((a, b) => a - b);
+    const q = v => { if (v == null) return null; const i = sorted.filter(x => x <= v).length - 1; return Math.min(SEQ.length - 1, Math.floor(i / sorted.length * SEQ.length)); };
+    const tiny = s => { const b = M.states[s].bb; return (b[2] - b[0]) * (b[3] - b[1]) < 260; };
+    let s = `<svg class="chart map" viewBox="0 0 ${M.w} ${M.h}" role="img" aria-label="Map of India coloured by ${esc(ind.label)}">`;
+    Object.entries(M.states).forEach(([k, g]) => {
+      const c = vals[k] == null ? '#EEE9DF' : SEQ[q(vals[k])], on = sel.includes(k);
+      s += `<g class="st" data-k="${k}" tabindex="0" role="button" aria-label="${esc(DATA.stateBy[k].name)}"><path d="${g.d}" fill="${c}" stroke="${on ? '#14274E' : '#fff'}" stroke-width="${on ? 3 : 1}"/>`;
+      if (tiny(k)) s += `<circle cx="${g.c[0]}" cy="${g.c[1]}" r="9" fill="${c}" stroke="${on ? '#14274E' : '#5B6478'}" stroke-width="${on ? 3 : 1}"/>`;
+      s += '</g>';
+    });
+    sel.forEach((k, i) => { const g = M.states[k]; if (g) s += `<g pointer-events="none"><circle cx="${g.c[0]}" cy="${g.c[1]}" r="13" fill="${PAL[i]}" stroke="#fff" stroke-width="3"/><text x="${g.c[0]}" y="${g.c[1] + 5}" font-size="14" font-weight="800" text-anchor="middle" fill="#fff">${i + 1}</text></g>`; });
+    s += '</svg>';
+    const lo = sorted[0], hi = sorted[sorted.length - 1];
+    host.innerHTML = s + `<div class="maplegend"><span>${show(lo, ind)}</span>${SEQ.map(c => `<i style="background:${c}"></i>`).join('')}<span>${show(hi, ind)}</span>
+      <span class="muted">${ind.dir === 0 ? 'darker = higher' : ind.dir === 1 ? 'darker = higher = better' : 'darker = higher = worse'}; grey = no data</span></div>
+      <p class="tiny muted">${esc(M.note)}</p>`;
+    host.onmousemove = e => { const g = e.target.closest('.st'); if (!g) return tip(e, null); const k = g.dataset.k, rk = rank(indId, k);
+      tip(e, `<b>${esc(DATA.stateBy[k].name)}</b><br>${show(vals[k], ind)} ${esc(unit(ind))}${rk ? `<br><span style="opacity:.8">${T('rank')} ${rk.r} of ${rk.n}</span>` : ''}`); };
+    host.onmouseleave = e => tip(e, null);
+    if (onClick) { host.onclick = e => { const g = e.target.closest('.st'); if (g) onClick(g.dataset.k); }; host.onkeydown = e => { const g = e.target.closest('.st'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); onClick(g.dataset.k); } }; }
+  }
+
+  function spark(pts, color, proj) {
+    if (!pts || pts.length < 3) return '';
+    const all = pts.map(p => p.v).concat(proj ? proj.pts.flatMap(p => [p.v]) : []);
+    const lo = Math.min(...all), hi = Math.max(...all), xs = pts.map(p => p.x).concat(proj ? proj.pts.map(p => p.x) : []);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), W = 130, H = 34;
+    const X = x => 3 + (x - x0) / ((x1 - x0) || 1) * (W - 6), Y = v => H - 4 - (v - lo) / ((hi - lo) || 1) * (H - 8);
+    let s = `<svg class="spark" viewBox="0 0 ${W} ${H}" aria-hidden="true"><polyline fill="none" stroke="${color}" stroke-width="2" points="${pts.map(p => X(p.x).toFixed(1) + ',' + Y(p.v).toFixed(1)).join(' ')}"/>`;
+    if (proj) { const l = pts[pts.length - 1]; s += `<polyline fill="none" stroke="${color}" stroke-width="1.5" stroke-dasharray="3 3" points="${[{ x: l.x, v: l.v }, ...proj.pts].map(p => X(p.x).toFixed(1) + ',' + Y(p.v).toFixed(1)).join(' ')}"/>`; }
+    const e = pts[pts.length - 1];
+    return s + `<circle cx="${X(e.x)}" cy="${Y(e.v)}" r="3" fill="${color}"/></svg>`;
   }
 
   function header(active) {
-    const items = [['index.html', 'Home', 'home'], ['compare.html', 'Compare states', 'compare'], ['state.html', 'State profiles', 'state'], ['indicators.html', 'Indicators', 'indicators'], ['data.html', 'Data and methods', 'data']];
+    const items = [['index.html', 'nav_home', 'home'], ['compare.html', 'nav_compare', 'compare'], ['state.html', 'nav_know', 'state'], ['indicators.html', 'nav_ind', 'indicators'], ['data.html', 'nav_data', 'data']];
     const h = el('header', { class: 'site-head' });
-    h.innerHTML = `<div class="wrap"><a class="brand" href="index.html" aria-label="StatesOfIndia home"><img src="assets/logo-a-compare.svg" alt="StatesOfIndia"></a>
-      <button class="menu-btn" aria-label="Menu">Menu</button>
-      <nav class="nav">${items.map(([u, t, k]) => `<a href="${u}" class="${k === active ? 'on' : ''}">${t}</a>`).join('')}</nav></div>`;
+    h.innerHTML = `<div class="wrap"><a class="brand" href="index.html" aria-label="StatesOfIndia home"><img src="assets/logo.svg" alt="StatesOfIndia"></a>
+      <button class="menu-btn" aria-label="Menu">☰</button>
+      <nav class="nav">${items.map(([u, t, k]) => `<a href="${u}" class="${k === active ? 'on' : ''}" data-t="${t}"></a>`).join('')}</nav>
+      <label class="lang"><span class="sr">Language</span><select id="lang-sel" aria-label="Language">${SOI_LANGS.map(([c, n, en]) => `<option value="${c}"${c === LANG ? ' selected' : ''}>${n}${c === 'en' ? '' : ' · ' + en}</option>`).join('')}</select></label></div>
+      <div id="lang-note" class="lang-note" hidden></div>`;
     h.querySelector('.menu-btn').onclick = () => h.querySelector('.nav').classList.toggle('open');
+    h.querySelector('#lang-sel').onchange = e => setLang(e.target.value);
     document.body.prepend(h);
     const f = el('footer', { class: 'site-foot' });
     f.innerHTML = `<div class="wrap cols">
-      <div><img src="assets/logo-a-compare-dark.svg" alt="StatesOfIndia" style="height:38px"><p style="margin-top:12px">Why are states poor, unequal and volatile? How can they become rich, equal and stable? A free tool to compare any two Indian states on public data.</p>
-      <p class="small">Data compiled from official public sources, each cited beside its figure. Provided as is; check the original source before relying on a figure.</p></div>
-      <div><b style="color:#fff">Explore</b><br><a href="compare.html">Compare states</a><br><a href="state.html">State profiles</a><br><a href="indicators.html">Indicators</a></div>
-      <div><b style="color:#fff">About</b><br><a href="data.html">Data and methods</a><br><a href="about.html">About and roadmap</a><br><span class="small">Data updated ${DATA ? DATA.generated : ''}</span></div></div>`;
+      <div><img src="assets/logo-dark.svg" alt="StatesOfIndia" style="height:40px"><p style="margin-top:12px"><span data-t="strap"></span> A free tool to compare Indian states and union territories on public data, sector by sector and over time.</p>
+      <p class="small">Every figure cites its official source. Provided as is; check the original source before relying on a figure.</p></div>
+      <div><b style="color:#fff">Explore</b><br><a href="compare.html" data-t="nav_compare"></a><br><a href="state.html" data-t="nav_know"></a><br><a href="indicators.html" data-t="nav_ind"></a></div>
+      <div><b style="color:#fff">About</b><br><a href="data.html" data-t="nav_data"></a><br><a href="about.html" data-t="nav_about"></a><br><span class="small">Data updated ${DATA ? DATA.generated : ''}</span></div></div>`;
     document.body.appendChild(f);
+    applyLang();
   }
 
-  return { load, fmt, show, rank, groupPool, pctile, better, qs, setQs, el, esc, stateOptions, strip, bindStripTips, spark, header, PILLARS, GROUPS, tip, get data() { return DATA; } };
+  return { load, loadMap, fmt, show, unit, rank, groupPool, pctile, better, yx, seriesPts, project, qs, setQs, el, esc, stateOptions, tip, csv,
+    bars, bindBarTips, lines, map, spark, header, T, applyLang, PILLARS, GROUPS, PAL, MAXSEL, get lang() { return LANG; }, get data() { return DATA; } };
 })();

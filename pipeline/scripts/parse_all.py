@@ -13,10 +13,11 @@ def parse(path):
         for ln in page.split('\n'):
             m=SUB.match(ln)
             if m and not re.search(r'Crore|Lakh|Per|Kms|Years|USD|cent|Number|Kilowatt|₹',ln): sub=m.group(1); continue
-            toks=ln.split()
+            toks=[re.sub(r'\((p|P|RE|BE|A|AE|Q|QE)\)$','',t) for t in ln.split()]
             yrs=[t for t in toks if YR.match(t)]
             if len(yrs)>=1 and len(yrs)>=len(toks)-3 and not ROW.match(ln) or (yrs and ln.strip().startswith('State') ):
                 if len(yrs)>=1: hdr=yrs; triple=False
+                if not toks or not yrs: pass
                 if 'Male' in ln: triple=True
                 continue
             if 'Male' in ln and 'Female' in ln: triple=True; continue

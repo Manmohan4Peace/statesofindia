@@ -82,7 +82,7 @@ for k,d in gsdpk.items():
 add('gsdp_cagr','Real GSDP growth, average a year over 5 years','Economy','Growth and structure','%',1,'rbi','2019-20 to 2024-25',g,
     note='Compound annual growth of GSDP at constant (2011-12) prices. Covers the Covid dip of 2020-21.',origin='MoSPI',core=False)
 add('gsdp_g1','Real GSDP growth, latest year','Economy','Growth and structure','%',1,'rbi','2024-25',g1,origin='MoSPI')
-v,_=pick(gsdp); add('gsdp','Size of the economy (GSDP, current prices)','Economy','Growth and structure','₹ lakh crore',0,'rbi','2024-25',{k:r(x/1e7,2) for k,x in v.items()},origin='MoSPI',fmt=2)
+v,_=pick(gsdp); add('gsdp','Size of the economy (GSDP, current prices)','Economy','Growth and structure','₹ lakh crore',0,'rbi','2024-25',{k:r(x/1e7,2) for k,x in v.items()},{k:{y:r(x/1e7,2) for y,x in d.items() if x and y>='2011-12'} for k,d in gsdp.items()},origin='MoSPI',fmt=2)
 def share(num):
     out={}
     for k in num:
@@ -93,18 +93,18 @@ add('agri_share','Agriculture share of the economy (GSVA)','Economy','Agricultur
 add('mfg_share','Manufacturing share of the economy (GSVA)','Economy','Industry and enterprise','% of GSVA',1,'rbi','2024-25',share(mfg),origin='MoSPI',core=True)
 add('svc_share','Services share of the economy (GSVA)','Economy','Growth and structure','% of GSVA',0,'rbi','2024-25',share(svc),origin='MoSPI')
 ex=series('t177'); v,_=pick(ex)
-add('exports','Merchandise exports','Economy','Industry and enterprise','US$ billion',1,'rbi','2024-25',{k:r(x/1000,2) for k,x in v.items()},note='By state of origin of goods. Services exports are not split by state.',origin='DGCI&S, Ministry of Commerce',core=True,fmt=2)
+add('exports','Merchandise exports','Economy','Industry and enterprise','US$ billion',1,'rbi','2024-25',{k:r(x/1000,2) for k,x in v.items()},{k:{y:r(x/1000,2) for y,x in d.items() if x} for k,d in ex.items()},note='By state of origin of goods. Services exports are not split by state.',origin='DGCI&S, Ministry of Commerce',core=True,fmt=2)
 # unemployment
 for sub,id,lab in (('Rural Overall','ur_rural','Unemployment rate, rural'),('Urban Overall','ur_urban','Unemployment rate, urban'),('Urban Female','ur_urban_f','Unemployment rate, urban women')):
     sr={}
     for name,d in rbi[('t008' if 'Rural' in sub else 't009')][sub].items():
         k=slug(name)
         if k: sr[k]=d
-    add(id,lab+' (age 15+, usual status)','Economy','Jobs and livelihoods','%',-1,'rbi','2025',{k:r(d.get('2025')/10) if d.get('2025') is not None else None for k,d in sr.items()},
+    add(id,lab+' (age 15+, usual status)','Economy','Jobs and livelihoods','%',-1,'rbi','2025',{k:r(d.get('2025')/10) if d.get('2025') is not None else None for k,d in sr.items()},{k:{y:r(x/10) for y,x in d.items() if x is not None} for k,d in sr.items()},
         note='PLFS, calendar year 2025. Small states have small samples, so year-to-year swings are large.',grade='B',origin='Periodic Labour Force Survey, MoSPI',core=(id=='ur_urban'))
 # power
 pw=series('t134'); v,_=pick(pw,('2024-25','2023-24'))
-add('power_pc','Electricity available per person','Infrastructure and environment','Infrastructure','kWh a year',1,'rbi','2024-25',v,origin='Central Electricity Authority',core=True,fmt=0)
+add('power_pc','Electricity available per person','Infrastructure and environment','Infrastructure','kWh a year',1,'rbi','2024-25',v,{k:{y:x for y,x in d.items() if x} for k,d in pw.items()},origin='Central Electricity Authority',core=True,fmt=0)
 # rail / roads per million
 rail=series('t141'); v={k:d.get('2025') or d.get('2024') for k,d in rail.items()}
 add('rail','Railway route length per million people','Infrastructure and environment','Infrastructure','km per million',1,'rbi','2025',{k:r(x/(pop[k]/1e6)) for k,x in v.items() if x and k in pop},
@@ -116,15 +116,18 @@ bk=series('t148'); v={k:d.get('2026') for k,d in bk.items()}
 add('banks','Bank branches per 100,000 people','Economy','Finance and inclusion','per 100,000',1,'rbi','March 2026',{k:r(x/(pop[k]/1e5)) for k,x in v.items() if x and k in pop},
     note='Offices of scheduled commercial banks at end-March 2026, divided by 2024-25 population.',origin='RBI, Banking Statistics',core=True)
 # fiscal
+FSER={}
 def fis(t):
-    s=series(t); out={}
+    s=series(t); out={}; ser={}
     for k,d in s.items():
         if d.get('2024-25') is not None and gsdp.get(k,{}).get('2024-25'): out[k]=r(d['2024-25']/(gsdp[k]['2024-25']/100)*100,2)
+        ser[k]={y:r(x/(gsdp[k][y]/100)*100,2) for y,x in d.items() if x and gsdp.get(k,{}).get(y) and y>='2011-12' and y<='2024-25'}
+    FSER[t]=ser
     return out
-fd=fis('t160'); add('fd','Fiscal deficit','Governance, fiscal and political','Fiscal health','% of GSDP',-1,'rbi','2024-25 (revised estimates)',fd,note='Gross fiscal deficit, 2024-25 revised estimates, over GSDP at current prices.',origin='RBI, State Finances: A Study of Budgets',core=True,fmt=1)
-add('otr','Own tax revenue','Governance, fiscal and political','Fiscal health','% of GSDP',1,'rbi','2024-25 (RE)',fis('t164'),origin='RBI, State Finances: A Study of Budgets')
-add('interest','Interest payments','Governance, fiscal and political','Fiscal health','% of GSDP',-1,'rbi','2024-25 (RE)',fis('t166'),origin='RBI, State Finances: A Study of Budgets')
-add('capex','Capital expenditure','Governance, fiscal and political','Fiscal health','% of GSDP',1,'rbi','2024-25 (RE)',fis('t169'),origin='RBI, State Finances: A Study of Budgets',core=True)
+fd=fis('t160'); add('fd','Fiscal deficit','Governance, fiscal and political','Fiscal health','% of GSDP',-1,'rbi','2024-25 (revised estimates)',fd,FSER['t160'],note='Gross fiscal deficit, 2024-25 revised estimates, over GSDP at current prices.',origin='RBI, State Finances: A Study of Budgets',core=True,fmt=1)
+add('otr','Own tax revenue','Governance, fiscal and political','Fiscal health','% of GSDP',1,'rbi','2024-25 (RE)',fis('t164'),FSER['t164'],origin='RBI, State Finances: A Study of Budgets')
+add('interest','Interest payments','Governance, fiscal and political','Fiscal health','% of GSDP',-1,'rbi','2024-25 (RE)',fis('t166'),FSER['t166'],origin='RBI, State Finances: A Study of Budgets')
+add('capex','Capital expenditure','Governance, fiscal and political','Fiscal health','% of GSDP',1,'rbi','2024-25 (RE)',fis('t169'),FSER['t169'],origin='RBI, State Finances: A Study of Budgets',core=True)
 ss=series('t171'); add('social_pc','Social sector spending per person','Governance, fiscal and political','Fiscal health','₹',1,'rbi','2024-25 (RE)',
     {k:r(d['2024-25']*1e7/pop[k],0) for k,d in ss.items() if d.get('2024-25') and k in pop},note='Education, health, water, housing, welfare and related spending by the state government, divided by population.',origin='RBI, State Finances: A Study of Budgets',fmt=0)
 # debt: parse t172 2025 concld page
@@ -209,7 +212,8 @@ nf('hh_san','WS_TLET_H_IMP','Households with an improved toilet','Poverty and li
 cen=json.load(open(W+'census2011_states.json')); code2slug={'28':'andhra-pradesh','12':'arunachal-pradesh','18':'assam','10':'bihar','22':'chhattisgarh','30':'goa','24':'gujarat','06':'haryana','02':'himachal-pradesh','20':'jharkhand','29':'karnataka','32':'kerala','23':'madhya-pradesh','27':'maharashtra','14':'manipur','17':'meghalaya','15':'mizoram','13':'nagaland','21':'odisha','03':'punjab','08':'rajasthan','11':'sikkim','33':'tamil-nadu','TG':'telangana','16':'tripura','09':'uttar-pradesh','05':'uttarakhand','35':'andaman-nicobar','04':'chandigarh','07':'delhi','01':'jammu-kashmir','LA':'ladakh','31':'lakshadweep','34':'puducherry'}
 add('urban','Urban share of population','People','Population','%',0,'census','2011',{code2slug[c]:v['urban'] for c,v in cen.items() if c in code2slug},
     note='Census 2011 is the latest full count. Andhra Pradesh and Telangana are split by 2011 district lines. West Bengal is not shown until its district files are complete. Dadra and Nagar Haveli and Daman and Diu were separate in 2011.',origin='Office of the Registrar General and Census Commissioner',core=True)
-json.dump(dict(generated='2026-12-18',states=[dict(slug=s,name=n,type=t,group=g) for s,n,t,g in STATES],indicators=IND,values=VAL,series=SER),open(OUT+'states.json','w'),separators=(',',':'))
+exec(open(os.path.join(HERE,'build_more.py')).read())
+json.dump(dict(generated='2026-12-18',states=[dict(slug=s,name=n,type=t,group=g) for s,n,t,g in STATES],sectors=SECTORS,gaps=GAPS,indicators=IND,values=VAL,series=SER,profile=PROFILE),open(OUT+'states.json','w'),separators=(',',':'))
 print(len(IND),'indicators')
 for i in IND: print(i['id'], len(VAL[i['id']]), i['india'], list(VAL[i['id']].items())[:2])
 import csv

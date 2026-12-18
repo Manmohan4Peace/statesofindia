@@ -1,0 +1,99 @@
+# Round 2 indicators, run from build_data.py (shares its namespace).
+SRC['ncrb']=('NCRB, Crime in India 2023, state table as compiled on Wikipedia (List of states and union territories of India by crime rate)','https://en.wikipedia.org/wiki/List_of_states_and_union_territories_of_India_by_crime_rate')
+SRC['rbi2']=SRC['rbi']
+def yrs(d,lo='2011-12'): return {y:x for y,x in d.items() if x is not None and y>=lo}
+# population series (implied)
+popser={}
+for k in pc:
+    for y,v in pc[k].items():
+        if v and nsdp.get(k,{}).get(y) and y>='2011-12': popser.setdefault(k,{})[y]=round(nsdp[k][y]*1e5/v/1e6,2)
+SER['pop']=popser
+# Agriculture
+gsa=series('t053',('Thousand Hectares',)); gia=series('t055',('Thousand Hectares',))
+irr={}; irrs={}
+for k in gsa:
+    for y,v in gsa[k].items():
+        if v and gia.get(k,{}).get(y) is not None: irrs.setdefault(k,{})[y]=r(gia[k][y]/v*100)
+    for y in ('2024-25','2023-24','2022-23'):
+        if irrs.get(k,{}).get(y) is not None: irr[k]=irrs[k][y]; break
+add('irrigation','Share of cropped area that is irrigated','Economy','Agriculture','% of gross cropped area',1,'rbi','2024-25',irr,{k:yrs(d,'2005-06') for k,d in irrs.items()},
+    note='Gross irrigated area over gross cropped area. Latest year is 2024-25 for most states.',origin='Ministry of Agriculture and Farmers Welfare',grade='A')
+fy=series('t084'); v,_=pick(fy,('2025-26','2024-25','2023-24'))
+add('food_yield','Foodgrain yield','Economy','Agriculture','kg per hectare',1,'rbi','2025-26',v,{k:yrs(d,'2005-06') for k,d in fy.items()},
+    note='Latest year is 2025-26 (advance estimates where marked by the source).',origin='Ministry of Agriculture and Farmers Welfare',fmt=0)
+mk=series('t091',('Thousand Tonnes',)); milk={}
+for k,d in mk.items():
+    if d.get('2024-25') and k in pop: milk[k]=r(d['2024-25']*1e6/pop[k]/365*1000,0)
+add('milk_pc','Milk produced per person per day','Economy','Agriculture','grams',1,'rbi','2024-25',milk,
+    note='Milk production in 2024-25 divided by population and 365 days.',origin='Department of Animal Husbandry and Dairying',grade='C',fmt=0)
+# Jobs: rural wages
+for t,id,lab in (('t113','wage_agri','Daily wage, rural men, farm labour'),('t115','wage_nonagri','Daily wage, rural men, non-farm labour')):
+    w=series(t); v,_=pick(w,('2025-26','2024-25'))
+    add(id,lab,'Economy','Jobs','₹ a day',1,'rbi','2025-26',v,{k:yrs(d,'2015-16') for k,d in w.items()},
+        note='Average of monthly rates, Labour Bureau. Covers 20 larger states only.',origin='Labour Bureau, Ministry of Labour',fmt=0)
+# Prices
+cpi=series('t108'); v,_=pick(cpi,('2025-26',))
+add('cpi','Inflation (consumer prices, general)','Economy','Economy and growth','% a year',-1,'rbi','2025-26',v,{k:yrs(d,'2015-16') for k,d in cpi.items()},
+    note='Average CPI inflation over the year. Very low or negative values are not always good news for farm incomes.',origin='MoSPI')
+# Banking
+cd=series('t149'); v={k:d.get('2026') for k,d in cd.items()}
+add('cd_ratio','Credit-deposit ratio of banks','Economy','Banking and finance','%',1,'rbi','March 2026',v,{k:{y:x for y,x in d.items() if x and y>='2011'} for k,d in cd.items()},
+    note='Credit by place of sanction over deposits. A low ratio means local savings are lent elsewhere.',origin='RBI, Banking Statistics')
+cr=series('t152'); v={k:r(d['2026']*1e7/pop[k],0) for k,d in cr.items() if d.get('2026') and k in pop}
+add('credit_pc','Bank credit per person','Economy','Banking and finance','₹',1,'rbi','March 2026',v,
+    note='Outstanding credit of scheduled commercial banks at end-March 2026 over 2024-25 population.',origin='RBI, Banking Statistics',grade='C',fmt=0)
+# Demography
+br=series('t002'); add('birth_rate','Birth rate','People','Population','per 1,000 people',0,'rbi','2024',latest(br,'2024'),{k:{y:x for y,x in d.items() if y>='2005'} for k,d in br.items()},origin='Sample Registration System, RGI')
+# Environment: forest cover change
+fc=series('t099',('Square Kilometre',)); fchg={}
+for k,d in fc.items():
+    if d.get('2023') and d.get('2013'): fchg[k]=r((d['2023']/d['2013']-1)*100)
+add('forest_chg','Change in forest cover, 2013 to 2023','Infrastructure and environment','Environment','%',1,'rbi','2013 to 2023',fchg,{k:{y:x for y,x in d.items() if x and y>='2005'} for k,d in fc.items()},
+    note='Forest Survey of India, State of Forest Report. Series shows forest cover in square kilometres.',origin='Forest Survey of India')
+# Government budget: revenue spending per person
+re_=series('t162'); add('revexp_pc','State government revenue spending per person','Governance, fiscal and political','Government budget','₹',0,'rbi','2024-25 (RE)',
+    {k:r(d['2024-25']*1e7/pop[k],0) for k,d in re_.items() if d.get('2024-25') and k in pop},note='Revenue expenditure in 2024-25 (revised estimates) over population.',origin='RBI, State Finances: A Study of Budgets',grade='C',fmt=0)
+# Crime, NCRB 2023
+crime={}
+NAMEFIX={'a&n islands':'andaman-nicobar','d&n haveli and daman & diu':'dnh-dd'}
+for ln in open(W+'ncrb2023.tsv'):
+    p=ln.rstrip('\n').split('\t')
+    if len(p)<10 or p[0].startswith('State'): continue
+    k=NAMEFIX.get(p[0].strip().lower()) or slug(p[0])
+    if k: crime[k]=[float(x) if x.replace('.','').isdigit() else None for x in p[1:]]
+cnote='NCRB counts crimes that are registered. States where more people report crimes, or police register them freely (Kerala, Delhi), look worse on this measure.'
+add('crime_rate','Crimes registered per 100,000 people (IPC and special laws)','Governance, fiscal and political','Crime and justice','per 100,000',0,'ncrb','2023',{k:v[1] for k,v in crime.items()},note=cnote,origin='National Crime Records Bureau',grade='C')
+add('violent_crime','Violent crimes per 100,000 people','Governance, fiscal and political','Crime and justice','per 100,000',-1,'ncrb','2023',{k:v[4] for k,v in crime.items()},note='Includes murder, attempt to murder, kidnapping, rioting, robbery and similar. '+cnote,origin='National Crime Records Bureau',grade='C')
+add('murder','Murders per 100,000 people','Governance, fiscal and political','Crime and justice','per 100,000',-1,'ncrb','2023',{k:v[5] for k,v in crime.items()},origin='National Crime Records Bureau',grade='C')
+add('chargesheet','Charge-sheeting rate','Governance, fiscal and political','Crime and justice','%',1,'ncrb','2023',{k:v[2] for k,v in crime.items()},note='Share of cases disposed of by police in which a charge-sheet was filed.',origin='National Crime Records Bureau',grade='C')
+add('conviction','Conviction rate (IPC crimes)','Governance, fiscal and political','Crime and justice','%',1,'ncrb','2023',{k:v[3] for k,v in crime.items()},note='Share of cases decided by courts that ended in conviction.',origin='National Crime Records Bureau',grade='C',core=True)
+# ---------- regroup into five pillars and plain sectors
+SEC={
+ 'pcnsdp':'Economy and growth','pcnsdp_k':'Economy and growth','gsdp':'Economy and growth','gsdp_cagr':'Economy and growth','gsdp_g1':'Economy and growth','svc_share':'Economy and growth','cpi':'Economy and growth',
+ 'agri_share':'Agriculture','irrigation':'Agriculture','food_yield':'Agriculture','milk_pc':'Agriculture',
+ 'mfg_share':'Industry',
+ 'ur_rural':'Jobs','ur_urban':'Jobs','ur_urban_f':'Jobs','wage_agri':'Jobs','wage_nonagri':'Jobs',
+ 'exports':'Trade',
+ 'banks':'Banking and finance','cd_ratio':'Banking and finance','credit_pc':'Banking and finance',
+ 'imr':'Health','mmr':'Health','le':'Health','stunting':'Health','anaemia_w':'Health','inst_birth':'Health',
+ 'ger_sec':'Education','ger_sec_f':'Education','w_sec':'Education','m_sec':'Education','w_yrs':'Education','m_yrs':'Education',
+ 'mpi':'Livelihoods','hh_elec':'Livelihoods','hh_fuel':'Livelihoods','hh_san':'Livelihoods',
+ 'w_land':'Gender and inclusion','m_land':'Gender and inclusion','w_mobile':'Gender and inclusion','w_bank':'Gender and inclusion','child_marriage':'Gender and inclusion','spousal_v':'Gender and inclusion',
+ 'crime_rate':'Crime and justice','violent_crime':'Crime and justice','murder':'Crime and justice','chargesheet':'Crime and justice','conviction':'Crime and justice',
+ 'fd':'Government budget','otr':'Government budget','interest':'Government budget','capex':'Government budget','social_pc':'Government budget','debt':'Government budget','revexp_pc':'Government budget',
+ 'sdg':'Governance',
+ 'power_pc':'Infrastructure','rail':'Infrastructure','roads':'Infrastructure',
+ 'forest_chg':'Environment',
+ 'pop':'Population','tfr':'Population','birth_rate':'Population','urban':'Population',
+}
+PIL={'Economy and growth':'Economic','Agriculture':'Economic','Industry':'Economic','Jobs':'Economic','Trade':'Economic','Banking and finance':'Economic',
+ 'Health':'Social','Education':'Social','Livelihoods':'Social','Gender and inclusion':'Social','Crime and justice':'Social',
+ 'Government budget':'Political','Governance':'Political','Infrastructure':'Infrastructure','Environment':'Infrastructure','Population':'Demography'}
+ORDER=list(PIL)
+for i in IND:
+    i['sector']=SEC[i['id']]; i['pillar']=PIL[i['sector']]
+IND.sort(key=lambda i:ORDER.index(i['sector']))
+SECTORS=[dict(id=s,pillar=PIL[s]) for s in ORDER]
+GAPS={'Trade':'Imports are not published state by state in India, so only exports are shown.','Industry':'Factory counts and industrial output by state (ASI) are planned next.'}
+# office holders and profile
+PROFILE=json.load(open(W+'profile.json'))

@@ -1,0 +1,89 @@
+       TABLE 17: STATE-WISE NUMBER OF GOVERNMENT HOSPITALS AND BEDS as on 31.12.2022
+
+                                                         Number of Government Hospitals                                    Number of Beds
+ State/Union Territory
+                                                        Rural            Urban              Total            Rural             Urban               Total
+ Andhra Pradesh                                              1,276               691            1,967            11,840           28,012             39,852
+
+ Arunachal Pradesh                                              113               71                184             465            2,198              2,663
+
+ Assam                                                       1,262                78            1,340           10,070            13,115             23,185
+
+ Bihar                                                       1,761               101            1,862           12,125            14,393             26,518
+
+ Chhattisgarh                                                  198                49                247           9,200               410             9,610
+
+ Goa                                                            25                21                 46           1,926            1,452              3,378
+
+ Gujarat                                                     1,822               478            2,300           22,092            27,059             49,151
+
+ Haryana                                                       527               128                655           6,042            8,188             14,230
+
+ Himachal Pradesh                                              727                76                803           7,123            9,467             16,590
+
+ Jharkhand                                                   4,344                84            4,428           10,517             3,089             13,606
+
+ Karnataka                                                   2,357               629            2,986           19,317            52,086             71,403
+
+ Kerala                                                      1,073               214            1,287           16,285            22,240             38,525
+
+ Madhya Pradesh                                                330               135                465         13,410            21,206             34,616
+
+ Maharashtra                                                   364               148                512         10,920            16,417             27,337
+
+ Manipur                                                          5                6                 11             437            2,017              2,454
+
+ Meghalaya                                                     146                15                161           2,080             2,470             4,550
+
+ Mizoram                                                        72                22                 94             935             1,050             1,985
+
+ Nagaland                                                      152                19                171             921               967             1,888
+
+ Odisha                                                      1,671               179            1,850             6,995           18,641             25,636
+
+ Punjab                                                         461              214                675           4,608           14,412             19,020
+
+ Rajasthan                                                   2,267               969            3,236           13,602            44,878             58,480
+
+ Sikkim                                                          24               12                 36              260            1,550             1,810
+
+ Tamil Nadu                                                  2,003               641            2,644           49,197            67,536           1,16,733
+
+ Telangana                                                      701              400            1,101             5,020           29,288             34,308
+
+ Tripura                                                        145               25                170           2,170             3,173             5,343
+
+ Uttar Pradesh                                               3,929            1,013             4,942           44,505            35,047             79,552
+
+ Uttarakhand                                                    579              117                696           3,394             5,024             8,418
+
+ West Bengal                                                 1,293               217            1,510           25,664            71,336             97,000
+
+ Andaman & Nicobar Islands                                       27                3                 30              821              588             1,409
+
+ Chandigarh                                                       -               54                 54                -            4,035             4,035
+
+ Dadra & Nagar Haveli & Daman & Diu                              13                2                 15              543              695             1,238
+
+ Delhi                                                            -              114                114                -          31,492             31,492
+
+ Jammu & kashmir                                             1,596               214            1,810             5,979             3,955             9,934
+
+ Ladakh                                                          42                2                 44              338              464                  802
+
+ Lakshadweep                                                     10                 -                10              250                 -                 250
+
+ Puducherry                                                      86               51                137              341            2,965             3,306
+
+ ALL INDIA                                                 30,125             6,501            36,626         3,07,552          5,32,903           8,40,455
+.: Not Applicable. -: Not Available.
+Notes: 1. Government hospitals include those under the Central Government, State Governments and local government bodies.
+         2. Delhi and Chandigarh do not have rural areas; therefore, rural hospitals and beds are not applicable.
+         3. Data are as on 31 December 2022.
+Source: National Health Profile released by the Central Bureau of Health Intelligence, Ministry of Health & Family Welfare, Government of India.
+
+
+
+
+                                                                            61
+

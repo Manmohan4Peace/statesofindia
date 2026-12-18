@@ -1,79 +1,129 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>State profile · StatesOfIndia</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-<link rel="icon" href="assets/favicon-a-compare.svg"><link rel="stylesheet" href="assets/style.css">
-</head>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Know the state · StatesOfIndia</title>
+<meta name="description" content="Everything about one Indian state: who runs it, how it does on social, economic, political, infrastructure and population measures, and how it compares with its own past.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css"></head>
 <body>
-<div class="cmp-head">
-  <div class="wrap" style="display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap">
-    <div style="flex:1;min-width:260px"><span class="small muted" id="kind"></span><h1 id="name" style="margin:2px 0 0"></h1></div>
-    <label class="small muted" style="display:flex;flex-direction:column;gap:4px;font-weight:700">Choose a state<select id="sel"></select></label>
-    <label class="small muted" style="display:flex;flex-direction:column;gap:4px;font-weight:700">Compare with<select id="cmp"><option value="">Pick a state…</option></select></label>
-  </div>
-</div>
+<div class="controls"><div class="wrap" style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+  <div style="flex:1;min-width:260px"><div class="small muted" style="font-weight:700" data-t="nav_know"></div><h1 id="name" style="margin:2px 0 2px"></h1><div class="muted small" id="kind"></div></div>
+  <label class="small muted" style="display:flex;flex-direction:column;gap:4px;font-weight:700"><span data-t="pick_state"></span><select id="sel"></select></label>
+  <a class="btn ghost" id="tocmp" href="compare.html" data-t="compare"></a>
+</div></div>
 <main class="wrap">
-  <section style="padding-bottom:0"><div class="grid g4" id="facts"></div></section>
-  <section style="padding-bottom:0">
-    <div class="grid g2">
-      <div class="card"><h3>Where it does best, relative to its peers</h3><p class="small muted" id="peerNote"></p><div id="strong"></div></div>
-      <div class="card"><h3>Where it is furthest behind its peers</h3><p class="small muted">These are signals to look into, not verdicts.</p><div id="weak"></div></div>
+  <section style="padding-bottom:0"><div class="two"><div><h2 data-t="highlights"></h2><div class="tiles" id="tiles"></div></div><div class="card" style="padding:10px"><div id="minimap"></div></div></div></section>
+  <section style="padding-bottom:0"><h2 data-t="leaders"></h2><div class="leaders" id="leaders"></div><p class="tiny muted" id="lsrc" style="margin-top:8px"></p></section>
+  <section style="padding-bottom:0" id="pastsec">
+    <h2 data-t="past"></h2>
+    <p class="small muted" style="max-width:820px">Pick a measure and the years to look at. The solid line is what happened. The dashed line and shaded band show where the measure is likely to be by 2030 if the recent trend continues, with an 80% chance of falling inside the band. It is a statistical projection from past data, not a forecast of policy.</p>
+    <div class="card">
+      <div class="line" style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
+        <select id="pind" style="flex:1;min-width:260px" aria-label="Measure"></select>
+        <span><span class="small muted" data-t="period"></span> <select id="p0" aria-label="From"></select> – <select id="p1" aria-label="To"></select></span>
+        <label class="small"><input type="checkbox" id="pindia" checked> <span data-t="india"></span></label>
+        <label class="small"><input type="checkbox" id="pproj" checked> <span data-t="proj"></span></label>
+      </div>
+      <div id="pchart"></div><p class="says" id="ptext"></p>
     </div>
   </section>
   <section>
-    <h2>All indicators</h2>
-    <div class="legend" style="margin-bottom:8px"><span><i style="background:var(--a)"></i><span id="lg"></span></span><span><i style="background:#B9C0CE"></i>Other states and UTs</span><span><i style="background:#14274E;border-radius:1px;width:3px"></i>India</span></div>
-    <div id="rows"></div>
+    <h2>State profile</h2>
+    <div class="sectabs" id="ptabs" style="margin-bottom:12px"></div>
+    <div id="profile"></div>
+    <p class="tiny muted" style="margin-top:10px">Rank is among all states and union territories with data (1 = best; for neutral measures, 1 = highest). "Since" compares the latest figure with the first one in the chosen years. 2030 shows the projected value if the recent trend continues, with its 80% likely range.</p>
   </section>
 </main>
-<script src="assets/core.js"></script>
+<script src="assets/i18n.js"></script><script src="assets/core.js"></script>
 <script>
 (async () => {
   const D = await SOI.load(); SOI.header('state');
-  let s = SOI.qs('s') || 'bihar'; if (!D.stateBy[s]) s = 'bihar';
-  const sel = document.getElementById('sel'), cmp = document.getElementById('cmp');
-  sel.onchange = () => { s = sel.value; render(); };
-  cmp.onchange = () => { if (cmp.value) location.href = `compare.html?a=${s}&b=${cmp.value}`; };
-  SOI.bindStripTips(document.getElementById('rows'));
-  const item = (i, k) => `<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)"><a href="indicator.html?id=${i.id}" style="text-decoration:none">${SOI.esc(i.label)}</a><span class="val" style="white-space:nowrap"><b>${SOI.show(D.values[i.id][k], i)}</b> <span class="tiny muted">#${SOI.rank(i.id, k, SOI.groupPool(k)).r} of ${SOI.rank(i.id, k, SOI.groupPool(k)).n}</span></span></div>`;
-  function render() {
-    SOI.setQs({ s });
-    const st = D.stateBy[s];
-    SOI.stateOptions(sel, s);
-    cmp.innerHTML = '<option value="">Pick a state…</option>' + D.states.filter(x => x.slug !== s).map(x => `<option value="${x.slug}">${SOI.esc(x.name)}</option>`).join('');
-    document.title = `${st.name} · StatesOfIndia`;
-    document.getElementById('name').textContent = st.name;
-    document.getElementById('kind').textContent = `${st.type} · peer group: ${SOI.GROUPS[st.group]}`;
-    document.getElementById('lg').textContent = st.name;
-    const f = ['pcnsdp', 'pop', 'gsdp_cagr', 'imr', 'mpi', 'debt', 'le', 'w_sec'];
-    document.getElementById('facts').innerHTML = f.map(id => {
-      const i = D.indBy[id], v = D.values[id][s]; const r = v !== undefined ? SOI.rank(id, s) : null;
-      return `<div class="card"><div class="small muted">${SOI.esc(i.label)}</div><div class="val"><span class="n" style="color:var(--navy)">${SOI.show(v, i)}</span> <span class="small muted">${i.unit !== '%' && i.unit !== '₹' ? SOI.esc(i.unit) : ''}</span></div>
-      <div class="tiny muted">${i.year}${r && i.dir !== 0 ? ` · rank ${r.r} of ${r.n}` : ''}${i.india != null ? ' · India ' + SOI.show(i.india, i) : ''}</div></div>`;
-    }).join('');
-    const pool = SOI.groupPool(s);
-    document.getElementById('peerNote').textContent = `Ranked within the ${pool.length} ${SOI.GROUPS[st.group]}.`;
-    const scored = D.indicators.filter(i => i.dir !== 0 && D.values[i.id][s] !== undefined && i.id !== 'pcnsdp_k')
-      .map(i => ({ i, p: SOI.pctile(i.id, s, pool) })).filter(x => x.p !== null);
-    scored.sort((x, y) => y.p - x.p);
-    document.getElementById('strong').innerHTML = scored.slice(0, 6).map(x => item(x.i, s)).join('');
-    document.getElementById('weak').innerHTML = scored.slice(-6).reverse().map(x => item(x.i, s)).join('');
-    let html = '', last = '';
-    SOI.PILLARS.forEach(p => D.indicators.filter(i => i.pillar === p).forEach(i => {
-      const v = D.values[i.id][s]; if (v === undefined) return;
-      const sec = p + ' · ' + i.sector; if (sec !== last) { html += `<div class="sector">${SOI.esc(sec)}</div>`; last = sec; }
-      const r = SOI.rank(i.id, s), rg = SOI.rank(i.id, s, pool);
-      html += `<div class="row" data-ind="${i.id}"><div class="lab"><a href="indicator.html?id=${i.id}">${SOI.esc(i.label)}</a><div class="meta"><span class="grade ${i.grade}">${i.grade}</span> ${SOI.esc(i.unit)} · ${SOI.esc(i.year)} · ${SOI.esc(i.origin || i.source)}</div></div>
-        <div class="val a"><span class="n">${SOI.show(v, i)}</span><div class="rk">#${r.r} of ${r.n} · #${rg.r} of ${rg.n} in group</div></div>
-        <div class="val"><span class="small muted">India</span><div>${SOI.show(i.india, i)}</div></div>
-        <div class="strip">${SOI.strip(i.id, s, null)}</div></div>`;
-    }));
-    document.getElementById('rows').innerHTML = html;
+  const { T, esc, show } = SOI, C = '#257de0';
+  let k = SOI.qs('s') || 'bihar'; if (!D.stateBy[k]) k = 'bihar';
+  let pil = SOI.qs('p') || 'Social', p0 = 2011, p1 = 2026, pid = SOI.qs('m') || 'imr';
+  const sel = document.getElementById('sel'); SOI.stateOptions(sel, k); sel.onchange = () => { k = sel.value; render(); };
+  const YRS = []; for (let y = 2004; y <= 2026; y++) YRS.push(y);
+  ['p0', 'p1'].forEach(id => document.getElementById(id).innerHTML = YRS.map(y => `<option>${y}</option>`).join(''));
+  const P0 = document.getElementById('p0'), P1 = document.getElementById('p1'); P0.value = p0; P1.value = p1;
+  P0.onchange = () => { p0 = Math.min(+P0.value, p1); P0.value = p0; past(); profile(); };
+  P1.onchange = () => { p1 = Math.max(+P1.value, p0); P1.value = p1; past(); profile(); };
+  document.getElementById('pind').onchange = e => { pid = e.target.value; past(); };
+  ['pindia', 'pproj'].forEach(id => document.getElementById(id).onchange = past);
+
+  function tiles() {
+    const H = [['pcinc', 'pcnsdp'], ['pop', 'pop'], ['Economy size (GSDP)', 'gsdp'], ['Growth a year, last 5 yrs', 'gsdp_cagr'], ['Infant mortality', 'imr'], ['Life expectancy', 'le'],
+      ['Multidimensionally poor', 'mpi'], ['Urban unemployment', 'ur_urban'], ['Women with secondary schooling', 'w_sec'], ['Debt, % of GSDP', 'debt']];
+    document.getElementById('tiles').innerHTML = H.map(([lab, id]) => { const ind = D.indBy[id], v = D.values[id]?.[k]; if (v == null) return '';
+      const rk = SOI.rank(id, k); return `<div class="t"><div class="k">${esc(T(lab))}</div><div class="v">${show(v, ind)}${id === 'pop' ? ' mn' : id === 'gsdp' ? ' <span class="small">lakh cr</span>' : ''}</div><div class="r">${id === 'pop' ? 'Rank by size ' + rk.r : T('rank') + ' ' + rk.r + ' of ' + rk.n} · ${T('india')} ${ind.india != null ? show(ind.india, ind) : '–'}</div></div>`; }).join('');
   }
+  function leaders() {
+    const P = D.profile.states[k] || {}, isUT = D.stateBy[k].type !== 'State';
+    const card = (role, who, sub) => `<div class="card"><div class="role">${role}</div><div class="who">${who ? esc(who) : '<span class="muted">–</span>'}</div><div class="sub">${sub || ''}</div></div>`;
+    let h = '';
+    h += card(T('cm'), P.cm || (isUT ? 'No elected government' : ''), P.cm ? `${esc(P.cm_party || '')}${P.cm_since ? ' · since ' + esc(P.cm_since) : ''}` : 'Run by the Administrator or Lieutenant Governor');
+    h += card(isUT ? T('lg') + ' / Administrator' : T('gov'), P.governor, P.governor_since ? 'since ' + esc(P.governor_since) : '');
+    h += card(T('cj'), P.chief_justice, esc(P.high_court || ''));
+    h += card(T('assembly'), P.assembly_seats ? `${P.assembly_seats} ${T('seats')}` : 'No legislature', P.assembly_seats ? `${T('ruling')}: ${esc(P.ruling_party)}<br>Last election ${P.last_election} · ${T('next')} ${P.next_election_due}${P.council ? '<br>Also has a Legislative Council' : ''}` : '');
+    h += card('Seats in Parliament', `${P.lok_sabha} Lok Sabha · ${P.rajya_sabha} Rajya Sabha`, P.capital ? 'Capital: ' + esc(P.capital) : '');
+    document.getElementById('leaders').innerHTML = h;
+    document.getElementById('lsrc').innerHTML = `As of ${esc(D.profile.as_of)}. ${esc(D.profile.note)} Sources: ` + D.profile.sources.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join(', ') + '.';
+  }
+  const withSeries = () => D.indicators.filter(i => SOI.seriesPts(i.id, k).length >= 4);
+  function past() {
+    const list = withSeries(), ps = document.getElementById('pind');
+    if (!list.find(i => i.id === pid)) pid = (list.find(i => i.id === 'imr') || list[0])?.id;
+    ps.innerHTML = D.secOrder.map(s => { const l = list.filter(i => i.sector === s); return l.length ? `<optgroup label="${esc(T(s))}">${l.map(i => `<option value="${i.id}"${i.id === pid ? ' selected' : ''}>${esc(i.label)}</option>`).join('')}</optgroup>` : ''; }).join('');
+    const ind = D.indBy[pid], pts = SOI.seriesPts(pid, k, p0, p1), name = D.stateBy[k].name;
+    const L = [{ k, name, color: C, pts }];
+    if (document.getElementById('pindia').checked) { const ip = SOI.seriesPts(pid, 'india', p0, p1); if (ip.length) L.push({ k: 'india', name: T('india'), color: '#5B6478', dash: true, pts: ip }); }
+    const pr = document.getElementById('pproj').checked ? SOI.project(pts, ind, 2030) : null;
+    const host = document.getElementById('pchart'); host.innerHTML = '';
+    host.appendChild(SOI.lines(ind, L, { h: 320, w: Math.max(360, host.clientWidth || 900), proj: pr ? { pts: pr.pts, color: C, from: pts[pts.length - 1] } : null }));
+    let t = '';
+    if (pts.length >= 2) {
+      const a = pts[0], b = pts[pts.length - 1], ch = b.v - a.v, good = SOI.better(ind, b.v, a.v);
+      t += `${esc(ind.label)} in ${esc(name)} went from <b>${show(a.v, ind)}</b> in ${a.y} to <b>${show(b.v, ind)}</b> in ${b.y}` + (ind.dir ? ` — ${good > 0 ? 'better' : good < 0 ? 'worse' : 'no change'}.` : '.');
+      if (a.v) t += ` That is a change of ${ch > 0 ? '+' : ''}${(ch / Math.abs(a.v) * 100).toFixed(0)}%.`;
+    }
+    if (pr) { const e = pr.pts[pr.pts.length - 1]; t += ` If the trend of the last ${pr.n} data points (${pr.from} to ${pr.to}) holds, it is likely to be about <b>${show(e.v, ind)}</b> in 2030, with an 80% chance of being between ${show(e.lo, ind)} and ${show(e.hi, ind)}.`; }
+    else if (document.getElementById('pproj').checked) t += ' Too few data points in these years for a projection (at least 4 are needed).';
+    document.getElementById('ptext').innerHTML = t + ` <span class="tiny muted">${T('source')}: <a href="${ind.url}" target="_blank" rel="noopener">${esc(ind.origin || ind.source)}</a>.</span>`;
+  }
+  function profile() {
+    document.getElementById('ptabs').innerHTML = SOI.PILLARS.map(p => `<button data-p="${p}" class="${p === pil ? 'on' : ''}">${esc(T(p))}</button>`).join('');
+    const host = document.getElementById('profile'); host.innerHTML = '';
+    D.secOrder.filter(s => D.sectors.find(x => x.id === s).pillar === pil).forEach(sec => {
+      const list = D.indicators.filter(i => i.sector === sec && D.values[i.id][k] != null); if (!list.length) return;
+      host.insertAdjacentHTML('beforeend', `<div class="secttl"><h3 style="margin:0">${esc(T(sec))}</h3></div>`);
+      const box = SOI.el('div', { class: 'card', style: 'padding:0;overflow:hidden' });
+      box.innerHTML = `<div class="krow head"><div>Measure</div><div class="num">${esc(D.stateBy[k].name.length > 14 ? 'State' : D.stateBy[k].name)}</div><div class="num">${T('india')}</div><div class="num">${T('rank')}</div><div>Trend to 2030</div><div>Since ${p0}</div></div>` + list.map(ind => {
+        const v = D.values[ind.id][k], rk = SOI.rank(ind.id, k), pts = SOI.seriesPts(ind.id, k, p0, p1), pr = SOI.project(pts, ind, 2030);
+        let since = '<span class="muted small">one data point</span>';
+        if (pts.length >= 2) { const a = pts[0], b = pts[pts.length - 1], g = SOI.better(ind, b.v, a.v);
+          since = `<span class="small">${show(a.v, ind)} (${a.y}) → ${show(b.v, ind)}</span><span class="badge ${g > 0 ? 'good' : g < 0 ? 'bad' : 'flat'}">${ind.dir === 0 ? (b.v > a.v ? 'up' : 'down') : g > 0 ? T('better') : g < 0 ? T('worse') : '='}</span>`; }
+        const e = pr ? pr.pts[pr.pts.length - 1] : null;
+        return `<div class="krow"><div class="lab"><a href="indicator.html?id=${ind.id}">${esc(ind.label)}</a> <span class="grade ${ind.grade}">${ind.grade}</span><div class="tiny muted">${esc(ind.unit)} · ${esc(ind.year)}</div></div>
+          <div class="num"><b>${show(v, ind)}</b></div><div class="num muted">${ind.india != null ? show(ind.india, ind) : '–'}</div><div class="num">${rk.r}<span class="muted small"> / ${rk.n}</span></div>
+          <div>${SOI.spark(pts, C, pr)}${e ? `<div class="pj">2030: ${show(e.v, ind)} <span title="${T('range80')}">(${show(e.lo, ind)}–${show(e.hi, ind)})</span></div>` : ''}</div><div>${since}</div></div>`;
+      }).join('');
+      host.appendChild(box);
+    });
+    if (!host.innerHTML) host.innerHTML = '<p class="muted">No data for this group yet.</p>';
+  }
+  document.getElementById('ptabs').onclick = e => { const b = e.target.closest('button'); if (b) { pil = b.dataset.p; SOI.setQs({ p: pil }); profile(); } };
+  function render() {
+    const s = D.stateBy[k], P = D.profile.states[k] || {};
+    SOI.setQs({ s: k, p: pil });
+    document.getElementById('name').textContent = s.name;
+    document.getElementById('kind').textContent = `${s.type} · ${SOI.GROUPS[s.group]}${P.capital ? ' · Capital: ' + P.capital : ''}`;
+    document.getElementById('tocmp').href = 'compare.html?s=' + k;
+    document.title = s.name + ' · Know the state · StatesOfIndia';
+    tiles(); leaders(); past(); profile();
+    SOI.map(document.getElementById('minimap'), 'pcnsdp', [k], x => { k = x; sel.value = x; render(); });
+    SOI.applyLang();
+  }
+  document.addEventListener('soi-lang', render);
   render();
 })();
-</script>
-</body>
-</html>
+</script></body></html>

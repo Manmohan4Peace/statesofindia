@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Data and methods · StatesOfIndia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-<link rel="icon" href="assets/favicon-a-compare.svg"><link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <div class="cmp-head"><div class="wrap"><h1>Data and methods</h1>
@@ -26,7 +26,12 @@
       <div class="card"><h3>Per person, from one population figure</h3><p class="small">Per-person figures that we compute (bank branches, rail and road length, social spending) divide by the population implied by MoSPI's own per capita income estimates for 2024-25. That keeps every "per person" figure on the same base.</p></div>
       <div class="card"><h3>Peer groups</h3><p class="small">States are ranked among all 36 states and union territories with data, and within one of four peer groups: large states (population above about 20 million), small and hill states, the North East, and union territories.</p></div>
       <div class="card"><h3>Which way is better</h3><p class="small">Each indicator is marked higher-is-better, lower-is-better or neutral (for example population or urban share). Neutral measures are not counted in "indicators ahead" and are not ranked as good or bad.</p></div>
-      <div class="card"><h3>Years behind</h3><p class="small">For infant mortality, maternal mortality and real per capita income, the comparison says in which year the leading state last had the trailing state's current value, using the published yearly series.</p></div>
+      <div class="card"><h3>Years behind</h3><p class="small">Where a yearly series exists, the comparison says in which year the best of your chosen states first reached the current value of the state furthest behind.</p></div>
+      <div class="card"><h3>Projections to 2030</h3><p class="small">On Know the state, each measure with at least four data points in the chosen years is projected forward with a least-squares trend through the last ten points (on a log scale for money and output, so growth is compounding). The shaded band is an 80% prediction interval from the scatter of past points around the trend: if the past pattern holds, there is about an 80% chance the value lands inside it. Shocks, new policy and changes in method are not modelled.</p></div>
+      <div class="card"><h3>Map</h3><p class="small">State shapes are dissolved from Census 2011 district boundaries (SHRUG, Development Data Lab, via MapTheGap; CC BY-NC-SA 4.0), with Telangana and Ladakh drawn from their districts. The map is illustrative and is not an authoritative depiction of India's external or internal boundaries. Colours split states into seven equal-count groups.</p></div>
+      <div class="card"><h3>Crime figures</h3><p class="small">NCRB counts registered cases. A higher crime rate can mean more crime or better reporting and registration, so the total crime rate is shown as neutral. Violent crime and murder rates are treated as lower-is-better; charge-sheeting and conviction rates as higher-is-better. Figures are for 2023, read from a public compilation of NCRB Crime in India 2023 because the NCRB site was unavailable; they will be re-checked against the NCRB tables.</p></div>
+      <div class="card"><h3>Office holders</h3><p class="small">Chief Ministers, Governors and Lieutenant Governors, High Court Chief Justices and assembly details are checked against public lists on the date shown on each state page. "Next election due by" is the latest year the five-year term allows, not an announced date.</p></div>
+      <div class="card"><h3>Languages</h3><p class="small">The site's menus, headings and labels are available in all 22 scheduled languages. They were drafted by machine and are being reviewed by native speakers; twelve languages are complete and ten cover the main labels so far. Indicator names and notes are in English for now.</p></div>
       <div class="card"><h3>Fiscal ratios</h3><p class="small">Deficit, revenue, interest, capital spending and debt are divided by the same year's GSDP at current prices, both from the RBI Handbook. 2024-25 budget figures are revised estimates; debt is at end-March 2025.</p></div>
     </div>
   </section>
@@ -36,7 +41,7 @@
       <tr><th>Grade</th><th>Meaning</th><th>Examples here</th></tr>
       <tr><td><span class="grade A">A</span></td><td>Official count or administrative data</td><td class="small">MoSPI state accounts, SRS, RBI State Finances, UDISE+, CEA, Railways</td></tr>
       <tr><td><span class="grade B">B</span></td><td>Official sample survey, with a margin of error</td><td class="small">NFHS-5, PLFS, NITI MPI (built on NFHS)</td></tr>
-      <tr><td><span class="grade C">C</span></td><td>Derived, modelled or composite figure</td><td class="small">Implied population, SDG India Index</td></tr>
+      <tr><td><span class="grade C">C</span></td><td>Derived, modelled or composite figure</td><td class="small">Implied population, per-person figures we compute, SDG India Index, NCRB crime figures from a secondary compilation</td></tr>
       <tr><td><span class="grade D">D</span></td><td>Non-government source, shown but not scored</td><td class="small">None yet</td></tr>
     </table></div>
   </section>
@@ -48,21 +53,22 @@
         <li>NFHS-5 was fielded in 2019-21. NFHS-6 results will replace these figures when state reports are released.</li>
         <li>Census 2011 is the latest population count. Urban share uses 2011 district lines, so Andhra Pradesh and Telangana are split by district, and West Bengal is held back until its district files are complete.</li>
         <li>Unemployment figures for small states rest on small PLFS samples and can swing from year to year.</li>
-        <li>Teledensity, doctors per population and political indicators (turnout, representation) are not yet included; they come in the next phase.</li>
+        <li>State-wise imports are not published in India, so trade shows exports only. Teledensity, doctors per population, factory output (ASI) and political indicators (turnout, representation) are not yet included.</li>
+        <li>Rural wage rates cover the 20 states in the Labour Bureau series. Forest cover change can reflect changes in survey method as well as real change.</li>
         <li>Jammu and Kashmir figures before 2019 include Ladakh.</li>
       </ul>
     </div>
   </section>
   <section style="padding-top:0">
     <h2>Changelog</h2>
-    <div class="card small"><b>Release 0.1 (December 2026).</b> First public preview: two-state comparison, state profiles, indicator pages and downloads for <span id="nind"></span> indicators from the RBI Handbook of Statistics on Indian States 2025-26, NFHS-5 and NFHS-4, and Census 2011.</div>
+    <div class="card small"><b>Release 0.2 (18 December 2026).</b> Compare up to eight states at once; 16 sectors including agriculture, jobs and wages, banking, crime and justice; year range and trend lines; India map; per-state highlights; Know the state with office holders and projections; 22-language interface; new logo.<br><br><b>Release 0.1 (December 2026).</b> First public preview: two-state comparison, state profiles, indicator pages and downloads for 48 indicators from the RBI Handbook of Statistics on Indian States 2025-26, NFHS-5 and NFHS-4, and Census 2011.</div>
   </section>
 </main>
-<script src="assets/core.js"></script>
+<script src="assets/i18n.js"></script><script src="assets/core.js"></script>
 <script>
 (async () => {
   const D = await SOI.load(); SOI.header('data');
-  document.getElementById('gen').textContent = D.generated; document.getElementById('nind').textContent = D.indicators.length;
+  document.getElementById('gen').textContent = D.generated; 
   const by = {};
   D.indicators.forEach(i => { const k = i.source; (by[k] = by[k] || { url: i.url, orig: new Set(), n: 0 }); by[k].n++; if (i.origin) by[k].orig.add(i.origin); });
   document.getElementById('src').innerHTML = '<tr><th>Publication</th><th>Original producers</th><th class="num">Indicators</th></tr>' +

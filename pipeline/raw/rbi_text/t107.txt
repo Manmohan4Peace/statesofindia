@@ -1,0 +1,175 @@
+                TABLE 107: STATE-WISE STATUS OF GROUND WATER EXTRACTION IN INDIA
+                                                                                           (In Billion Cubic Meter)
+                                             2017                                       2020
+                                  Annual                      Stage of       Annual                      Stage of
+                                               Annual                                     Annual
+                              Extractable                      Ground    Extractable                      Ground
+                                              Ground                                     Ground
+State/ UT                         Ground                        Water        Ground                        Water
+                                                Water                                      Water
+                                   Water                    Extraction        Water                    Extraction
+                                            Extraction                                 Extraction
+                               Resource                            (%)    Resource                            (%)
+Andaman & Nicobar Islands            0.33           0.01          2.74          0.28           0.01           2.60
+Andhra Pradesh                     20.15            8.90        44.15         22.94            7.63          33.26
+Arunachal Pradesh                    2.67           0.01          0.28          2.92           0.01           0.36
+Assam                              24.26            2.73         11.25        21.97            2.58          11.73
+Bihar                              28.99        13.26           45.76         25.46        13.02             51.14
+Chandigarh                           0.04           0.03        89.00           0.06           0.05          80.60
+Chhattisgarh                       10.57            4.70        44.43          11.55           5.35          46.34
+Dadra & Nagar Haveli                 0.07           0.02        31.34           0.07           0.03          45.99
+Daman & Diu                          0.02           0.01        61.40           0.03           0.03        113.38
+Delhi                                0.30           0.36       119.61           0.29           0.29        101.40
+Goa                                  0.16           0.05        33.50           0.32           0.08          23.48
+Gujarat                            21.25        13.58           63.89         24.91        13.30             53.39
+Haryana                              9.13       12.50          136.91           8.63        11.61          134.56
+Himachal Pradesh                     0.46           0.39        86.37           0.97           0.36          36.83
+Jammu & Kashmir                      2.60           0.76        29.47           4.22           0.89          21.03
+Jharkhand                            5.69           1.58        27.73           5.64           1.64          29.13
+Karnataka                          14.79        10.34           69.87         16.40        10.63             64.85
+Kerala                               5.21           2.67        51.27           5.12           2.65          51.68
+Ladakh                                  -              -             -          0.11           0.02          17.90
+Lakshadweep                        0.004        0.002           65.99         0.005        0.003             58.47
+Madhya Pradesh                     34.47        18.88           54.76         33.38        18.97             56.82
+Maharashtra                        29.90        16.33           54.62         30.25        16.63             54.99
+Manipur                              0.39           0.01          1.44          0.46           0.02           5.12
+Meghalaya                            1.64           0.04          2.28          1.82           0.08           4.22
+Mizoram                              0.19           0.01          3.82          0.20           0.01           3.81
+Nagaland                             1.98           0.02          0.99          1.95           0.02           1.04
+Odisha                             15.57            6.57        42.18         15.71            6.86          43.65
+Puducherry                           0.20           0.15        74.33           0.20           0.15          74.27
+Punjab                             21.58        35.78          165.77         20.59        33.85           164.42
+Rajasthan                           11.99       16.77          139.88          11.07       16.63           150.22
+Sikkim                               1.52           0.00          0.06          0.86           0.01           0.86
+Tamil Nadu                         18.20        14.73           80.94         17.69        14.67             82.93
+Telangana                          12.37            8.09        65.45         15.03            8.01          53.32
+Tripura                              1.24           0.10          7.88          1.24           0.10           7.94
+Uttar Pradesh                      65.32        45.84           70.18         66.88        46.03             68.83
+Uttarakhand                          2.89           1.64        56.83           1.85           0.87          46.80
+West Bengal                        26.56         11.84          44.60         26.56         11.84            44.60
+ALL INDIA                         392.70       248.69           63.33        397.62       244.92             61.60
+                                                                                                         (Continued)
+
+
+
+
+                                                      247
+          TABLE 107: STATE-WISE STATUS OF GROUND WATER EXTRACTION IN INDIA (Contd.)
+                                                                                         (In Billion Cubic Meter)
+                                           2022                                       2023
+                                Annual                      Stage of       Annual                      Stage of
+                                             Annual                                     Annual
+                            Extractable                      Ground    Extractable                      Ground
+                                            Ground                                     Ground
+State/ UT                       Ground                        Water        Ground                        Water
+                                              Water                                      Water
+                                 Water                    Extraction        Water                    Extraction
+                                          Extraction                                 Extraction
+                             Resource                            (%)    Resource                            (%)
+Andaman & Nicobar Islands          0.56           0.01          1.35          0.56           0.01           1.37
+Andhra Pradesh                   25.86            7.45        28.81         26.45            7.48          28.30
+Arunachal Pradesh                  4.07           0.03          0.79          4.16           0.02           0.42
+Assam                            21.40            2.65        12.38         20.93            2.63          12.54
+Bihar                            30.04        13.50           44.94         30.72        13.75             44.76
+Chandigarh                         0.05           0.04        80.99           0.05           0.04          75.41
+Chhattisgarh                      11.01           5.46        49.58         12.18            5.75          47.17
+Dadra & Nagar Haveli               0.08           0.11       133.20           0.08           0.11        131.53
+Daman & Diu                        0.04           0.06       157.93           0.03           0.06        170.70
+Delhi                              0.37           0.36        98.16           0.34           0.34          99.13
+Goa                                0.33           0.08        23.63           0.32           0.07          21.37
+Gujarat                          24.58        13.09           53.23         25.41        13.13             51.68
+Haryana                            8.61        11.54         134.14           8.69        11.80          135.74
+Himachal Pradesh                   0.94           0.35        37.56           1.01           0.35          34.95
+Jammu & Kashmir                    4.44           1.07        24.18           4.46           1.08          24.20
+Jharkhand                          5.69           1.78        31.35           5.73           1.80          31.38
+Karnataka                        16.04         11.22          69.93         17.08         11.32            66.26
+Kerala                             5.19           2.73        52.56           5.01           2.73          54.55
+Ladakh                             0.07           0.03        41.36           0.08           0.03          37.05
+Lakshadweep                        0.01           0.00        61.60         0.005        0.003             61.72
+Madhya Pradesh                   32.58        19.25           59.10         32.85        19.30             58.75
+Maharashtra                      30.45        16.65           54.68         30.95        16.66             53.83
+Manipur                            0.47           0.04          7.95          0.47           0.04           7.99
+Meghalaya                          1.51           0.05          3.55          1.51           0.07           4.58
+Mizoram                            0.20           0.01          3.96          0.20           0.01           3.70
+Nagaland                           0.71           0.02          2.89          0.54           0.02           3.76
+Odisha                           16.34            7.23        44.25         15.94            7.39          46.33
+Puducherry                         0.19           0.13        69.17           0.18           0.13          70.27
+Punjab                           17.07        28.02          165.99         16.98        27.80           163.76
+Rajasthan                        10.96        16.56          151.07          11.25       16.74           148.77
+Sikkim                             0.24           0.01          6.04          0.22           0.01           5.54
+Tamil Nadu                       19.09        14.43           75.59         19.51        14.42             73.91
+Telangana                        19.25            8.00        41.60         20.92            8.09          38.65
+Tripura                            1.06           0.10          9.70          1.09           0.11           9.92
+Uttar Pradesh                    65.30        46.14           70.66         65.57        46.40             70.76
+Uttarakhand                        1.86           0.89        48.04           1.85           0.95          51.69
+West Bengal                      21.42        10.07           47.01         23.90        10.71             44.81
+ALL INDIA                       398.08       239.16           60.08        407.21       241.34             59.26
+                                                                                                       (Continued)
+
+
+
+
+                                                    248
+            TABLE 107: STATE-WISE STATUS OF GROUND WATER EXTRACTION IN INDIA (Concld.)
+                                                                                                                               (In Billion Cubic Meter)
+                                                                  2024                                                     2025
+                                                Annual                               Stage of            Annual                                Stage of
+                                                                   Annual                                                    Annual
+                                            Extractable                               Ground         Extractable                                Ground
+                                                                  Ground                                                    Ground
+ State/ UT                                      Ground                                 Water             Ground                                  Water
+                                                                    Water                                                     Water
+                                                 Water                             Extraction             Water                              Extraction
+                                                                Extraction                                                Extraction
+                                             Resource                                     (%)         Resource                                      (%)
+ Andaman & Nicobar Islands                           0.34                0.01              2.08               0.35                0.01              2.27
+ Andhra Pradesh                                    26.41                 7.88             29.83              25.02                7.88             31.51
+ Arunachal Pradesh                                   3.46                0.01              0.39               3.29                0.01              0.41
+ Assam                                             20.89                 2.64             12.61              20.29                2.93             14.45
+ Bihar                                             30.95              14.10               45.54              31.32              14.47              46.20
+ Chandigarh                                          0.05                0.03             66.13               0.05                0.03             67.00
+ Chhattisgarh                                      12.93                 6.12             47.32              13.07                6.30             48.18
+ Dadra & Nagar Haveli                                0.12                0.16           142.17                0.12                0.05             40.45
+ Daman & Diu                                             -                  -                  -                  -                  -                  -
+ Delhi                                               0.34                0.34           100.77                0.35                0.32             92.10
+ Goa                                                 0.31                0.07             22.91               0.31                0.07             23.30
+ Gujarat                                           25.58              13.86               54.21              25.61              14.33              55.95
+ Haryana                                             9.36             12.72             135.96                9.30              12.72            136.75
+ Himachal Pradesh                                    1.01                0.36             35.48               1.01                0.39             38.50
+ Jammu & Kashmir                                     2.30                0.51             22.28               2.07                0.51             24.73
+ Jharkhand                                           5.76                1.81             31.43               5.63                1.85             32.89
+ Karnataka                                         16.88               11.55              68.44              17.41              11.58              66.49
+ Kerala                                              5.13                2.76             53.78               4.93                2.46             49.95
+ Ladakh                                              0.06                0.02             30.93               0.06                0.02             30.93
+ Lakshadweep                                         0.01                  0              61.32               0.01                0.00             57.79
+ Madhya Pradesh                                    33.99               19.85              58.40              34.15              20.26              59.32
+ Maharashtra                                       31.15               16.50              52.99              31.99              16.57              51.79
+ Manipur                                             0.47                0.04              8.00               0.40                0.04              9.09
+ Meghalaya                                           1.53                0.07              4.60               1.54                0.08              5.24
+ Mizoram                                             0.19                0.01              3.95               0.19                0.01              4.03
+ Nagaland                                            0.56                0.03              4.72               0.50                0.02              4.72
+ Odisha                                            16.04                 7.74             48.23              16.02                7.81             48.75
+ Puducherry                                          0.17                0.13             75.91               0.17                0.13             75.98
+ Punjab                                            17.63               27.66            156.87               16.80              26.27            156.36
+ Rajasthan                                          11.37              17.05            149.86               11.62              17.10             147.11
+ Sikkim                                              0.22                0.01              5.85               0.22                0.01              5.87
+ Tamil Nadu                                        19.46               14.45              74.26              20.46              15.04              73.50
+ Telangana                                         18.44                 8.47             45.91              19.84                9.26             46.69
+ Tripura                                             1.18                0.11              9.48               1.24                0.12             10.06
+ Uttar Pradesh                                     66.38               46.76              70.45              66.97              46.89              70.00
+ Uttarakhand                                         1.96                1.05             53.54               1.95                1.05             53.92
+ West Bengal                                       23.56               10.75              45.63              23.50              10.62              45.19
+ ALL INDIA                                        406.19             245.65               60.48            407.75             247.22               60.63
+.: Not Applicable. -: Not Available.
+Notes: 1. Figures for West Bengal for 2017 and 2020 are based on the 2013 Ground Water Resources Assessment.
+       2. Figures of Dadra & Nagar Haveli include Daman & Diu from 2024.
+       3. Stage of Ground Water Extraction (%) is the ratio of annual ground water extraction to annual extractable ground water resource, expressed as a
+       percentage.
+       4. Minor discrepancies in numbers may arise due to rounding at various levels and in case of Punjab 0.02 bcm contribution from lateral flows
+Source: National Compilation on Dynamic Ground Water Resources of India, Central Ground Water Board, Ministry of Jal Shakti.
+
+
+
+
+                                                                           249
+
