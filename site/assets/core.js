@@ -208,7 +208,7 @@ const SOI = (() => {
       s += `<path d="M${band.map(p => X(p.x) + ',' + Y(p.hi)).join('L')}L${band.slice().reverse().map(p => X(p.x) + ',' + Y(p.lo)).join('L')}Z" fill="${opts.proj.color}" fill-opacity=".14"/>`;
       s += `<polyline fill="none" stroke="${opts.proj.color}" stroke-width="2" stroke-dasharray="5 4" points="${band.map(p => X(p.x) + ',' + Y(p.v)).join(' ')}"/>`;
       const e = pj[pj.length - 1];
-      s += `<text x="${X(e.x) + 6}" y="${Y(e.v) + 4}" font-size="11" fill="#16203A">${show(e.v, ind)} in ${e.x}</text>`;
+      if (opts.endLabels !== false) s += `<text x="${X(e.x) + 6}" y="${Y(e.v) + 4}" font-size="11" fill="#16203A">${show(e.v, ind)} in ${e.x}</text>`;
     }
     const ends = [];
     L.forEach(l => {

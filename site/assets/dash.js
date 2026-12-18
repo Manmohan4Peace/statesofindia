@@ -112,5 +112,56 @@ const DASH = (() => {
     side.onclick = e => { const b = e.target.closest('.dx-row'); if (b) choose(b.dataset.d); };
     draw();
   }
-  return { districts, pct, sectorScore, heat, sectorDots, bindDotTips, gauges, hbars, heatColor };
+  // India locator: every state grey, one highlighted.
+  async function locator(host, k, onClick) {
+    const M = await SOI.loadMap(); const g = M.states[k];
+    let s = `<svg class="chart locator" viewBox="0 0 ${M.w} ${M.h}" role="img" aria-label="Where ${esc(SOI.name(k))} is in India">`;
+    Object.entries(M.states).forEach(([x, q]) => s += `<path class="st" data-k="${x}" d="${q.d}" fill="${x === k ? '#F08A24' : 'rgba(255,255,255,.16)'}" stroke="rgba(255,255,255,.35)" stroke-width="1"/>`);
+    if (g) s += `<circle cx="${g.c[0]}" cy="${g.c[1]}" r="18" fill="none" stroke="#F08A24" stroke-width="3" class="pulse"/>`;
+    host.innerHTML = s + '</svg>';
+    if (onClick) host.onclick = e => { const p = e.target.closest('.st'); if (p) onClick(p.dataset.k); };
+    host.onmousemove = e => { const p = e.target.closest('.st'); SOI.tip(e, p ? `<b>${esc(SOI.name(p.dataset.k))}</b>` : null); };
+    host.onmouseleave = e => SOI.tip(e, null);
+  }
+  // Radar of sector scores, with the all-state middle (50) as a dashed ring.
+  function radar(k, w = 460) {
+    const secs = D().secOrder.map(s => [s, sectorScore(s, k)]).filter(x => x[1]);
+    const n = secs.length, cx = w / 2, cy = w / 2 - 6, R = w / 2 - 118, ang = i => -Math.PI / 2 + i * 2 * Math.PI / n;
+    const pt = (i, v) => [cx + Math.cos(ang(i)) * R * v / 100, cy + Math.sin(ang(i)) * R * v / 100];
+    let s = `<svg class="chart radar" viewBox="0 0 ${w} ${w - 10}" role="img" aria-label="Sector scores for ${esc(SOI.name(k))}">`;
+    [25, 50, 75, 100].forEach(r => s += `<polygon points="${secs.map((_, i) => pt(i, r).join(',')).join(' ')}" fill="none" stroke="${r === 50 ? '#9aa1b1' : '#ECE7DD'}" ${r === 50 ? 'stroke-dasharray="4 3"' : ''}/>`);
+    secs.forEach((x, i) => { const [ex, ey] = pt(i, 100), [lx, ly] = pt(i, 118); s += `<line x1="${cx}" y1="${cy}" x2="${ex}" y2="${ey}" stroke="#ECE7DD"/>`;
+      s += `<text x="${lx}" y="${ly + 4}" font-size="10.5" text-anchor="${Math.abs(lx - cx) < 10 ? 'middle' : lx > cx ? 'start' : 'end'}" fill="#16203A">${esc(T(x[0]))} <tspan font-weight="800" fill="${x[1].s >= 42 && x[1].s < 58 ? '#5B6478' : heatColor(x[1].s / 100)}">${x[1].s.toFixed(0)}</tspan></text>`; });
+    s += `<polygon class="rpoly" points="${secs.map((x, i) => pt(i, x[1].s).join(',')).join(' ')}" fill="#257de0" fill-opacity=".22" stroke="#257de0" stroke-width="2.5" stroke-linejoin="round"/>`;
+    secs.forEach((x, i) => { const [px, py] = pt(i, x[1].s); s += `<circle cx="${px}" cy="${py}" r="4.5" fill="${heatColor(x[1].s / 100)}" stroke="#fff" stroke-width="1.5"><title>${esc(T(x[0]))}: ${x[1].s.toFixed(0)} of 100 (${x[1].n} measures)</title></circle>`; });
+    return s + '</svg>';
+  }
+  // Diverging bars: the measures where the state stands furthest above and below the middle of all states.
+  function strengths(k, w = 620, n = 6) {
+    const rows = D().indicators.filter(i => i.dir !== 0).map(i => ({ i, p: pct(i.id, k) })).filter(x => x.p != null).sort((a, b) => b.p - a.p);
+    const pick = [...rows.slice(0, n), ...rows.slice(-n)], LW = Math.min(330, w * .42), C = LW + (w - LW - 90) / 2, half = (w - LW - 90) / 2, bh = 18, gap = 7, H = pick.length * (bh + gap) + 34;
+    let s = `<svg class="chart anim" viewBox="0 0 ${w} ${H}" role="img" aria-label="Strengths and weaknesses">`;
+    s += `<text x="${C - 6}" y="12" font-size="11" text-anchor="end" fill="#B3401E" font-weight="700">◀ worse than most states</text><text x="${C + 6}" y="12" font-size="11" fill="#1757ac" font-weight="700">better than most ▶</text>`;
+    pick.forEach((x, j) => { const y = 24 + j * (bh + gap) + (j >= n ? 10 : 0), d = (x.p - .5) * 2, bw = Math.abs(d) * half, v = SOI.val(x.i.id, k), r = SOI.rank(x.i.id, k);
+      s += `<text x="${LW - 10}" y="${y + 13}" font-size="11.5" text-anchor="end" fill="#16203A">${esc(x.i.label.length > 48 ? x.i.label.slice(0, 47) + '…' : x.i.label)}</text>`;
+      s += `<rect x="${d < 0 ? C - bw : C}" y="${y}" width="${Math.max(2, bw)}" height="${bh}" rx="4" fill="${heatColor(x.p)}" style="transform-origin:${d < 0 ? 'right' : 'left'} center"/>`;
+      const tx = d < 0 ? C + 6 : C + bw + 6;
+      s += `<text x="${tx}" y="${y + 13}" font-size="11.5" font-weight="700" fill="#16203A" text-anchor="start">${show(v, x.i)} <tspan font-weight="400" fill="#5B6478">#${r.r}/${r.n}</tspan></text>`; });
+    s += `<line x1="${C}" x2="${C}" y1="18" y2="${H}" stroke="#14274E" stroke-width="1.5"/>`;
+    return s + '</svg>';
+  }
+  const SHORT = { gsdp_cagr: 'Growth, 5-year average', w_sec: 'Women with secondary schooling', mpi: 'Multidimensional poverty', ur_urban: 'Urban unemployment', power_pc: 'Electricity per person', hh_san: 'Improved toilets', debt: 'Debt, % of GSDP', pcnsdp: 'Income per person', imr: 'Infant mortality', le: 'Life expectancy', conviction: 'Conviction rate' };
+  // Rank ladder: headline measures, 1 (best) on the right; the state's dot coloured by position.
+  function ladder(k, ids, w = 620) {
+    const rows = ids.map(id => ({ ind: D().indBy[id], r: SOI.rank(id, k) })).filter(x => x.r);
+    const L = 190, R = 40, rh = 30, H = rows.length * rh + 26;
+    let s = `<svg class="chart" viewBox="0 0 ${w} ${H}" role="img" aria-label="Rank on headline measures">`;
+    s += `<text x="${L}" y="12" font-size="11" fill="#5B6478">last</text><text x="${w - R}" y="12" font-size="11" fill="#5B6478" text-anchor="end">1st</text>`;
+    rows.forEach((x, j) => { const y = 28 + j * rh, X = r => L + (1 - (r - 1) / Math.max(1, x.r.n - 1)) * (w - L - R), p = x.r.n > 1 ? 1 - (x.r.r - 1) / (x.r.n - 1) : .5;
+      s += `<text x="${L - 12}" y="${y + 4}" font-size="11.5" text-anchor="end" fill="#16203A">${esc(SHORT[x.ind.id] || x.ind.label.split(' (')[0].slice(0, 34))}</text><line x1="${L}" x2="${w - R}" y1="${y}" y2="${y}" stroke="#F3EEE4" stroke-width="10" stroke-linecap="round"/>`;
+      for (let r = 1; r <= x.r.n; r++) s += `<circle cx="${X(r)}" cy="${y}" r="2" fill="#CBD2DD"/>`;
+      s += `<circle cx="${X(x.r.r)}" cy="${y}" r="9" fill="${x.ind.dir ? heatColor(p) : '#2370cd'}" stroke="#fff" stroke-width="2"><title>${esc(x.ind.label)}: rank ${x.r.r} of ${x.r.n}</title></circle><text x="${X(x.r.r)}" y="${y + 3.5}" font-size="9" font-weight="800" text-anchor="middle" fill="#fff">${x.r.r}</text>`; });
+    return s + '</svg>';
+  }
+  return { locator, radar, strengths, ladder, districts, pct, sectorScore, heat, sectorDots, bindDotTips, gauges, hbars, heatColor };
 })();
