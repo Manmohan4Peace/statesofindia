@@ -97,3 +97,34 @@ SECTORS=[dict(id=s,pillar=PIL[s]) for s in ORDER]
 GAPS={'Trade':'Imports are not published state by state in India, so only exports are shown.','Industry':'Factory counts and industrial output by state (ASI) are planned next.'}
 # office holders and profile
 PROFILE=json.load(open(W+'profile.json'))
+# ---------- regions (Zonal Councils, Ministry of Home Affairs). Island UTs grouped with the South.
+REGIONS=[('r-north','North','Northern Zonal Council',['haryana','himachal-pradesh','punjab','rajasthan','delhi','chandigarh','jammu-kashmir','ladakh']),
+ ('r-central','Central','Central Zonal Council',['chhattisgarh','madhya-pradesh','uttar-pradesh','uttarakhand']),
+ ('r-east','East','Eastern Zonal Council',['bihar','jharkhand','odisha','west-bengal']),
+ ('r-west','West','Western Zonal Council',['goa','gujarat','maharashtra','dnh-dd']),
+ ('r-south','South','Southern Zonal Council',['andhra-pradesh','karnataka','kerala','tamil-nadu','telangana','puducherry','andaman-nicobar','lakshadweep']),
+ ('r-ne','North East','North Eastern Council',['arunachal-pradesh','assam','manipur','meghalaya','mizoram','nagaland','sikkim','tripura'])]
+SUMS={'pop','gsdp','exports'}
+RVAL={}; RSER={}
+for i in IND:
+    id=i['id']
+    if id in ('gsdp_cagr','gsdp_g1','forest_chg'): continue
+    for rs,_,_,mem in REGIONS:
+        tot=sum(pop.get(k,0) for k in mem)
+        def agg(get):
+            have=[k for k in mem if get(k) is not None and k in pop]
+            if id in SUMS:
+                return round(sum(get(k) for k in mem if get(k) is not None),2) if all(get(k) is not None for k in mem if pop.get(k,0)>2e6) and have else None
+            w=sum(pop[k] for k in have)
+            if not have or w<0.7*tot: return None
+            return round(sum(get(k)*pop[k] for k in have)/w, i['dp'] if i['dp'] is not None else 1)
+        v=agg(lambda k:VAL[id].get(k))
+        if v is not None: RVAL.setdefault(id,{})[rs]=v
+        if id in SER:
+            yrs=set(y for k in mem for y in SER[id].get(k,{}))
+            sr={}
+            for y in yrs:
+                x=agg(lambda k:SER[id].get(k,{}).get(y))
+                if x is not None: sr[y]=x
+            if sr: RSER.setdefault(id,{})[rs]=sr
+REG=[dict(slug=a,name=b,council=c,members=m) for a,b,c,m in REGIONS]

@@ -9,37 +9,49 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css"></head>
 <body>
-<div class="hero">
+<div class="hero dashhero">
   <img class="hero-mark" src="assets/icon.svg" alt="">
   <div class="wrap">
-    <div class="kicker" data-t="strap"></div>
-    <h1 data-t="hero_h"></h1>
-    <p class="sub" data-t="hero_sub"></p>
-    <div class="picker" style="display:block">
-      <div class="small" style="font-weight:800;color:var(--slate);margin-bottom:8px" data-t="choose"></div>
-      <div class="chips" id="chips"></div>
-      <div style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-top:14px">
-        <label style="min-width:220px;flex:1"><span data-t="sector"></span><select id="sec"></select></label>
-        <a class="btn" id="go" href="compare.html" data-t="compare"></a>
+    <div class="two" style="align-items:center">
+      <div>
+        <div class="kicker" data-t="strap"></div>
+        <h1 data-t="hero_h"></h1>
+        <p class="sub" data-t="hero_sub"></p>
+      </div>
+      <div class="picker" style="display:block;margin-top:0">
+        <div class="small" style="font-weight:800;color:var(--slate);margin-bottom:8px" data-t="choose"></div>
+        <div class="chips" id="chips"></div>
+        <div style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-top:14px">
+          <label style="min-width:180px;flex:1"><span data-t="sector"></span><select id="sec"></select></label>
+          <a class="btn" id="go" href="compare.html" data-t="compare"></a>
+        </div>
       </div>
     </div>
+    <div class="kpis" id="kpis" aria-label="India at a glance"></div>
   </div>
 </div>
 <main>
   <section class="wrap">
-    <div class="two">
-      <div class="card"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px"><h2 style="margin:0" data-t="map"></h2><select id="mapind" style="flex:1;min-width:220px"></select></div>
-        <div id="map"></div><p class="tiny muted">Click a state to know it.</p></div>
-      <div><h2>The gap at a glance</h2><p class="small muted">Best and furthest-behind larger state on headline measures.</p><div class="grid" id="glance" style="gap:10px"></div></div>
+    <div class="dash">
+      <div class="card story reveal span4" id="poor"></div>
+      <div class="card story reveal span4" id="unequal"></div>
+      <div class="card story reveal span4" id="volatile"></div>
     </div>
   </section>
   <section class="wrap" style="padding-top:0">
-    <h2>Compare by sector</h2>
-    <div class="grid g4" id="sectors"></div>
+    <div class="dash">
+      <div class="card span7 reveal" id="mapcard"><div id="indiaView"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px"><h2 style="margin:0" data-t="map"></h2><select id="mapind" style="flex:1;min-width:220px"></select></div>
+        <div id="map"></div><p class="tiny muted">Click a state to open its districts.</p></div><div id="distView" hidden></div></div>
+      <div class="card span5 reveal" id="mapside"></div>
+    </div>
+  </section>
+  <section class="wrap" style="padding-top:0">
+    <h2 class="reveal">Compare by sector</h2>
+    <div class="grid g4 reveal" id="sectors"></div>
   </section>
   <section class="wrap" style="padding-top:0"><div class="grid g3" id="stats"></div></section>
 </main>
-<script src="assets/i18n.js"></script><script src="assets/core.js"></script>
+<script src="assets/i18n.js"></script><script src="assets/core.js"></script><script src="assets/dash.js"></script>
 <script>
 (async () => {
   const D = await SOI.load(); SOI.header('home');
@@ -50,23 +62,76 @@
     document.getElementById('chips').innerHTML = sel.map((k, i) => `<span class="chip"><i style="background:${PAL[i]}"></i>${esc(D.stateBy[k].name)}<button data-k="${k}" aria-label="Remove">×</button></span>`).join('') +
       (sel.length < SOI.MAXSEL ? `<span class="chip add"><select id="add" aria-label="Add a state"></select></span>` : '');
     const a = document.getElementById('add'); if (a) { SOI.stateOptions(a, '', '+ ' + T('add')); [...a.options].forEach(o => o.disabled = sel.includes(o.value)); a.onchange = () => { if (a.value) { sel.push(a.value); chips(); } }; }
-    secSel.innerHTML = `<option value="all">${esc(T('all'))}</option>` + D.secOrder.map(s => `<option value="${esc(s)}"${s === (secSel.value || 'Health') ? ' selected' : ''}>${esc(T(s))}</option>`).join('');
+    const cur = secSel.value || 'Health';
+    secSel.innerHTML = `<option value="all">${esc(T('all'))}</option>` + D.secOrder.map(s => `<option value="${esc(s)}"${s === cur ? ' selected' : ''}>${esc(T(s))}</option>`).join('');
     link();
   }
   const link = () => document.getElementById('go').href = `compare.html?s=${sel.join(',')}&sector=${encodeURIComponent(secSel.value || 'Health')}`;
   secSel.onchange = link;
   document.getElementById('chips').onclick = e => { const b = e.target.closest('button[data-k]'); if (b) { sel = sel.filter(k => k !== b.dataset.k); chips(); } };
-  const ms = document.getElementById('mapind');
-  ms.innerHTML = D.secOrder.map(s => `<optgroup label="${esc(s)}">` + D.indicators.filter(i => i.sector === s).map(i => `<option value="${i.id}"${i.id === 'pcnsdp' ? ' selected' : ''}>${esc(i.label)}</option>`).join('') + '</optgroup>').join('');
-  const drawMap = () => SOI.map(document.getElementById('map'), ms.value, [], k => location.href = 'state.html?s=' + k);
-  ms.onchange = drawMap; drawMap();
+
+  // India pulse KPIs with sparklines
+  const kspark = (id) => { const p = SOI.seriesPts(id, 'india', 2011); if (p.length < 3) return '';
+    const lo = Math.min(...p.map(x => x.v)), hi = Math.max(...p.map(x => x.v)), W = 140, H = 28, X = i => 2 + i / (p.length - 1) * (W - 4), Y = v => H - 3 - (v - lo) / ((hi - lo) || 1) * (H - 6);
+    return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="#F08A24" stroke-width="2" vector-effect="non-scaling-stroke" points="${p.map((x, i) => X(i) + ',' + Y(x.v)).join(' ')}"/></svg>`; };
+  const K = [['imr', 'Infant mortality', 'per 1,000 births'], ['mmr', 'Maternal mortality', 'per 100,000 births'], ['mpi', 'Poor (multidimensional)', 'of people, 2019-21'], ['ur_urban', 'Urban unemployment', 'PLFS 2025'], ['exports', 'Exports', 'US$ billion'], ['cpi', 'Inflation', 'consumer prices'], ['crime_rate', 'Crimes registered', 'per 100,000, 2023']];
+  document.getElementById('kpis').innerHTML = K.map(([id, lab, sub]) => { const ind = D.indBy[id]; const p = SOI.seriesPts(id, 'india'); const first = p.find(x => x.x >= 2011);
+    return `<a class="kpi" href="indicator.html?id=${id}" style="text-decoration:none"><div class="k">${T('india')} · ${esc(lab)}</div><div class="v">${show(ind.india, ind)}</div><div class="s">${esc(sub)}${first && p.length > 2 ? ` · was ${show(first.v, ind)} in ${first.y}` : ''}</div>${kspark(id)}</a>`; }).join('');
+
+  // Poor, unequal, volatile
   const large = D.states.filter(s => s.group === 'Large').map(s => s.slug);
-  document.getElementById('glance').innerHTML = ['pcnsdp', 'imr', 'mpi', 'ur_urban', 'conviction', 'debt'].map(id => {
-    const ind = D.indBy[id], v = D.values[id];
-    const ks = large.filter(k => v[k] != null).sort((x, y) => (ind.dir === -1 ? 1 : -1) * (v[x] - v[y])), b = ks[0], w = ks[ks.length - 1];
-    return `<div class="card" style="padding:12px 14px"><a href="indicator.html?id=${id}" style="font-weight:700;text-decoration:none">${esc(ind.label)}</a> <span class="tiny muted">${esc(ind.year)}</span>
-      <div style="display:flex;justify-content:space-between;gap:10px;margin-top:6px;font-size:.92rem"><span><span style="color:var(--green);font-weight:800">▲</span> ${esc(D.stateBy[b].name)} <b>${show(v[b], ind)}</b></span><span><span style="color:#B3401E;font-weight:800">▼</span> ${esc(D.stateBy[w].name)} <b>${show(v[w], ind)}</b></span></div></div>`;
-  }).join('');
+  const pc = D.values.pcnsdp, pcInd = D.indBy.pcnsdp;
+  const rk = large.filter(k => pc[k] != null).sort((a, b) => pc[b] - pc[a]);
+  const top = rk.slice(0, 5), bot = rk.slice(-5);
+  const short = n => n.replace('Pradesh', 'Pr.');
+  document.getElementById('poor').innerHTML = `<span class="tag poor">Poor</span><h3>Income per person, larger states</h3>
+    <div class="big">${(pc[top[0]] / pc[bot[bot.length - 1]]).toFixed(1)}×</div><p class="small muted">${esc(D.stateBy[top[0]].name)}'s average income is ${(pc[top[0]] / pc[bot[bot.length - 1]]).toFixed(1)} times ${esc(D.stateBy[bot[bot.length - 1]].name)}'s (2024-25, current prices).</p>` +
+    DASH.hbars([...top.map(k => [short(D.stateBy[k].name), pc[k], '#1757ac']), ...bot.map(k => [short(D.stateBy[k].name), pc[k], '#E07B4F'])], v => '₹' + (v / 1e5).toFixed(2) + 'L', { w: 420, L: 110 });
+  // unequal: richest/poorest ratio over time, constant prices
+  const ser = D.series.pcnsdp_k, yrs = [...new Set(large.flatMap(k => Object.keys(ser[k] || {})))].sort();
+  const ratio = yrs.map(y => { const v = large.map(k => ser[k]?.[y]).filter(x => x); return v.length >= 15 ? { y, x: SOI.yx(y), v: Math.max(...v) / Math.min(...v) } : null; }).filter(Boolean);
+  const r0 = ratio[0], r1 = ratio[ratio.length - 1];
+  const ue = document.getElementById('unequal');
+  ue.innerHTML = `<span class="tag unequal">Unequal</span><h3>Gap between richest and poorest larger state</h3><div class="big">${r0.v.toFixed(1)}× → ${r1.v.toFixed(1)}×</div>
+    <p class="small muted">Real income per person, richest large state divided by the poorest, ${r0.y} to ${r1.y}. ${r1.v > r0.v ? 'The gap has widened.' : 'The gap has narrowed.'}</p>`;
+  ue.appendChild(SOI.lines({ id: 'ratio', label: 'Richest to poorest ratio', unit: 'times', dp: 1, dir: -1 }, [{ k: 'r', name: 'Gap', color: '#D9741A', pts: ratio }], { h: 200, w: 420, endLabels: false }));
+  // volatile: std dev of yearly real growth in income per person
+  const vol = large.map(k => { const p = SOI.seriesPts('pcnsdp_k', k); const g = []; for (let i = 1; i < p.length; i++) g.push((p[i].v / p[i - 1].v - 1) * 100);
+    if (g.length < 6) return null; const m = g.reduce((a, b) => a + b) / g.length; return { k, sd: Math.sqrt(g.reduce((a, b) => a + (b - m) ** 2, 0) / (g.length - 1)), lo: Math.min(...g), hi: Math.max(...g) }; }).filter(Boolean).sort((a, b) => b.sd - a.sd);
+  document.getElementById('volatile').innerHTML = `<span class="tag volatile">Volatile</span><h3>How much growth swings from year to year</h3>
+    <div class="big">${vol[0].sd.toFixed(1)} pts</div><p class="small muted">Typical swing (standard deviation) in real income growth per person, 2012-13 to 2024-25, including the Covid year. ${esc(D.stateBy[vol[0].k].name)} swings most; ${esc(D.stateBy[vol[vol.length - 1].k].name)} least.</p>` +
+    DASH.hbars([...vol.slice(0, 6), ...vol.slice(-4)].map((v, i) => [short(D.stateBy[v.k].name), v.sd, i < 6 ? '#338ced' : '#9DC8F7']), v => v.toFixed(1), { w: 420, L: 110 });
+
+  // map + side panel
+  const ms = document.getElementById('mapind');
+  ms.innerHTML = D.secOrder.map(s => `<optgroup label="${esc(T(s))}">` + D.indicators.filter(i => i.sector === s).map(i => `<option value="${i.id}"${i.id === 'pcnsdp' ? ' selected' : ''}>${esc(i.label)}</option>`).join('') + '</optgroup>').join('');
+  function side() {
+    const ind = D.indBy[ms.value], v = D.values[ind.id], ks = Object.keys(v).sort((a, b) => (ind.dir === -1 ? 1 : -1) * (v[a] - v[b]));
+    const list = (arr, c) => arr.map(k => `<a href="state.html?s=${k}" style="display:flex;justify-content:space-between;gap:8px;padding:5px 8px;border-radius:6px;text-decoration:none;color:var(--ink);background:${c}"><span>${esc(D.stateBy[k].name)}</span><b>${show(v[k], ind)}</b></a>`).join('');
+    const vals = ks.map(k => v[k]).sort((a, b) => a - b), med = vals[Math.floor(vals.length / 2)];
+    document.getElementById('mapside').innerHTML = `<h3 style="margin-bottom:2px">${esc(ind.label)}</h3><div class="tiny muted">${esc(ind.unit)} · ${esc(ind.year)} · ${ind.dir === 0 ? 'highest first' : 'best first'}</div>
+      <div class="grid g2" style="gap:12px;margin-top:12px"><div><div class="tiny muted" style="font-weight:800">${ind.dir === 0 ? 'HIGHEST' : 'TOP 5'}</div><div style="display:grid;gap:3px;margin-top:4px">${list(ks.slice(0, 5), '#EAF2FC')}</div></div>
+      <div><div class="tiny muted" style="font-weight:800">${ind.dir === 0 ? 'LOWEST' : 'BOTTOM 5'}</div><div style="display:grid;gap:3px;margin-top:4px">${list(ks.slice(-5).reverse(), '#FBEDE6')}</div></div></div>
+      <div class="tiles" style="margin-top:14px"><div class="t"><div class="k">${T('india')}</div><div class="v">${ind.india != null ? show(ind.india, ind) : '–'}</div></div><div class="t"><div class="k">Middle state</div><div class="v">${show(med, ind)}</div></div><div class="t"><div class="k">States with data</div><div class="v">${ks.length}</div></div></div>
+      <p class="tiny muted" style="margin-top:10px">${T('source')}: <a href="${ind.url}" target="_blank" rel="noopener">${esc(ind.origin || ind.source)}</a>. <a href="indicator.html?id=${ind.id}">All states →</a></p>`;
+  }
+  const IV = document.getElementById('indiaView'), DV = document.getElementById('distView');
+  function stateSide(k) {
+    const P = D.profile.states[k] || {}, tile = (lab, id) => { const ind = D.indBy[id], v = D.values[id]?.[k]; if (v == null) return ''; const r = SOI.rank(id, k);
+      return `<div class="t"><div class="k">${esc(T(lab))}</div><div class="v">${show(v, ind)}${id === 'pop' ? ' mn' : ''}</div><div class="r">${T('rank')} ${r.r} of ${r.n}</div></div>`; };
+    document.getElementById('mapside').innerHTML = `<div class="tiny muted" style="font-weight:800">${esc(D.stateBy[k].type.toUpperCase())}</div><h2 style="margin:2px 0 4px">${esc(D.stateBy[k].name)}</h2>
+      <p class="small muted">${P.cm ? esc(T('cm')) + ': <b>' + esc(P.cm) + '</b> (' + esc(P.cm_party || '') + ')<br>' : ''}${P.capital ? 'Capital: ' + esc(P.capital) : ''}</p>
+      <div class="tiles">${tile('pcinc', 'pcnsdp')}${tile('pop', 'pop')}${tile('Infant mortality', 'imr')}${tile('Multidimensionally poor', 'mpi')}${tile('Urban unemployment', 'ur_urban')}${tile('Debt, % of GSDP', 'debt')}</div>
+      <h3 style="margin-top:16px">Sector scorecard</h3><p class="tiny muted">Average position among all states, 0 to 100.</p>${DASH.gauges(k)}
+      <p style="margin-top:12px"><a class="btn" href="state.html?s=${k}">${T('nav_know')} →</a> <a class="btn ghost" href="compare.html?s=${k}">${T('compare')}</a></p>`;
+  }
+  function drill(k) {
+    IV.hidden = true; DV.hidden = false; stateSide(k);
+    DASH.districts(DV, k, { onBack: () => { DV.hidden = true; IV.hidden = false; side(); }, link: true });
+    document.getElementById('mapcard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  const drawMap = () => { SOI.map(document.getElementById('map'), ms.value, [], drill); side(); };
+  ms.onchange = drawMap; drawMap();
   const counts = {}; D.indicators.forEach(i => counts[i.sector] = (counts[i.sector] || 0) + 1);
   function sectors() {
     document.getElementById('sectors').innerHTML = D.secOrder.map(s => `<a class="card" style="text-decoration:none;padding:14px 16px" href="compare.html?s=${sel.join(',')}&sector=${encodeURIComponent(s)}"><b style="color:var(--navy)">${esc(T(s))}</b><div class="tiny muted">${counts[s]} measures · ${esc(T(D.sectors.find(x => x.id === s).pillar))}</div></a>`).join('');
@@ -74,7 +139,10 @@
   const n = D.indicators.length, cnt = Object.values(D.values).reduce((s, v) => s + Object.keys(v).length, 0) + Object.values(D.series).reduce((s, v) => s + Object.values(v).reduce((a, x) => a + Object.keys(x).length, 0), 0);
   document.getElementById('stats').innerHTML = [[D.states.length, 'states and union territories'], [n, 'measures across ' + D.secOrder.length + ' sectors'], [cnt.toLocaleString('en-IN'), 'data points, each with its source']]
     .map(([v, t]) => `<div class="card"><div style="font-size:2rem;font-weight:800;color:var(--navy)">${v}</div><div class="muted">${t}</div></div>`).join('');
+  document.querySelectorAll('.kpi .v, .story .big').forEach(el => { const m = el.textContent.match(/[\d,.]+/); if (!m) return; const target = parseFloat(m[0].replace(/,/g, '')), dec = (m[0].split('.')[1] || '').length, t0 = performance.now();
+    const step = t => { const f = Math.max(0, Math.min(1, (t - t0) / 900)), e = 1 - Math.pow(1 - f, 3); el.textContent = el.textContent.replace(/[\d,.]+/, (target * e).toLocaleString('en-IN', { minimumFractionDigits: dec, maximumFractionDigits: dec })); if (f < 1) requestAnimationFrame(step); else el.textContent = el.textContent.replace(/[\d,.]+/, m[0]); };
+    requestAnimationFrame(step); });
   chips(); sectors();
-  document.addEventListener('soi-lang', () => { chips(); sectors(); });
+  document.addEventListener('soi-lang', () => { chips(); sectors(); side(); });
 })();
 </script></body></html>

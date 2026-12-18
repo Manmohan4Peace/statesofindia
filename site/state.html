@@ -13,8 +13,9 @@
   <a class="btn ghost" id="tocmp" href="compare.html" data-t="compare"></a>
 </div></div>
 <main class="wrap">
-  <section style="padding-bottom:0"><div class="two"><div><h2 data-t="highlights"></h2><div class="tiles" id="tiles"></div></div><div class="card" style="padding:10px"><div id="minimap"></div></div></div></section>
-  <section style="padding-bottom:0"><h2 data-t="leaders"></h2><div class="leaders" id="leaders"></div><p class="tiny muted" id="lsrc" style="margin-top:8px"></p></section>
+  <section style="padding-bottom:0"><div class="two"><div><h2 data-t="highlights"></h2><div class="tiles" id="tiles"></div></div><div class="card reveal"><h3>Sector scorecard</h3><p class="tiny muted">Average position among all states and UTs across the measures in each sector: 0 is worst, 100 is best, 50 is the middle.</p><div id="gauges"></div></div></div></section>
+  <section style="padding-bottom:0"><h2 data-t="leaders"></h2><div class="leaders reveal" id="leaders"></div><p class="tiny muted" id="lsrc" style="margin-top:8px"></p></section>
+  <section style="padding-bottom:0"><h2>Districts</h2><div class="card reveal" id="dist"></div></section>
   <section style="padding-bottom:0" id="pastsec">
     <h2 data-t="past"></h2>
     <p class="small muted" style="max-width:820px">Pick a measure and the years to look at. The solid line is what happened. The dashed line and shaded band show where the measure is likely to be by 2030 if the recent trend continues, with an 80% chance of falling inside the band. It is a statistical projection from past data, not a forecast of policy.</p>
@@ -35,7 +36,7 @@
     <p class="tiny muted" style="margin-top:10px">Rank is among all states and union territories with data (1 = best; for neutral measures, 1 = highest). "Since" compares the latest figure with the first one in the chosen years. 2030 shows the projected value if the recent trend continues, with its 80% likely range.</p>
   </section>
 </main>
-<script src="assets/i18n.js"></script><script src="assets/core.js"></script>
+<script src="assets/i18n.js"></script><script src="assets/core.js"></script><script src="assets/dash.js"></script>
 <script>
 (async () => {
   const D = await SOI.load(); SOI.header('state');
@@ -55,7 +56,7 @@
     const H = [['pcinc', 'pcnsdp'], ['pop', 'pop'], ['Economy size (GSDP)', 'gsdp'], ['Growth a year, last 5 yrs', 'gsdp_cagr'], ['Infant mortality', 'imr'], ['Life expectancy', 'le'],
       ['Multidimensionally poor', 'mpi'], ['Urban unemployment', 'ur_urban'], ['Women with secondary schooling', 'w_sec'], ['Debt, % of GSDP', 'debt']];
     document.getElementById('tiles').innerHTML = H.map(([lab, id]) => { const ind = D.indBy[id], v = D.values[id]?.[k]; if (v == null) return '';
-      const rk = SOI.rank(id, k); return `<div class="t"><div class="k">${esc(T(lab))}</div><div class="v">${show(v, ind)}${id === 'pop' ? ' mn' : id === 'gsdp' ? ' <span class="small">lakh cr</span>' : ''}</div><div class="r">${id === 'pop' ? 'Rank by size ' + rk.r : T('rank') + ' ' + rk.r + ' of ' + rk.n} · ${T('india')} ${ind.india != null ? show(ind.india, ind) : '–'}</div></div>`; }).join('');
+      const rk = SOI.rank(id, k); return `<div class="t"><div class="k">${esc(T(lab))}</div><div class="v">${show(v, ind)}${id === 'pop' ? ' mn' : id === 'gsdp' ? ' <span class="small">lakh cr</span>' : ''}</div><div class="r">${id === 'pop' ? 'Rank by size ' + rk.r : T('rank') + ' ' + rk.r + ' of ' + rk.n} ${ind.india != null ? ' · ' + T('india') + ' ' + show(ind.india, ind) : ''}</div></div>`; }).join('');
   }
   function leaders() {
     const P = D.profile.states[k] || {}, isUT = D.stateBy[k].type !== 'State';
@@ -120,7 +121,8 @@
     document.getElementById('tocmp').href = 'compare.html?s=' + k;
     document.title = s.name + ' · Know the state · StatesOfIndia';
     tiles(); leaders(); past(); profile();
-    SOI.map(document.getElementById('minimap'), 'pcnsdp', [k], x => { k = x; sel.value = x; render(); });
+    document.getElementById('gauges').innerHTML = DASH.gauges(k);
+    DASH.districts(document.getElementById('dist'), k, {});
     SOI.applyLang();
   }
   document.addEventListener('soi-lang', render);

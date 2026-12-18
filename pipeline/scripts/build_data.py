@@ -92,8 +92,8 @@ def share(num):
 add('agri_share','Agriculture share of the economy (GSVA)','Economy','Agriculture and allied','% of GSVA',0,'rbi','2024-25',share(agri),note='Agriculture, forestry and fishing. A falling share usually signals structural change.',origin='MoSPI')
 add('mfg_share','Manufacturing share of the economy (GSVA)','Economy','Industry and enterprise','% of GSVA',1,'rbi','2024-25',share(mfg),origin='MoSPI',core=True)
 add('svc_share','Services share of the economy (GSVA)','Economy','Growth and structure','% of GSVA',0,'rbi','2024-25',share(svc),origin='MoSPI')
-ex=series('t177'); v,_=pick(ex)
-add('exports','Merchandise exports','Economy','Industry and enterprise','US$ billion',1,'rbi','2024-25',{k:r(x/1000,2) for k,x in v.items()},{k:{y:r(x/1000,2) for y,x in d.items() if x} for k,d in ex.items()},note='By state of origin of goods. Services exports are not split by state.',origin='DGCI&S, Ministry of Commerce',core=True,fmt=2)
+ex=series('t177'); v,_=pick(ex,('2025-26','2024-25'))
+add('exports','Merchandise exports','Economy','Industry and enterprise','US$ billion',1,'rbi','2025-26',{k:r(x/1000,2) for k,x in v.items()},{k:{y:r(x/1000,2) for y,x in d.items() if x} for k,d in ex.items()},note='By state of origin of goods. Services exports are not split by state.',origin='DGCI&S, Ministry of Commerce',core=True,fmt=2)
 # unemployment
 for sub,id,lab in (('Rural Overall','ur_rural','Unemployment rate, rural'),('Urban Overall','ur_urban','Unemployment rate, urban'),('Urban Female','ur_urban_f','Unemployment rate, urban women')):
     sr={}
@@ -213,7 +213,7 @@ cen=json.load(open(W+'census2011_states.json')); code2slug={'28':'andhra-pradesh
 add('urban','Urban share of population','People','Population','%',0,'census','2011',{code2slug[c]:v['urban'] for c,v in cen.items() if c in code2slug},
     note='Census 2011 is the latest full count. Andhra Pradesh and Telangana are split by 2011 district lines. West Bengal is not shown until its district files are complete. Dadra and Nagar Haveli and Daman and Diu were separate in 2011.',origin='Office of the Registrar General and Census Commissioner',core=True)
 exec(open(os.path.join(HERE,'build_more.py')).read())
-json.dump(dict(generated='2026-12-18',states=[dict(slug=s,name=n,type=t,group=g) for s,n,t,g in STATES],sectors=SECTORS,gaps=GAPS,indicators=IND,values=VAL,series=SER,profile=PROFILE),open(OUT+'states.json','w'),separators=(',',':'))
+json.dump(dict(generated='2026-12-18',states=[dict(slug=s,name=n,type=t,group=g) for s,n,t,g in STATES],sectors=SECTORS,gaps=GAPS,regions=REG,rvalues=RVAL,rseries=RSER,indicators=IND,values=VAL,series=SER,profile=PROFILE),open(OUT+'states.json','w'),separators=(',',':'))
 print(len(IND),'indicators')
 for i in IND: print(i['id'], len(VAL[i['id']]), i['india'], list(VAL[i['id']].items())[:2])
 import csv

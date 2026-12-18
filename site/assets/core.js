@@ -30,10 +30,21 @@ const SOI = (() => {
     DATA.stateBy = Object.fromEntries(DATA.states.map(s => [s.slug, s]));
     DATA.indBy = Object.fromEntries(DATA.indicators.map(i => [i.id, i]));
     DATA.secOrder = DATA.sectors.map(s => s.id);
+    DATA.regionBy = Object.fromEntries((DATA.regions || []).map(r => [r.slug, r]));
     return DATA;
   }
   async function loadMap() { if (!MAP) MAP = await (await fetch('data/map.json')).json(); return MAP; }
 
+  const isRegion = k => typeof k === 'string' && k.startsWith('r-');
+  function name(k) { return k === 'india' ? T('india') : isRegion(k) ? DATA.regionBy[k].name + ' region' : DATA.stateBy[k].name; }
+  function val(id, k) { return isRegion(k) ? (DATA.rvalues[id] || {})[k] : (DATA.values[id] || {})[k]; }
+  // Share of states and UTs that a value does better than (0..1); null for neutral measures.
+  function pctOf(id, v) {
+    const ind = DATA.indBy[id]; if (v == null || !ind || ind.dir === 0) return null;
+    const vs = Object.values(DATA.values[id] || {}); if (vs.length < 2) return null;
+    const beat = vs.filter(x => ind.dir === 1 ? v > x : v < x).length, tie = vs.filter(x => x === v).length;
+    return Math.min(1, Math.max(0, (beat + Math.max(0, tie - 1) / 2) / (vs.length - 1)));
+  }
   function fmt(v, ind, dp) {
     if (v === null || v === undefined || Number.isNaN(v)) return '–';
     if (dp === undefined) dp = ind && ind.dp !== undefined ? ind.dp : 1;
@@ -68,7 +79,7 @@ const SOI = (() => {
     return (a + b) / 2;
   }
   function seriesPts(indId, slug, lo = -1e9, hi = 1e9) {
-    const s = ((DATA.series[indId] || {})[slug]) || {};
+    const s = ((isRegion(slug) ? DATA.rseries : DATA.series)[indId] || {})[slug] || {};
     return Object.entries(s).filter(([, v]) => v != null).map(([y, v]) => ({ y, x: yx(y), v })).filter(p => p.x != null && p.x >= lo && p.x <= hi + .99).sort((a, b) => a.x - b.x);
   }
 
@@ -105,8 +116,9 @@ const SOI = (() => {
   }
   function el(tag, attrs = {}, html = '') { const e = document.createElement(tag); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); if (html) e.innerHTML = html; return e; }
   function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
-  function stateOptions(sel, current, placeholder) {
+  function stateOptions(sel, current, placeholder, withRegions) {
     const groups = {};
+    if (withRegions) groups['Region'] = DATA.regions.map(r => ({ slug: r.slug, name: r.name + ' region' }));
     DATA.states.forEach(s => (groups[s.type] = groups[s.type] || []).push(s));
     sel.innerHTML = (placeholder ? `<option value="">${esc(placeholder)}</option>` : '') + Object.entries(groups).map(([t, list]) =>
       `<optgroup label="${t}s">` + list.map(s => `<option value="${s.slug}"${s.slug === current ? ' selected' : ''}>${esc(s.name)}</option>`).join('') + '</optgroup>').join('');
@@ -141,7 +153,9 @@ const SOI = (() => {
   // Ranked bars: every state with data, chosen states coloured and labelled, India as a reference line.
   function bars(indId, sel, opts = {}) {
     const ind = DATA.indBy[indId], vals = DATA.values[indId] || {};
-    let ks = Object.keys(vals); if (opts.only) ks = ks.filter(k => sel.includes(k));
+    const regs = sel.filter(isRegion), memberOf = {};
+    regs.forEach(r => DATA.regionBy[r].members.forEach(m => { if (!(m in memberOf)) memberOf[m] = r; }));
+    let ks = Object.keys(vals); if (opts.only) ks = ks.filter(k => sel.includes(k) || memberOf[k]);
     if (!ks.length) return `<p class="na">No data for the chosen states.</p>`;
     const d = ind.dir === -1 ? 1 : -1; ks.sort((x, y) => d * (vals[x] - vals[y]));
     const srt = ks.map(k => vals[k]).sort((a, b) => a - b), p90 = srt[Math.floor(srt.length * .9)] || srt[srt.length - 1];
@@ -149,9 +163,9 @@ const SOI = (() => {
     const clip = srt.length > 8 && p90 > 0 && hi > 3 * p90 ? 3 * p90 : null; if (clip) hi = clip;
     const many = ks.length > 12, bh = many ? 9 : 20, gap = many ? 3 : 6, L = many ? 8 : 150, R = 150, W = opts.w || 640;
     const H = ks.length * (bh + gap) + 22, X = v => L + (v - lo) / ((hi - lo) || 1) * (W - L - R);
-    let s = `<svg class="chart bars" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(ind.label)} by state, ${ind.dir === 0 ? 'highest first' : 'best first'}">`;
+    let s = `<svg class="chart bars anim" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(ind.label)} by state, ${ind.dir === 0 ? 'highest first' : 'best first'}">`;
     ks.forEach((k, i) => {
-      const y = i * (bh + gap) + 4, on = sel.includes(k), c = on ? PAL[sel.indexOf(k)] : '#CBD2DD';
+      const y = i * (bh + gap) + 4, on = sel.includes(k), mr = memberOf[k], c = on ? PAL[sel.indexOf(k)] : mr ? PAL[sel.indexOf(mr)] + '80' : '#CBD2DD';
       const vv = clip ? Math.min(vals[k], clip) : vals[k], x0 = X(Math.min(0, vv)), w = Math.max(1, Math.abs(X(vv) - X(0)));
       s += `<g class="hit" data-k="${k}"><rect x="0" y="${y - gap / 2}" width="${W}" height="${bh + gap}" fill="transparent"/>`;
       s += `<rect x="${x0}" y="${y}" width="${w}" height="${bh}" rx="${Math.min(4, bh / 2)}" fill="${c}"/>`;
@@ -160,6 +174,8 @@ const SOI = (() => {
       if (on || !many || (clip && vals[k] > clip)) s += `<text x="${X(Math.max(0, vv)) + 5}" y="${y + bh / 2 + 4}" font-size="${many ? 10 : 12}" fill="#16203A" font-weight="${on ? 700 : 400}">${many ? esc(DATA.stateBy[k].name.replace('Dadra and Nagar Haveli and Daman and Diu', 'DNH and DD').replace('Andaman and Nicobar Islands', 'Andaman and Nicobar')) + ' ' : ''}${show(vals[k], ind)}</text>`;
       s += '</g>';
     });
+    regs.forEach(r => { const v = (DATA.rvalues[indId] || {})[r]; if (v == null || v < lo || v > hi) return; const x = X(v);
+      s += `<line x1="${x}" x2="${x}" y1="0" y2="${H - 16}" stroke="${PAL[sel.indexOf(r)]}" stroke-width="2.5"/><text x="${x + 4}" y="12" font-size="11" font-weight="700" fill="#16203A">${esc(DATA.regionBy[r].name)} ${show(v, ind)}</text>`; });
     if (ind.india != null && ind.india >= lo && ind.india <= hi) {
       const x = X(ind.india); s += `<line x1="${x}" x2="${x}" y1="0" y2="${H - 16}" stroke="#14274E" stroke-width="1.5" stroke-dasharray="3 3"/><text x="${x}" y="${H - 4}" font-size="11" text-anchor="middle" fill="#14274E">${T('india')} ${show(ind.india, ind)}</text>`;
     }
@@ -184,7 +200,7 @@ const SOI = (() => {
     if (v0 > 0 && v0 < (v1 - v0) * .6) v0 = 0;
     const W = opts.w || 640, H = opts.h || 260, Lm = 48, Rm = opts.endLabels === false ? 14 : 120, Tm = 12, Bm = 26;
     const X = x => Lm + (x - x0) / (x1 - x0) * (W - Lm - Rm), Y = v => Tm + (1 - (v - v0) / (v1 - v0)) * (H - Tm - Bm);
-    let s = `<svg class="chart lines" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(ind.label)} over time">`;
+    let s = `<svg class="chart lines anim" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(ind.label)} over time">`;
     niceTicks(v0, v1).forEach(t => s += `<line x1="${Lm}" x2="${W - Rm}" y1="${Y(t)}" y2="${Y(t)}" stroke="#ECE7DD"/><text x="${Lm - 6}" y="${Y(t) + 4}" font-size="11" text-anchor="end" fill="#5B6478">${short(t)}</text>`);
     niceTicks(x0, x1, 6).filter(t => Number.isInteger(t)).forEach(t => s += `<text x="${X(t)}" y="${H - 8}" font-size="11" text-anchor="middle" fill="#5B6478">${t}</text>`);
     if (opts.proj && pj.length) {
@@ -283,6 +299,13 @@ const SOI = (() => {
     applyLang();
   }
 
-  return { load, loadMap, fmt, show, unit, rank, groupPool, pctile, better, yx, seriesPts, project, qs, setQs, el, esc, stateOptions, tip, csv,
+  return { isRegion, name, val, pctOf, load, loadMap, fmt, show, unit, rank, groupPool, pctile, better, yx, seriesPts, project, qs, setQs, el, esc, stateOptions, tip, csv,
     bars, bindBarTips, lines, map, spark, header, T, applyLang, PILLARS, GROUPS, PAL, MAXSEL, get lang() { return LANG; }, get data() { return DATA; } };
+})();
+/* Scroll reveal and count-up, applied to any .reveal element and [data-count] number. */
+(() => {
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08 }) : null;
+  const scan = () => document.querySelectorAll('.reveal:not(.in)').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+  new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener('DOMContentLoaded', scan);
 })();
