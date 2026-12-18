@@ -27,7 +27,7 @@ const SOI_STR = {
     'Health': 'Health', 'Education': 'Education', 'Agriculture': 'Agriculture', 'Industry': 'Industry', 'Jobs': 'Jobs', 'Livelihoods': 'Livelihoods',
     'Government budget': 'Government budget', 'Crime and justice': 'Crime and justice', 'Trade': 'Exports and imports', 'Economy and growth': 'Economy and growth',
     'Banking and finance': 'Banking', 'Gender and inclusion': 'Gender and inclusion', 'Environment': 'Environment', 'Population': 'Population', 'Governance': 'Governance',
-    lang_note: 'This translation was drafted by machine and is being reviewed. Data labels are in English for now.'
+    lang_note: 'This translation was drafted by machine and is being reviewed. Names of people, parties and sources stay in English.'
   },
   hi: {
     nav_home: 'होम', nav_compare: 'तुलना करें', nav_know: 'राज्य को जानें', nav_ind: 'संकेतक', nav_data: 'डेटा और पद्धति', nav_about: 'परिचय',

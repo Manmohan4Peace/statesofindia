@@ -10,10 +10,12 @@ const SOI = (() => {
 
   /* ---------- language ---------- */
   let LANG = localStorage.getItem('soi-lang') || 'en';
-  function T(k) { return (SOI_STR[LANG] && SOI_STR[LANG][k]) || SOI_STR.en[k] || k; }
+  // English is written into the page; assets/tr.js then translates the whole page in place.
+  function T(k) { return SOI_STR.en[k] || k; }
   function applyLang(root = document) {
     document.documentElement.lang = LANG;
-    root.querySelectorAll('[data-t]').forEach(e => { e.textContent = T(e.dataset.t); e.dir = 'auto'; });
+    root.querySelectorAll('[data-t]').forEach(e => { if (e.dataset.tset !== '1') { e.textContent = T(e.dataset.t); e.dataset.tset = '1'; } });
+    if (window.SOI_TR) SOI_TR.apply(LANG);
     if (LANG !== 'en' && SOI_FONTS[LANG] && !document.getElementById('font-' + LANG)) {
       const l = document.createElement('link'); l.id = 'font-' + LANG; l.rel = 'stylesheet';
       l.href = `https://fonts.googleapis.com/css2?family=${SOI_FONTS[LANG]}:wght@400;700&display=swap`; document.head.appendChild(l);
@@ -31,6 +33,8 @@ const SOI = (() => {
     DATA.indBy = Object.fromEntries(DATA.indicators.map(i => [i.id, i]));
     DATA.secOrder = DATA.sectors.map(s => s.id);
     DATA.regionBy = Object.fromEntries((DATA.regions || []).map(r => [r.slug, r]));
+    if (window.SOI_TR) SOI_TR.setEntities([...DATA.states.map(s => s.name), ...(DATA.regions || []).map(r => r.name + ' region'), 'DNH and DD', 'Andaman and Nicobar',
+      ...DATA.indicators.map(i => i.label)]);
     return DATA;
   }
   async function loadMap() { if (!MAP) MAP = await (await fetch('data/map.json')).json(); return MAP; }

@@ -92,7 +92,7 @@ const DASH = (() => {
       mapEl.innerHTML = svg + `</svg><div class="heatkey"><span>${ind.dir === 0 ? 'Lower' : 'Worse'}</span>${(ind.dir === 0 ? ['#cce3fd', '#6aabf1', '#2370cd', '#0e3d7e'] : HEAT).map(c => `<i style="background:${c}"></i>`).join('')}<span>${ind.dir === 0 ? 'Higher' : 'Better'}</span><span class="muted">· within ${esc(SOI.name(slug))}</span></div>`;
       if (!pick) { const srt = ks.sort((a, b) => (ind.dir === -1 ? 1 : -1) * (v[a][0] - v[b][0]));
         const li = arr => arr.map(d => `<button class="dx-row" data-d="${d}"><span>${esc(G.districts[d]?.n || d)}</span><b>${fmtv(v[d][0], ind)}</b></button>`).join('');
-        side.innerHTML = `<div class="tiny muted" style="font-weight:800">${esc(ind.label.toUpperCase())} · ${esc(v[ks[0]]?.[1] || '')}</div><div class="dx-sub">${ind.dir === 0 ? 'Highest' : 'Best'}</div>${li(srt.slice(0, 5))}<div class="dx-sub">${ind.dir === 0 ? 'Lowest' : 'Furthest behind'}</div>${li(srt.slice(-5).reverse())}<p class="tiny muted">${ks.length} districts with data. Click a district for its profile.</p>`;
+        side.innerHTML = `<div class="tiny muted" style="font-weight:800;text-transform:uppercase">${esc(ind.label)} · ${esc(v[ks[0]]?.[1] || '')}</div><div class="dx-sub">${ind.dir === 0 ? 'Highest' : 'Best'}</div>${li(srt.slice(0, 5))}<div class="dx-sub">${ind.dir === 0 ? 'Lowest' : 'Furthest behind'}</div>${li(srt.slice(-5).reverse())}<p class="tiny muted">${ks.length} districts with data. Click a district for its profile.</p>`;
       } else profile(pick);
     }
     function profile(d) {

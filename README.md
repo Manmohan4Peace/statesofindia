@@ -37,6 +37,7 @@ python3 scripts/parse_all.py raw/rbi_text raw/rbi.json
 python3 scripts/build_data.py      # writes site/data/states.json and states.csv (uses build_more.py)
 python3 scripts/build_map.py       # writes site/data/map.json (needs shapely)
 python3 scripts/build_districts.py # writes site/data/districts/*.json
+python3 scripts/build_i18n.py     # writes site/assets/lang/<code>.js from pipeline/i18n (page translations)
 ```
 
 ## Running and hosting

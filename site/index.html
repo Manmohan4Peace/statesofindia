@@ -53,7 +53,7 @@
   </section>
   <section class="wrap" style="padding-top:0"><div class="grid g3" id="stats"></div></section>
 </main>
-<script src="assets/i18n.js"></script><script src="assets/core.js"></script><script src="assets/dash.js"></script>
+<script src="assets/i18n.js"></script><script src="assets/tr.js"></script><script src="assets/core.js"></script><script src="assets/dash.js"></script>
 <script>
 (async () => {
   const D = await SOI.load(); SOI.header('home');
@@ -112,8 +112,8 @@
     const list = (arr, c) => arr.map(k => `<a href="state.html?s=${k}" style="display:flex;justify-content:space-between;gap:8px;padding:5px 8px;border-radius:6px;text-decoration:none;color:var(--ink);background:${c}"><span>${esc(D.stateBy[k].name)}</span><b>${show(v[k], ind)}</b></a>`).join('');
     const vals = ks.map(k => v[k]).sort((a, b) => a - b), med = vals[Math.floor(vals.length / 2)];
     document.getElementById('mapside').innerHTML = `<h3 style="margin-bottom:2px">${esc(ind.label)}</h3><div class="tiny muted">${esc(ind.unit)} · ${esc(ind.year)} · ${ind.dir === 0 ? 'highest first' : 'best first'}</div>
-      <div class="grid g2" style="gap:12px;margin-top:12px"><div><div class="tiny muted" style="font-weight:800">${ind.dir === 0 ? 'HIGHEST' : 'TOP 5'}</div><div style="display:grid;gap:3px;margin-top:4px">${list(ks.slice(0, 5), '#EAF2FC')}</div></div>
-      <div><div class="tiny muted" style="font-weight:800">${ind.dir === 0 ? 'LOWEST' : 'BOTTOM 5'}</div><div style="display:grid;gap:3px;margin-top:4px">${list(ks.slice(-5).reverse(), '#FBEDE6')}</div></div></div>
+      <div class="grid g2" style="gap:12px;margin-top:12px"><div><div class="tiny muted" style="font-weight:800;text-transform:uppercase">${ind.dir === 0 ? 'Highest' : 'Top 5'}</div><div style="display:grid;gap:3px;margin-top:4px">${list(ks.slice(0, 5), '#EAF2FC')}</div></div>
+      <div><div class="tiny muted" style="font-weight:800;text-transform:uppercase">${ind.dir === 0 ? 'Lowest' : 'Bottom 5'}</div><div style="display:grid;gap:3px;margin-top:4px">${list(ks.slice(-5).reverse(), '#FBEDE6')}</div></div></div>
       <div class="tiles" style="margin-top:14px"><div class="t"><div class="k">${T('india')}</div><div class="v">${ind.india != null ? show(ind.india, ind) : '–'}</div></div><div class="t"><div class="k">Middle state</div><div class="v">${show(med, ind)}</div></div><div class="t"><div class="k">States with data</div><div class="v">${ks.length}</div></div></div>
       <p class="tiny muted" style="margin-top:10px">${T('source')}: <a href="${ind.url}" target="_blank" rel="noopener">${esc(ind.origin || ind.source)}</a>. <a href="indicator.html?id=${ind.id}">All states →</a></p>`;
   }
