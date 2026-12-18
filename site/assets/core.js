@@ -283,7 +283,7 @@ const SOI = (() => {
   }
 
   function header(active) {
-    const items = [['index.html', 'nav_home', 'home'], ['compare.html', 'nav_compare', 'compare'], ['state.html', 'nav_know', 'state'], ['indicators.html', 'nav_ind', 'indicators'], ['districts.html', 'nav_dist', 'districts'], ['data.html', 'nav_data', 'data']];
+    const items = [['index.html', 'nav_home', 'home'], ['compare.html', 'nav_compare', 'compare'], ['state.html', 'nav_know', 'state'], ['indicators.html', 'nav_ind', 'indicators'], ['data.html', 'nav_data', 'data']];
     const h = el('header', { class: 'site-head' });
     h.innerHTML = `<div class="wrap"><a class="brand" href="index.html" aria-label="StatesOfIndia home"><img src="assets/logo-dark.svg" alt="StatesOfIndia"></a>
       <button class="menu-btn" aria-label="Menu">☰</button>
@@ -313,7 +313,8 @@ const SOI = (() => {
     const f = el('footer', { class: 'site-foot' });
     f.innerHTML = `<div class="wrap cols">
       <div><img src="assets/logo-dark.svg" alt="StatesOfIndia" style="height:40px"><p style="margin-top:12px"><span data-t="strap"></span> A free tool to compare Indian states and union territories on public data, sector by sector and over time.</p>
-      <p class="small">Every figure cites its official source. Provided as is; check the original source before relying on a figure.</p></div>
+      <p class="small">Every figure cites its official source. Provided as is; check the original source before relying on a figure.</p>
+      <p class="small">District maps and data: <a href="https://github.com/DiagnoseYourDistrict/mapthegap" target="_blank" rel="noopener">MapTheGap</a> (CC BY-NC-SA 4.0).</p></div>
       <div><b style="color:#fff">Explore</b><br><a href="compare.html" data-t="nav_compare"></a><br><a href="state.html" data-t="nav_know"></a><br><a href="indicators.html" data-t="nav_ind"></a></div>
       <div><b style="color:#fff">About</b><br><a href="data.html" data-t="nav_data"></a><br><a href="about.html" data-t="nav_about"></a><br><span class="small">Data updated ${DATA ? DATA.generated : ''}</span></div></div>`;
     document.body.appendChild(f);
