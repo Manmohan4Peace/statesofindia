@@ -67,6 +67,32 @@ add('violent_crime','Violent crimes per 100,000 people','Governance, fiscal and 
 add('murder','Murders per 100,000 people','Governance, fiscal and political','Crime and justice','per 100,000',-1,'ncrb','2023',{k:v[5] for k,v in crime.items()},origin='National Crime Records Bureau',grade='C')
 add('chargesheet','Charge-sheeting rate','Governance, fiscal and political','Crime and justice','%',1,'ncrb','2023',{k:v[2] for k,v in crime.items()},note='Share of cases disposed of by police in which a charge-sheet was filed.',origin='National Crime Records Bureau',grade='C')
 add('conviction','Conviction rate (IPC crimes)','Governance, fiscal and political','Crime and justice','%',1,'ncrb','2023',{k:v[3] for k,v in crime.items()},note='Share of cases decided by courts that ended in conviction.',origin='National Crime Records Bureau',grade='C',core=True)
+# ---------- second-review data fixes (18 Dec 2026)
+_by={i['id']:i for i in IND}
+# Exports: total size favours big states, so it is shown as context; exports per person is ranked instead.
+_ex=_by['exports']; _ex['dir']=0; _ex['note']+=' Total size, shown as context; compare states with exports per person.'
+_pp={k:round(VAL['exports'][k]*1000/VAL['pop'][k]) for k in VAL['exports'] if VAL['pop'].get(k)}
+_ps={}
+for k,d in SER.get('exports',{}).items():
+    if k=='india': continue
+    q={y:round(x*1000/SER['pop'][k][y]) for y,x in d.items() if x and SER.get('pop',{}).get(k,{}).get(y)}
+    if q: _ps[k]=q
+add('exports_pc','Merchandise exports per person','Economy','Trade','US$ per person',1,'rbi','2025-26',_pp,_ps,
+    note='Exports by state of origin of goods divided by the population implied by MoSPI estimates. Services exports are not split by state. Our calculation.',origin='DGCI&S, Ministry of Commerce',grade='C',fmt=0)
+IND[-1]['india']=round(_ex['india']*1000/sum(v for v in VAL['pop'].values())) if _ex['india'] else None
+SEC_EXTRA={'exports_pc':'Trade'}
+for _id in ('ger_sec','ger_sec_f'):
+    _by[_id]['note']=((_by[_id]['note']+' ') if _by[_id]['note'] else '')+'A gross ratio can pass 100% because pupils older or younger than the official age group are counted too.'
+_by['credit_pc']['note']+=' Delhi and Chandigarh look very high because loans are booked where they are sanctioned, often at head offices.'
+_by['cd_ratio']['note']+=' Ratios above 100% mean banks lend more in the state than they collect there.'
+_by['forest_chg']['unit']='% change'; _by['forest_chg']['note']='Change in the area under forest between 2013 and 2023, in per cent. '+_by['forest_chg']['note']
+# India figures for fiscal ratios: all states combined, weighted by GSDP (our calculation).
+for _id in ('fd','otr','interest','capex','debt'):
+    _i=_by[_id]
+    if _i['india'] is None:
+        _ks=[k for k in VAL[_id] if VAL['gsdp'].get(k)]
+        _i['india']=round(sum(VAL[_id][k]*VAL['gsdp'][k] for k in _ks)/sum(VAL['gsdp'][k] for k in _ks),1)
+        _i['note']=(_i['note']+' ' if _i['note'] else '')+'The India figure is all states combined, weighted by GSDP (our calculation), not the Union government.'
 # ---------- regroup into five pillars and plain sectors
 SEC={
  'pcnsdp':'Economy and growth','pcnsdp_k':'Economy and growth','gsdp':'Economy and growth','gsdp_cagr':'Economy and growth','gsdp_g1':'Economy and growth','svc_share':'Economy and growth','cpi':'Economy and growth',
@@ -90,6 +116,7 @@ PIL={'Economy and growth':'Economic','Agriculture':'Economic','Industry':'Econom
  'Health':'Social','Education':'Social','Livelihoods':'Social','Gender and inclusion':'Social','Crime and justice':'Social',
  'Government budget':'Political','Governance':'Political','Infrastructure':'Infrastructure','Environment':'Infrastructure','Population':'Demography'}
 ORDER=list(PIL)
+SEC.update(SEC_EXTRA)
 for i in IND:
     i['sector']=SEC[i['id']]; i['pillar']=PIL[i['sector']]
 IND.sort(key=lambda i:ORDER.index(i['sector']))

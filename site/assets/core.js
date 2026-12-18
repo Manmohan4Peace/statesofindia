@@ -57,10 +57,10 @@ const SOI = (() => {
   function show(v, ind, dp) {
     if (v === null || v === undefined) return '–';
     if (ind.unit === '₹') return '₹' + fmt(v, ind, dp);
-    if (ind.unit === '%' || ind.unit.startsWith('% of')) return fmt(v, ind, dp) + '%';
+    if (ind.unit === '%' || ind.unit.startsWith('% ')) return fmt(v, ind, dp) + '%';
     return fmt(v, ind, dp);
   }
-  function unit(ind) { return ind.unit === '%' || ind.unit === '₹' ? '' : ind.unit.startsWith('% of') ? ind.unit.slice(2) : ind.unit; }
+  function unit(ind) { return ind.unit === '%' || ind.unit === '₹' ? '' : ind.unit.startsWith('% ') ? ind.unit.slice(2) : ind.unit; }
   function rank(indId, slug, pool) {
     const ind = DATA.indBy[indId], vals = DATA.values[indId] || {};
     if (vals[slug] === undefined) return null;
@@ -102,7 +102,7 @@ const SOI = (() => {
     let sse = 0; xs.forEach((x, i) => sse += (ys[i] - (a + b * x)) ** 2);
     const s = Math.sqrt(sse / (n - 2)), t = T80[Math.min(n - 2, 20)] || 1.282;
     const lastX = xs[n - 1], out = [];
-    const clamp = v => (ind.unit.startsWith('%') && !/GSDP|GSVA|a year/.test(ind.unit)) ? Math.max(0, Math.min(100, v)) : (logm || ind.dir !== 0 ? Math.max(0, v) : v);
+    const clamp = v => (ind.unit.startsWith('%') && !/GSDP|GSVA|a year|change/.test(ind.unit)) ? Math.max(0, Math.min(100, v)) : (logm || ind.dir !== 0 ? Math.max(0, v) : v);
     for (let x = Math.floor(lastX) + 1; x <= toX; x++) {
       const se = s * Math.sqrt(1 + 1 / n + (x - xm) ** 2 / sxx);
       const m = a + b * x;
@@ -251,7 +251,7 @@ const SOI = (() => {
     const ks = Object.keys(vals), sorted = ks.map(k => vals[k]).sort((a, b) => a - b);
     const q = v => { if (v == null) return null; const i = sorted.filter(x => x <= v).length - 1; return Math.min(SEQ.length - 1, Math.floor(i / sorted.length * SEQ.length)); };
     const tiny = s => { const b = M.states[s].bb; return (b[2] - b[0]) * (b[3] - b[1]) < 260; };
-    let s = `<svg class="chart map" viewBox="0 0 ${M.w} ${M.h}" role="img" aria-label="Map of India coloured by ${esc(ind.label)}">`;
+    let s = `<svg class="chart map" viewBox="0 0 ${M.w} ${M.h}" role="group" aria-label="Map of India coloured by ${esc(ind.label)}">`;
     Object.entries(M.states).forEach(([k, g]) => {
       const c = vals[k] == null ? '#EEE9DF' : SEQ[ind.dir === -1 ? SEQ.length - 1 - q(vals[k]) : q(vals[k])], on = sel.includes(k);
       s += `<g class="st" data-k="${k}" tabindex="0" role="button" aria-label="${esc(DATA.stateBy[k].name)}"><path d="${g.d}" fill="${c}" stroke="${on ? '#14274E' : '#fff'}" stroke-width="${on ? 3 : 1}"/>`;

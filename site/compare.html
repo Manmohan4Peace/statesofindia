@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css"></head>
 <body>
-<div class="controls"><div class="wrap">
+<section class="controls" aria-label="Choose what to compare"><div class="wrap">
   <h1 style="font-size:1.6rem;margin:0 0 10px" data-t="nav_compare"></h1>
   <div class="chips" id="chips"></div>
   <div class="sets" id="sets"></div>
@@ -19,7 +19,7 @@
     <span class="seg" id="view"><label class="k">Bars</label><button data-v="all" data-t="allst"></button> <button data-v="sel" data-t="onlysel"></button></span>
     <span style="margin-left:auto"><button class="btn ghost" id="share" data-t="share"></button> <button class="btn ghost" id="dl" data-t="csv"></button></span>
   </div>
-</div></div>
+</div></section>
 <main class="wrap">
   <section style="padding-top:24px"><h2 data-t="highlights"></h2><div class="hl" id="hl"></div><p class="small muted" id="leadline" style="margin-top:12px"></p></section>
   <section class="reveal" style="padding-top:28px" id="trends">
@@ -30,7 +30,7 @@
     <div class="tgrid" id="tgrid"></div>
   </section>
   <section style="padding-top:0"><div class="two">
-    <div class="card"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px"><h2 style="margin:0" data-t="map"></h2><select id="mapind" style="flex:1;min-width:200px"></select></div><div id="map"></div>
+    <div class="card"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px"><h2 style="margin:0" data-t="map"></h2><select id="mapind" aria-label="Measure shown on the map" style="flex:1;min-width:200px"></select></div><div id="map"></div>
       <p class="tiny muted">Click a state on the map to add or remove it.</p></div>
     <div class="card" id="leader"></div>
   </div></section>

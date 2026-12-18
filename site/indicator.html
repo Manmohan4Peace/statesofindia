@@ -1,30 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="description" content="One measure across every Indian state: map, ranking, trend and source."><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Indicator · StatesOfIndia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<div class="cmp-head"><div class="wrap">
+<section class="cmp-head" aria-label="Page title"><div class="wrap">
   <span class="small muted" id="crumb"></span>
   <h1 id="title" style="margin:4px 0 6px"></h1>
   <div id="meta" class="small"></div>
-</div></div>
+</div></section>
 <main class="wrap">
   <section>
     <div class="grid" style="grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:20px" id="layout">
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
-          <h3 style="margin:0">Every state, ranked</h3>
+          <h2 style="margin:0" class="h3">Every state, ranked</h2>
           <label class="small muted">Show <select id="grp"><option value="">All states and UTs</option><option>Large</option><option>Small and hill</option><option>North East</option><option>Union Territory</option></select></label>
         </div>
         <table class="bars" id="tbl"></table>
       </div>
       <div>
-        <div class="card"><h3>About this measure</h3><div id="about" class="small"></div></div>
-        <div class="card" style="margin-top:16px"><h3>Download</h3><p class="small muted">All states, this indicator, with source and year.</p><button class="btn ghost" id="dl">Download CSV</button></div>
+        <div class="card"><h2 class="h3">About this measure</h2><div id="about" class="small"></div></div>
+        <div class="card" style="margin-top:16px"><h2 class="h3">Download</h2><p class="small muted">All states, this indicator, with source and year.</p><button class="btn ghost" id="dl">Download CSV</button></div>
       </div>
     </div>
   </section>
@@ -56,7 +56,7 @@
     const max = Math.max(...ks.map(k => Math.abs(vals[k])), Math.abs(ind.india || 0)) || 1;
     let rows = ks.map((k, i) => ({ k, r: i + 1 }));
     if (ind.india != null && !g) { rows.push({ k: 'india' }); rows.sort((x, y) => (ind.dir === -1 ? 1 : -1) * ((x.k === 'india' ? ind.india : vals[x.k]) - (y.k === 'india' ? ind.india : vals[y.k]))); }
-    document.getElementById('tbl').innerHTML = `<thead><tr><th class="num">#</th><th>State or UT</th><th class="num">Value</th><th style="width:40%"></th><th>Trend</th></tr></thead><tbody>` +
+    document.getElementById('tbl').innerHTML = `<thead><tr><th class="num">#</th><th>State or UT</th><th class="num">Value</th><th style="width:40%"><span class="sr">Bar</span></th><th>Trend</th></tr></thead><tbody>` +
       rows.map(({ k, r }) => {
         const v = k === 'india' ? ind.india : vals[k];
         const name = k === 'india' ? 'India' : `<a href="state.html?s=${k}">${SOI.esc(D.stateBy[k].name)}</a>`;

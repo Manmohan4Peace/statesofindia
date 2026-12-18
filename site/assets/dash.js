@@ -4,7 +4,7 @@ const DASH = (() => {
   const D = () => SOI.data;
   const HEAT = ['#B3401E', '#E07B4F', '#F2B48C', '#EDE7DC', '#9DC8F7', '#338ced', '#1757ac']; // worse ... better (diverging, grey middle)
   const heatColor = p => p == null ? '#F3EEE4' : HEAT[Math.min(6, Math.floor(p * 7))];
-  const ink = p => p == null ? '#9aa1b1' : (p < 2 / 7 || p >= 5 / 7) ? '#fff' : '#16203A';
+  const ink = p => p == null ? '#5B6478' : (p < 1 / 7 || p >= 6 / 7) ? '#fff' : '#16203A'; // white only on the two darkest cells (contrast 4.5:1)
 
   // Percentile of a state among all states (0 worst .. 1 best); neutral measures return null.
   function pct(id, k) { const ind = D().indBy[id]; if (!ind || ind.dir === 0) return null; return SOI.isRegion(k) ? SOI.pctOf(id, SOI.val(id, k)) : SOI.pctile(id, k); }
@@ -80,7 +80,7 @@ const DASH = (() => {
   function hbars(rows, fmt, opts = {}) {
     const W = opts.w || 520, L = opts.L || 140, R = 70, bh = opts.bh || 14, gap = 5, H = rows.length * (bh + gap) + 6;
     const max = Math.max(...rows.map(r => r[1])), X = v => L + v / max * (W - L - R);
-    let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img">`;
+    let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opts.label || 'Bar chart: ' + rows.map(r => r[0] + ' ' + fmt(r[1])).join(', '))}">`;
     rows.forEach(([lab, v, c, href], i) => { const y = i * (bh + gap) + 3;
       s += `<text x="${L - 8}" y="${y + bh - 3}" font-size="11.5" text-anchor="end" fill="#16203A">${esc(lab)}</text><rect x="${L}" y="${y}" width="${Math.max(1, X(v) - L)}" height="${bh}" rx="4" fill="${c}"/><text x="${X(v) + 5}" y="${y + bh - 3}" font-size="11.5" fill="#16203A">${fmt(v)}</text>`; });
     return s + '</svg>';
@@ -109,7 +109,7 @@ const DASH = (() => {
     const rankIn = (id, d) => { const ind = DIDX.indicators.find(i => i.id === id), v = G.values[id] || {}, ks = Object.keys(v).filter(k => v[k][0] != null);
       if (v[d] == null) return null; const srt = ks.sort((a, b) => (ind.dir === -1 ? 1 : -1) * (v[a][0] - v[b][0])); return { r: srt.indexOf(d) + 1, n: ks.length, p: ks.length > 1 ? 1 - srt.indexOf(d) / (ks.length - 1) : null }; };
     const fmtv = (v, ind) => v == null ? '–' : (Math.abs(v) >= 100 ? Math.round(v).toLocaleString('en-IN') : (+v).toLocaleString('en-IN', { maximumFractionDigits: 1 })) + (ind.unit.startsWith('%') ? '%' : '');
-    const unitOf = ind => ind.unit === '%' ? '' : ind.unit.startsWith('% of') ? ind.unit.slice(2) : ind.unit;
+    const unitOf = ind => ind.unit === '%' ? '' : ind.unit.startsWith('% ') ? ind.unit.slice(2) : ind.unit;
     const chgTxt = (i, x) => { const ch = x[0] - x[2]; return `${ch > 0 ? '+' : ch < 0 ? '−' : ''}${Math.abs(ch).toFixed(1)}${i.unit.startsWith('%') ? ' pts' : ''} since ${x[3]}`; };
     function draw() {
       const ind = DIDX.indicators.find(i => i.id === cur), v = G.values[cur] || {};
@@ -127,7 +127,7 @@ const DASH = (() => {
       const g = G.districts[d]; let h = `<div class="dx-sub" style="margin-top:0">District profile</div><h3 style="margin:2px 0 8px">${esc(g.n)}</h3><div class="dx-prof">`;
       themes.forEach(t => { const list = inds.filter(i => i.theme === t && G.values[i.id][d]); if (!list.length) return;
         h += `<div class="dx-th">${esc(t)}</div>` + list.map(i => { const x = G.values[i.id][d], r = rankIn(i.id, d), ch = x.length > 2 ? x[0] - x[2] : null, g2 = ch == null || i.dir === 0 ? '' : (ch * i.dir > 0 ? 'good' : ch * i.dir < 0 ? 'bad' : 'flat');
-          return `<div class="dx-p"><span>${esc(i.label)}${unitOf(i) ? ` <small class="muted">(${esc(unitOf(i))})</small>` : ''}</span><b style="background:${i.dir ? heatColor(r.p) : '#F3EEE4'};color:${i.dir && (r.p < 2 / 7 || r.p >= 5 / 7) ? '#fff' : '#16203A'}">${fmtv(x[0], i)}</b><small>${i.dir ? `${r.r}/${r.n}` : 'context'}${ch != null ? ` <span class="badge ${g2}">${chgTxt(i, x)}</span>` : ''}</small></div>`; }).join(''); });
+          return `<div class="dx-p"><span>${esc(i.label)}${unitOf(i) ? ` <small class="muted">(${esc(unitOf(i))})</small>` : ''}</span><b style="background:${i.dir ? heatColor(r.p) : '#F3EEE4'};color:${i.dir && (r.p < 1 / 7 || r.p >= 6 / 7) ? '#fff' : '#16203A'}">${fmtv(x[0], i)}</b><small>${i.dir ? `${r.r}/${r.n}` : 'context'}${ch != null ? ` <span class="badge ${g2}">${chgTxt(i, x)}</span>` : ''}</small></div>`; }).join(''); });
       side.innerHTML = h + `</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn ghost dx-clear">All districts</button><button class="btn ghost dx-share">Copy link</button></div><p class="tiny muted">Rank is within ${esc(SOI.name(slug))} (1 = best). Badges show the change since the earlier survey round, with its year. "Context" measures are not ranked as better or worse.</p>`;
       side.querySelector('.dx-clear').onclick = () => { pick = null; draw(); if (opts.onPick) opts.onPick(null); };
       side.querySelector('.dx-share').onclick = async e => { const u = new URL(`state.html?s=${slug}&d=${d}#districts`, location.href).href; try { await navigator.clipboard.writeText(u); e.target.textContent = 'Copied'; } catch { prompt('Copy this link', u); } };

@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css"></head>
 <body>
-<div class="hero shero">
+<section class="hero shero" aria-label="Introduction">
   <div class="wrap">
     <div class="shero-grid">
       <div>
@@ -18,13 +18,14 @@
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center">
           <select id="sel" aria-label="Choose a state" style="min-width:240px"></select>
           <a class="btn" id="tocmp" href="compare.html" data-t="compare"></a>
+          <button type="button" class="btn ghost noprint" id="printbrief">Print or save as PDF</button>
         </div>
       </div>
       <div class="loc" id="loc" title="Click another state to switch"></div>
     </div>
     <div class="kpis" id="tiles"></div>
   </div>
-</div>
+</section>
 <main class="wrap">
   <section style="padding-bottom:0"><div class="dash">
     <div class="card span6 reveal"><h2 style="margin-bottom:2px">Where it stands, sector by sector</h2><p class="tiny muted">Average position among all states and UTs across each sector's measures: 0 worst, 100 best. The dashed ring is the middle.</p><div id="radar"></div></div>
@@ -78,7 +79,7 @@
       const rk = SOI.rank(id, k), p = SOI.pctile(id, k), pts = SOI.seriesPts(id, k, 2011);
       const sp = pts.length > 2 ? (() => { const lo = Math.min(...pts.map(x => x.v)), hi = Math.max(...pts.map(x => x.v)), W = 140, Hh = 28, X = i => 2 + i / (pts.length - 1) * (W - 4), Y = q => Hh - 3 - (q - lo) / ((hi - lo) || 1) * (Hh - 6);
         return `<svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="#F08A24" stroke-width="2" vector-effect="non-scaling-stroke" points="${pts.map((x, i) => X(i) + ',' + Y(x.v)).join(' ')}"/></svg>`; })() : '';
-      return `<div class="kpi"><div class="k">${esc(T(lab))}</div><div class="v">${show(v, ind)}${id === 'pop' ? ' mn' : id === 'gsdp' ? '<small> lakh cr</small>' : ''}</div><div class="s">${id === 'pop' ? 'Rank by size ' + rk.r : `<span class="rb" style="background:${ind.dir ? DASH.heatColor(p) : '#2370cd'}">#${rk.r}</span> of ${rk.n}`}${ind.india != null ? ' · ' + T('india') + ' ' + show(ind.india, ind) : ''}</div>${sp}</div>`; }).join('');
+      return `<div class="kpi"><div class="k">${esc(T(lab))}</div><div class="v">${show(v, ind)}${id === 'pop' ? ' mn' : id === 'gsdp' ? '<small> lakh cr</small>' : ''}</div><div class="s">${id === 'pop' ? 'Rank by size ' + rk.r : `<span class="rb" style="background:${ind.dir ? DASH.heatColor(p) : '#2370cd'};color:${ind.dir && p != null && p >= 1 / 7 && p < 6 / 7 ? '#16203A' : '#fff'}">#${rk.r}</span> of ${rk.n}`}${ind.india != null ? ' · ' + T('india') + ' ' + show(ind.india, ind) : ''}</div>${sp}</div>`; }).join('');
   }
   function multiples() {
     const ids = ['pcnsdp_k', 'imr', 'mmr', 'birth_rate', 'ur_urban', 'power_pc', 'exports', 'irrigation', 'food_yield', 'wage_agri', 'cd_ratio', 'fd', 'capex', 'otr', 'cpi', 'tfr'];
@@ -171,4 +172,5 @@
   document.addEventListener('soi-lang', render);
   render();
 })();
-</script></body></html>
+</script><script>document.getElementById('printbrief').addEventListener('click',()=>window.print());</script>
+</body></html>

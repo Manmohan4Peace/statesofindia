@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css"></head>
 <body>
-<div class="hero dashhero">
+<section class="hero dashhero" aria-label="Introduction">
   <img class="hero-mark" src="assets/icon.svg" alt="">
   <div class="wrap">
     <div class="two" style="align-items:center">
@@ -25,22 +25,23 @@
           <label style="min-width:180px;flex:1"><span data-t="sector"></span><select id="sec"></select></label>
           <a class="btn" id="go" href="compare.html" data-t="compare"></a>
         </div>
+        <p class="small" style="margin:12px 0 0"><a href="districts.html">Find districts that need attention: all 640 districts on one map →</a></p>
       </div>
     </div>
     <div class="kpis" id="kpis" aria-label="India at a glance"></div>
   </div>
-</div>
+</section>
 <main>
   <section class="wrap">
     <div class="dash">
-      <div class="card story reveal span4" id="poor"></div>
+      <h2 class="sr">Three facts about India's states</h2><div class="card story reveal span4" id="poor"></div>
       <div class="card story reveal span4" id="unequal"></div>
       <div class="card story reveal span4" id="volatile"></div>
     </div>
   </section>
   <section class="wrap" style="padding-top:0">
     <div class="dash">
-      <div class="card span7 reveal" id="mapcard"><div id="indiaView"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px"><h2 style="margin:0" data-t="map"></h2><select id="mapind" style="flex:1;min-width:220px"></select></div>
+      <div class="card span7 reveal" id="mapcard"><div id="indiaView"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px"><h2 style="margin:0" data-t="map"></h2><select id="mapind" aria-label="Measure shown on the map" style="flex:1;min-width:220px"></select></div>
         <div id="map"></div><p class="tiny muted">Click a state to open its districts.</p></div><div id="distView" hidden></div></div>
       <div class="card span5 reveal" id="mapside"></div>
     </div>
@@ -136,12 +137,13 @@
   ms.onchange = drawMap; drawMap();
   const counts = {}; D.indicators.forEach(i => counts[i.sector] = (counts[i.sector] || 0) + 1);
   const PILC = { Social: '#00b894', Economic: '#f47230', Political: '#6a4ce2', Infrastructure: '#257de0', Demography: '#ee7fac' };
+  const PILD = { Social: '#007a64', Economic: '#b4500f', Political: '#5a3fd0', Infrastructure: '#1b65c0', Demography: '#a83d70' }; // darker, for white text (4.5:1)
   let curSec = 'Health';
   const secRank = sec => D.states.map(st => ({ k: st.slug, sc: DASH.sectorScore(sec, st.slug) })).filter(x => x.sc && x.sc.n >= Math.min(2, D.indicators.filter(i => i.sector === sec && i.dir).length)).sort((a, b) => b.sc.s - a.sc.s);
   const nd = sec => D.indicators.filter(i => i.sector === sec && i.dir).length, thin = sec => nd(sec) > 0 && nd(sec) < 3;
   function sectors() {
     document.getElementById('sectors').innerHTML = D.secOrder.map(s => { const pil = D.sectors.find(x => x.id === s).pillar, r = secRank(s), c = PILC[pil];
-      return `<button class="sectile${s === curSec ? ' on' : ''}" data-s="${esc(s)}" style="--c:${c}"><span class="pil">${esc(T(pil))}</span><b>${esc(T(s))}</b><span class="cnt">${thin(s) ? `based on ${nd(s)} measure${nd(s) === 1 ? '' : 's'}` : counts[s] + ' measures'}</span>
+      return `<button class="sectile${s === curSec ? ' on' : ''}" data-s="${esc(s)}" style="--c:${c};--cd:${PILD[pil]}"><span class="pil">${esc(T(pil))}</span><b>${esc(T(s))}</b><span class="cnt">${thin(s) ? `based on ${nd(s)} measure${nd(s) === 1 ? '' : 's'}` : counts[s] + ' measures'}</span>
         ${thin(s) && r.length ? '<span class="ll"><span>Too few measures to name leaders</span></span>' : r.length ? `<span class="ll"><span>▲ ${esc(D.stateBy[r[0].k].name)}</span><span>▼ ${esc(D.stateBy[r[r.length - 1].k].name)}</span></span>` : '<span class="ll"><span>Context measures</span></span>'}</button>`; }).join('');
     secPanel();
   }
@@ -150,7 +152,7 @@
     const host = document.getElementById('secpanel'); host.style.setProperty('--c', c);
     const top = r.slice(0, 8), bot = r.slice(-5).reverse();
     const bar = (x, i) => `<a class="srow" href="state.html?s=${x.k}" style="animation-delay:${i * 40}ms"><span class="sn">${esc(D.stateBy[x.k].name)}</span><span class="sb"><i style="width:${x.sc.s}%;background:${DASH.heatColor(x.sc.s / 100)}"></i></span><b>${x.sc.s.toFixed(0)}</b></a>`;
-    host.innerHTML = `<div class="sp-head"><div><span class="pil" style="background:${c}">${esc(T(pil))}</span><h2 style="margin:6px 0 0">${esc(T(s))}</h2></div>
+    host.innerHTML = `<div class="sp-head"><div><span class="pil" style="background:${PILD[pil]}">${esc(T(pil))}</span><h2 style="margin:6px 0 0">${esc(T(s))}</h2></div>
       <a class="btn" href="compare.html?s=${sel.join(',')}&sector=${encodeURIComponent(s)}">${T('compare')} ${esc(T(s)).toLowerCase()} →</a></div>
       ${thin(curSec) && r.length ? `<p class="tiny muted" style="margin:0 0 8px">This sector rests on only ${nd(curSec)} measure${nd(curSec) === 1 ? '' : 's'} so far, so read the order as indicative, not as a sector ranking.</p>` : ''}${r.length ? `<div class="sp-cols"><div><div class="dx-sub">Leading</div>${top.map(bar).join('')}</div><div><div class="dx-sub">Furthest behind</div>${bot.map(bar).join('')}</div></div>` : '<p class="muted">This sector holds context measures (higher is neither better nor worse), so states are not scored. Open the measures below.</p>'}
       ${D.gaps[s] ? `<p class="gapnote" style="margin-top:12px">${esc(D.gaps[s])}</p>` : ''}

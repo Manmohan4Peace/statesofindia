@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="description" content="All Indian districts on one map: rank districts on health, nutrition and household measures from NFHS-5 and find districts that meet several conditions at once."><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Districts of India · StatesOfIndia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<div class="cmp-head"><div class="wrap">
+<section class="cmp-head" aria-label="Page title"><div class="wrap">
   <h1>Districts of India</h1>
   <p class="muted" style="max-width:820px">All 640 Census 2011 districts on one map, ranked nationally on the measure you choose. Use the hotspot finder to list districts that are behind on several measures at once, then download the list.</p>
-</div></div>
+</div></section>
 <main class="wrap">
   <section style="padding-top:20px">
     <div class="controls"><div class="line" style="align-items:flex-end">
@@ -21,7 +21,7 @@
   </section>
   <section style="padding-top:18px"><div class="two" style="align-items:start">
     <div class="card"><div id="nmap"></div><p class="tiny muted" id="mnote" style="margin:8px 0 0"></p></div>
-    <div class="card"><h3 id="ttl" style="margin:0 0 4px"></h3><p class="tiny muted" id="tsub" style="margin:0 0 8px"></p><div id="rank" style="overflow-x:auto"></div></div>
+    <div class="card"><h2 id="ttl" style="margin:0 0 4px;font-size:1.1rem"></h2><p class="tiny muted" id="tsub" style="margin:0 0 8px"></p><div id="rank" style="overflow-x:auto"></div></div>
   </div></section>
   <section style="padding-top:28px" id="hot">
     <h2 style="margin:0 0 4px">Find hotspots</h2>
@@ -93,7 +93,7 @@
   // hotspot finder
   let conds = (SOI.qs('h') || 'h73:ge:40,h16:ge:30').split(',').map(x => x.split(':')).filter(x => IND[x[0]]).map(([id, op, t]) => ({ id, op, t: +t }));
   function drawConds() {
-    document.getElementById('conds').innerHTML = conds.map((c, n) => `<div class="cond" data-n="${n}"><select class="cid">${opts(c.id)}</select><select class="cop"><option value="ge"${c.op === 'ge' ? ' selected' : ''}>at least</option><option value="le"${c.op === 'le' ? ' selected' : ''}>at most</option></select><input class="ct" type="number" step="any" value="${c.t}" aria-label="Threshold"><span class="tiny muted cu">${esc(IND[c.id].unit)}</span>${conds.length > 1 ? '<button class="tx" aria-label="Remove condition">×</button>' : ''}</div>`).join('');
+    document.getElementById('conds').innerHTML = conds.map((c, n) => `<div class="cond" data-n="${n}"><select class="cid" aria-label="Measure">${opts(c.id)}</select><select class="cop" aria-label="Condition"><option value="ge"${c.op === 'ge' ? ' selected' : ''}>at least</option><option value="le"${c.op === 'le' ? ' selected' : ''}>at most</option></select><input class="ct" type="number" step="any" value="${c.t}" aria-label="Threshold"><span class="tiny muted cu">${esc(IND[c.id].unit)}</span>${conds.length > 1 ? '<button class="tx" aria-label="Remove condition">×</button>' : ''}</div>`).join('');
     SOI.applyLang();
   }
   const condsEl = document.getElementById('conds');
