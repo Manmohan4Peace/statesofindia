@@ -285,7 +285,7 @@ const SOI = (() => {
   function header(active) {
     const items = [['index.html', 'nav_home', 'home'], ['compare.html', 'nav_compare', 'compare'], ['state.html', 'nav_know', 'state'], ['indicators.html', 'nav_ind', 'indicators'], ['districts.html', 'nav_dist', 'districts'], ['data.html', 'nav_data', 'data']];
     const h = el('header', { class: 'site-head' });
-    h.innerHTML = `<div class="wrap"><a class="brand" href="index.html" aria-label="StatesOfIndia home"><img src="assets/logo.svg" alt="StatesOfIndia"></a>
+    h.innerHTML = `<div class="wrap"><a class="brand" href="index.html" aria-label="StatesOfIndia home"><img src="assets/logo-dark.svg" alt="StatesOfIndia"></a>
       <button class="menu-btn" aria-label="Menu">☰</button>
       <nav class="nav">${items.map(([u, t, k]) => `<a href="${u}" class="${k === active ? 'on' : ''}" data-t="${t}"></a>`).join('')}</nav>
       <div class="gsearch"><input type="search" id="gsq" placeholder="Search state or district" aria-label="Find a state or district" autocomplete="off"><div class="gsres" id="gsres" hidden></div></div>

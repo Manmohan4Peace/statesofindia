@@ -323,6 +323,49 @@ table.heat td.c{animation:pop .4s ease both}
 @media (max-width:600px){.cond .cid{min-width:0;flex-basis:100%}.rtab{font-size:.8rem}}
 h2.h3{font-size:1.1rem}
 .heat td.c small{color:inherit;opacity:1}
+/* ===== Blue theme, full width (Dec 2026) ===== */
+:root{--page:#15468C;--page-2:#0E3470;--on:#fff;--on-mute:#D3E0F4;--on-line:rgba(255,255,255,.22)}
+body{background:var(--page) linear-gradient(180deg,var(--page-2) 0,var(--page) 520px) no-repeat;color:var(--on)}
+.wrap{max-width:none;padding:0 clamp(14px,2.4vw,40px)}
+h1,h2,h3{color:#fff}
+a{color:#fff}
+.muted,.sub{color:var(--on-mute)}
+a:hover{color:#FFC27A}
+/* white surfaces keep dark text */
+.card,.icard,.row,.picker,.tiles .t,.gsres,.chip,.notice,.gapnote,.kpi-light,.sectile,table.heat,.lang-note{color:var(--ink)}
+.card h1,.card h2,.card h3,.icard h2,.icard h3,.row h3,.picker h3,.sectile h3,.tiles .t h3{color:var(--navy)}
+.card a,.icard a,.row a,.picker a,.gsres a,.sectile a,.notice a,.tiles .t a{color:var(--navy)}
+.card a:hover,.icard a:hover,.row a:hover,.picker a:hover,.gsres a:hover{color:#C25E00}
+.card .muted,.icard .muted,.row .muted,.picker .muted,.sectile .muted,.tiles .t .muted,.gsres .muted{color:var(--slate)}
+.btn,.btn:hover{color:#14274E}
+.btn.ghost{color:#fff;border-color:rgba(255,255,255,.6);background:transparent}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.card .btn.ghost,.icard .btn.ghost,.picker .btn.ghost{color:var(--navy);border-color:var(--line)}
+.card .btn.ghost:hover{background:var(--soft)}
+/* header and page-title bars */
+.site-head{background:#0B2A5E;border-bottom:1px solid rgba(255,255,255,.12)}
+.nav a{color:#E6EDF8}
+.nav a:hover,.nav a.on{background:rgba(255,255,255,.14);color:#fff}
+.menu-btn{color:#fff;border-color:rgba(255,255,255,.35)}
+@media (max-width:860px){.nav{background:#0B2A5E;border-bottom-color:rgba(255,255,255,.12)}}
+.gsearch input{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff}
+.gsearch input::placeholder{color:#C7D5EC}
+.gsearch input:focus{background:#fff;color:var(--ink)}
+.lang select{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff}
+.lang select option{color:var(--ink)}
+.lang label,.lang span{color:#E6EDF8}
+.cmp-head,.controls{background:transparent;border-bottom:1px solid var(--on-line);color:#fff}
+.controls label,.controls .k,.controls .small,.controls .tiny{color:var(--on-mute)}
+.chip,.chip *{color:var(--ink)}
+.hero{background:transparent}
+.kpi{background:rgba(5,22,56,.45)}
+.site-foot{background:#0A2350;margin-top:40px}
+/* home: picker card on blue */
+.picker{background:rgba(255,255,255,.97);border:1px solid rgba(255,255,255,.5)}
+.dashhero .picker{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.28);color:#fff;box-shadow:0 10px 30px rgba(0,10,40,.25);backdrop-filter:blur(6px)}
+.dashhero .picker .small,.dashhero .picker label,.dashhero .picker label span{color:#E3ECFA!important}
+.dashhero .picker a{color:#fff}
+.dashhero .picker a:hover{color:#FFC27A}
 /* keyboard focus */
 a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible,summary:focus-visible{outline:3px solid #1f6feb;outline-offset:2px;border-radius:4px}
 svg path:focus-visible,svg g:focus-visible{outline:none;stroke:#1f6feb;stroke-width:2.5}

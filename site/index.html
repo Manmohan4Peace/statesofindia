@@ -41,9 +41,10 @@
   </section>
   <section class="wrap" style="padding-top:0">
     <div class="dash">
-      <div class="card span7 reveal" id="mapcard"><div id="indiaView"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px"><h2 style="margin:0" data-t="map"></h2><select id="mapind" aria-label="Measure shown on the map" style="flex:1;min-width:220px"></select></div>
-        <div id="map"></div><p class="tiny muted">Click a state to open its districts.</p></div><div id="distView" hidden></div></div>
-      <div class="card span5 reveal" id="mapside"></div>
+      <div class="card span6 reveal" id="mapcard"><div id="indiaView"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px"><h2 style="margin:0" data-t="map"></h2><select id="mapind" aria-label="Measure shown on the map" style="flex:1;min-width:220px"></select></div>
+        <div id="map"></div><p class="tiny muted">Click a state to see its districts alongside.</p></div></div>
+      <div class="card span6 reveal" id="statecard"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px"><h2 style="margin:0">State and its districts</h2><select id="stpick" aria-label="Choose a state to see its districts" style="flex:1;min-width:200px"></select></div><div id="distView"></div></div>
+      <div class="card span12 reveal" id="mapside"></div>
     </div>
   </section>
   <section class="wrap" style="padding-top:0">
@@ -118,23 +119,18 @@
       <div class="tiles" style="margin-top:14px"><div class="t"><div class="k">${T('india')}</div><div class="v">${ind.india != null ? show(ind.india, ind) : '–'}</div></div><div class="t"><div class="k">Middle state</div><div class="v">${show(med, ind)}</div></div><div class="t"><div class="k">States with data</div><div class="v">${ks.length}</div></div></div>
       <p class="tiny muted" style="margin-top:10px">${T('source')}: <a href="${ind.url}" target="_blank" rel="noopener">${esc(ind.origin || ind.source)}</a>. <a href="indicator.html?id=${ind.id}">All states →</a></p>`;
   }
-  const IV = document.getElementById('indiaView'), DV = document.getElementById('distView');
-  function stateSide(k) {
-    const P = D.profile.states[k] || {}, tile = (lab, id) => { const ind = D.indBy[id], v = D.values[id]?.[k]; if (v == null) return ''; const r = SOI.rank(id, k);
-      return `<div class="t"><div class="k">${esc(T(lab))}</div><div class="v">${show(v, ind)}${id === 'pop' ? ' mn' : ''}</div><div class="r">${T('rank')} ${r.r} of ${r.n}</div></div>`; };
-    document.getElementById('mapside').innerHTML = `<div class="tiny muted" style="font-weight:800">${esc(D.stateBy[k].type.toUpperCase())}</div><h2 style="margin:2px 0 4px">${esc(D.stateBy[k].name)}</h2>
-      <p class="small muted">${P.cm ? esc(T('cm')) + ': <b>' + esc(P.cm) + '</b> (' + esc(P.cm_party || '') + ')<br>' : ''}${P.capital ? 'Capital: ' + esc(P.capital) : ''}</p>
-      <div class="tiles">${tile('pcinc', 'pcnsdp')}${tile('pop', 'pop')}${tile('Infant mortality', 'imr')}${tile('Multidimensionally poor', 'mpi')}${tile('Urban unemployment', 'ur_urban')}${tile('Debt, % of GSDP', 'debt')}</div>
-      <h3 style="margin-top:16px">Sector scorecard</h3><p class="tiny muted">Average position among all states, 0 to 100.</p>${DASH.gauges(k)}
-      <p style="margin-top:12px"><a class="btn" href="state.html?s=${k}">${T('nav_know')} →</a> <a class="btn ghost" href="compare.html?s=${k}">${T('compare')}</a></p>`;
+  const DV = document.getElementById('distView'), SP = document.getElementById('stpick');
+  SP.innerHTML = D.states.map(st => `<option value="${st.slug}">${esc(st.name)}</option>`).join('');
+  let stCur = sel[0] || 'uttar-pradesh';
+  function drill(k, scroll) {
+    stCur = k; SP.value = k;
+    DASH.districts(DV, k, { link: true });
+    if (scroll) SOI.map(document.getElementById('map'), ms.value, [k], k2 => drill(k2, true));
+    if (scroll && innerWidth < 900) document.getElementById('statecard').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
-  function drill(k) {
-    IV.hidden = true; DV.hidden = false; stateSide(k);
-    DASH.districts(DV, k, { onBack: () => { DV.hidden = true; IV.hidden = false; side(); }, link: true });
-    document.getElementById('mapcard').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-  const drawMap = () => { SOI.map(document.getElementById('map'), ms.value, [], drill); side(); };
-  ms.onchange = drawMap; drawMap();
+  SP.onchange = () => { drill(SP.value); SOI.map(document.getElementById('map'), ms.value, [SP.value], k2 => drill(k2, true)); };
+  const drawMap = () => { SOI.map(document.getElementById('map'), ms.value, [stCur], k => drill(k, true)); side(); };
+  ms.onchange = drawMap; drawMap(); drill(stCur);
   const counts = {}; D.indicators.forEach(i => counts[i.sector] = (counts[i.sector] || 0) + 1);
   const PILC = { Social: '#00b894', Economic: '#f47230', Political: '#6a4ce2', Infrastructure: '#257de0', Demography: '#ee7fac' };
   const PILD = { Social: '#007a64', Economic: '#b4500f', Political: '#5a3fd0', Infrastructure: '#1b65c0', Demography: '#a83d70' }; // darker, for white text (4.5:1)
