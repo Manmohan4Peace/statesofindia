@@ -6,7 +6,7 @@
 (function () {
   const DICT = window.SOI_DICT = window.SOI_DICT || {};
   const ORIG = new WeakMap(), LAST = new WeakMap(), AORIG = new WeakMap();
-  const ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
+  const ATTRS = ['placeholder', 'title', 'aria-label', 'alt', 'label'];
   const SKIP = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEXTAREA', 'CODE', 'PRE']);
   let lang = 'en', ents = [], entRe = null, obs = null, missing = new Set(), loading = {};
   const NUM = /\d{4}[-–]\d{2}(?!\d)|(?:(?<![\dA-Za-z])[-−+])?\d(?:[\d,]*\d)?(?:\.\d+)?/g, LET = /[A-Za-z]/;

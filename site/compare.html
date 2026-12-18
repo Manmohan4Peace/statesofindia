@@ -22,6 +22,13 @@
 </div></div>
 <main class="wrap">
   <section style="padding-top:24px"><h2 data-t="highlights"></h2><div class="hl" id="hl"></div><p class="small muted" id="leadline" style="margin-top:12px"></p></section>
+  <section class="reveal" style="padding-top:28px" id="trends">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px"><h2 style="margin:0">How they changed over time</h2>
+      <span class="viewtog" id="tmode"><button data-m="abs">Actual values</button><button data-m="idx">Growth (first year = 100)</button></span>
+      <select id="tadd" style="margin-left:auto;max-width:280px" aria-label="Add a measure"></select></div>
+    <p class="small muted" style="margin:0 0 14px">One chart per measure, one line per state you chose, over the years set above. The dashed grey line is India. Hover a chart to read every state's figure for that year. "Growth" sets each state's first year to 100, so you can see who grew or fell fastest whatever their size.</p>
+    <div class="tgrid" id="tgrid"></div>
+  </section>
   <section style="padding-top:0"><div class="two">
     <div class="card"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px"><h2 style="margin:0" data-t="map"></h2><select id="mapind" style="flex:1;min-width:200px"></select></div><div id="map"></div>
       <p class="tiny muted">Click a state on the map to add or remove it.</p></div>
@@ -147,10 +154,48 @@
       SOI.bindBarTips(c.querySelector('.b'), ind.id);
     });
   }
+  /* ---------- timelines: one line chart per key measure ---------- */
+  const TDEF = ['pop', 'pcnsdp', 'imr', 'mmr', 'w_sec', 'pcnsdp_k', 'ur_urban', 'tfr', 'power_pc'];
+  const hasSeries = id => D.series[id] && Object.values(D.series[id]).some(o => Object.keys(o).length > 1);
+  let tlist = (SOI.qs('t') || TDEF.join(',')).split(',').filter(id => D.indBy[id] && hasSeries(id)), tmode = SOI.qs('tm') || 'abs';
+  document.getElementById('tmode').onclick = e => { const b = e.target.closest('button'); if (b) { tmode = b.dataset.m; render(); } };
+  document.getElementById('tadd').onchange = e => { if (e.target.value) { tlist.push(e.target.value); render(); } };
+  document.getElementById('tgrid').onclick = e => { const b = e.target.closest('.tx'); if (b) { tlist = tlist.filter(x => x !== b.dataset.id); render(); } };
+  function timelines() {
+    const grid = document.getElementById('tgrid'); grid.innerHTML = '';
+    document.querySelectorAll('#tmode button').forEach(b => b.classList.toggle('on', b.dataset.m === tmode));
+    const avail = D.indicators.filter(i => hasSeries(i.id) && !tlist.includes(i.id));
+    document.getElementById('tadd').innerHTML = '<option value="">+ Add a measure</option>' + D.secOrder.map(sec => {
+      const o = avail.filter(i => i.sector === sec); return o.length ? `<optgroup label="${esc(sec)}">${o.map(i => `<option value="${i.id}">${esc(i.label)}</option>`).join('')}</optgroup>` : ''; }).join('');
+    if (!sel.length) { grid.innerHTML = '<p class="muted">Choose states above.</p>'; return; }
+    tlist.forEach(id => {
+      const ind = D.indBy[id];
+      let L = sel.map((k, i) => ({ k, name: SOI.name(k), color: PAL[i], pts: SOI.seriesPts(id, k, y0, y1) })).filter(l => l.pts.length);
+      const india = SOI.seriesPts(id, 'india', y0, y1);
+      const size = ['pop', 'gsdp', 'exports'].includes(id);
+      if (india.length && L.length && (!size || tmode === 'idx')) L.push({ k: 'india', name: T('india'), color: '#5B6478', dash: true, pts: india });
+      let cind = ind;
+      if (tmode === 'idx') { L = L.map(l => ({ ...l, pts: l.pts[0].v ? l.pts.map(p => ({ ...p, v: p.v / l.pts[0].v * 100 })) : [] })).filter(l => l.pts.length); cind = { ...ind, unit: 'index', dp: 0 }; }
+      const c = SOI.el('div', { class: 'card tcard' });
+      const ch = L.filter(l => l.k !== 'india' && l.pts.length > 1).map(l => { const a = l.pts[0], b = l.pts[l.pts.length - 1];
+        const pc = a.v ? (b.v - a.v) / Math.abs(a.v) * 100 : null; const up = b.v > a.v, good = ind.dir === 0 ? null : (up === (ind.dir === 1));
+        return `<span class="tchg"><i style="background:${l.color}"></i>${esc(l.name)} <b class="${good === null ? '' : good ? 'up' : 'dn'}">${pc == null ? '' : (pc > 0 ? '+' : '') + pc.toFixed(Math.abs(pc) < 10 ? 1 : 0) + '%'}</b></span>`; }).join('');
+      const allp = L.flatMap(l => l.pts).sort((a, b) => a.x - b.x), span = allp.length ? `${allp[0].y} to ${allp[allp.length - 1].y}` : '';
+      c.innerHTML = `<div class="thead"><h3><a href="indicator.html?id=${id}">${esc(ind.label)}</a></h3><button class="tx" data-id="${id}" aria-label="Remove ${esc(ind.label)}" title="Remove">×</button></div>
+        <div class="meta">${tmode === 'idx' ? 'first year = 100' : esc(ind.unit)} · ${esc(span)} · ${ind.dir === 1 ? 'higher is better' : ind.dir === -1 ? 'lower is better' : 'neither higher nor lower is simply better'}</div><div class="tl"></div>
+        ${ch ? `<div class="tchgs"><span class="tiny muted">Change over the period:</span> ${ch}</div>` : ''}`;
+      grid.appendChild(c);
+      const w = c.querySelector('.tl').clientWidth || 520;
+      if (L.some(l => l.pts.length > 1)) c.querySelector('.tl').appendChild(SOI.lines(cind, L, { h: 230, w, endLabels: w > 380 }));
+      else c.querySelector('.tl').innerHTML = '<p class="na">Only one year of data for these states in the chosen years.</p>';
+      if (L.length && L.every(l => l.pts.length <= 2) && ind.source.startsWith('NFHS'))
+        c.querySelector('.tl').insertAdjacentHTML('beforeend', '<p class="tiny muted" style="margin:2px 0 0">Two survey rounds only (NFHS-4 and NFHS-5).</p>');
+    });
+  }
   function render() {
-    SOI.setQs({ s: sel.join(','), sector, from: y0 !== 2011 ? y0 : '', to: y1 !== 2026 ? y1 : '', view: view !== 'all' ? view : '', mode: mode !== 'dash' ? mode : '', a: '', b: '' });
+    SOI.setQs({ s: sel.join(','), sector, from: y0 !== 2011 ? y0 : '', to: y1 !== 2026 ? y1 : '', view: view !== 'all' ? view : '', mode: mode !== 'dash' ? mode : '', t: tlist.join(',') !== TDEF.join(',') ? tlist.join(',') : '', tm: tmode !== 'abs' ? tmode : '', a: '', b: '' });
     chips(); tabs(); document.querySelectorAll('#view button').forEach(b => b.classList.toggle('on', b.dataset.v === view));
-    highlights(); mapOptions(); drawMap(); leader();
+    highlights(); timelines(); mapOptions(); drawMap(); leader();
     document.getElementById('dtitle').textContent = sector === 'all' ? T('all') : T(sector);
     document.querySelectorAll('#vt button').forEach(b => b.classList.toggle('on', b.dataset.m === mode));
     document.getElementById('dashv').hidden = mode !== 'dash'; document.getElementById('out').hidden = mode === 'dash';

@@ -870,5 +870,17 @@
 "{1} mn",
 "{1}L",
 "₹{1}L",
-"{1}k"
+"{1}k",
+"How they changed over time",
+"Actual values",
+"Growth (first year = {1})",
+"+ Add a measure",
+"Add a measure",
+"One chart per measure, one line per state you chose, over the years set above. The dashed grey line is India. Hover a chart to read every state's figure for that year. \"Growth\" sets each state's first year to {1}, so you can see who grew or fell fastest whatever their size.",
+"first year = {1}",
+"neither higher nor lower is simply better",
+"Change over the period:",
+"Two survey rounds only (NFHS-{1} and NFHS-{2}).",
+"Only one year of data for these states in the chosen years.",
+"Choose states above."
 ]
