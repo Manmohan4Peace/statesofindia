@@ -7,6 +7,7 @@ const SOI = (() => {
   const MAXSEL = 8;
   const SEQ = ['#cce3fd', '#9dc8f7', '#6aabf1', '#338ced', '#2370cd', '#1757ac', '#0e3d7e'];
   let DATA = null, MAP = null;
+  const BASE = window.SOI_BASE || ''; // the app in /app/ sets '../'; website pages leave it empty
 
   /* ---------- language ---------- */
   let LANG = localStorage.getItem('soi-lang') || 'en';
@@ -28,7 +29,7 @@ const SOI = (() => {
   /* ---------- data ---------- */
   async function load() {
     if (DATA) return DATA;
-    DATA = await (await fetch('data/states.json')).json();
+    DATA = await (await fetch(BASE + 'data/states.json')).json();
     DATA.stateBy = Object.fromEntries(DATA.states.map(s => [s.slug, s]));
     DATA.indBy = Object.fromEntries(DATA.indicators.map(i => [i.id, i]));
     DATA.secOrder = DATA.sectors.map(s => s.id);
@@ -37,7 +38,7 @@ const SOI = (() => {
       ...DATA.indicators.map(i => i.label)]);
     return DATA;
   }
-  async function loadMap() { if (!MAP) MAP = await (await fetch('data/map.json')).json(); return MAP; }
+  async function loadMap() { if (!MAP) MAP = await (await fetch(BASE + 'data/map.json')).json(); return MAP; }
 
   const isRegion = k => typeof k === 'string' && k.startsWith('r-');
   function name(k) { return k === 'india' ? T('india') : isRegion(k) ? DATA.regionBy[k].name + ' region' : DATA.stateBy[k].name; }
