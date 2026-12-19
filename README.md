@@ -41,6 +41,14 @@ python3 scripts/build_i18n.py     # writes site/assets/lang/<code>.js from pipel
 python3 scripts/build_wb.py       # writes site/data/wb_poverty.json (World Bank PIP, India at $3.00 and $4.20 a day)
 ```
 
+## App (installable, works offline)
+
+`site/app/` is a phone-first app version of the site, served at `/app/` (for example statesofindia.org/app). It is a PWA: it installs to the home screen on Android, iPhone, iPad and desktop browsers, and works offline after the first visit. It has five tabs: Home, Compare (two states side by side by sector), States (profiles), Measures (every state ranked, trend, map) and Sources.
+
+It reads the same `site/data/*.json` files and uses the same helpers and charts in `site/assets/core.js`, so a data rebuild updates the app too. App files: `index.html`, `app.js`, `app.css`, `manifest.webmanifest`, `sw.js` (offline cache; bump `VERSION` when app files change), `icons/`.
+
+To try it locally: `cd site && python3 -m http.server 8000`, then open http://localhost:8000/app/. It is deployed with the site; nothing is in an app store.
+
 ## Running and hosting
 
 The site is plain static HTML, CSS and JavaScript with no build step.
