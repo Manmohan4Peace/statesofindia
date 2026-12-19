@@ -223,6 +223,8 @@
       <section class="card flat"><h3>How to read it</h3><p class="small">Ranks count only states and UTs with data for that measure. "Better" follows the direction of the measure: lower infant mortality is better, higher income is better. Some measures, such as the urban share, are neither better nor worse and are not scored.</p>
         <p class="small">District maps and data: <a href="https://github.com/DiagnoseYourDistrict/mapthegap" target="_blank" rel="noopener">MapTheGap</a> (CC BY-NC-SA 4.0).</p>
         <p class="small muted" style="margin:0">Data compiled from publicly available official sources and provided as is. Check the original source before relying on a figure.</p></section>
+      <section class="card flat" id="contact"><h3>Contact</h3><p class="small">Corrections, data suggestions or questions: write to <a href="mailto:contact@statesofindia.org"><b>contact@statesofindia.org</b></a>.</p>
+        <a class="btn" href="mailto:contact@statesofindia.org?subject=StatesOfIndia%20app">Email us</a></section>
       <a class="btn ghost" href="../data.html">Full methods and downloads on the website</a>
       <a class="btn ghost" href="../index.html">Open the full website</a>`;
   }

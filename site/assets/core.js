@@ -317,7 +317,7 @@ const SOI = (() => {
       <p class="small">Every figure cites its official source. Provided as is; check the original source before relying on a figure.</p>
       <p class="small">District maps and data: <a href="https://github.com/DiagnoseYourDistrict/mapthegap" target="_blank" rel="noopener">MapTheGap</a> (CC BY-NC-SA 4.0).</p></div>
       <div><b style="color:#fff">Explore</b><br><a href="compare.html" data-t="nav_compare"></a><br><a href="state.html" data-t="nav_know"></a><br><a href="indicators.html" data-t="nav_ind"></a></div>
-      <div><b style="color:#fff">About</b><br><a href="data.html" data-t="nav_data"></a><br><a href="about.html" data-t="nav_about"></a><br><span class="small">Data updated ${DATA ? DATA.generated : ''}</span></div></div>`;
+      <div><b style="color:#fff">About</b><br><a href="data.html" data-t="nav_data"></a><br><a href="about.html" data-t="nav_about"></a><br><a href="about.html#contact">Contact</a><br><a href="mailto:contact@statesofindia.org">contact@statesofindia.org</a><br><span class="small">Data updated ${DATA ? DATA.generated : ''}</span></div></div>`;
     document.body.appendChild(f);
     applyLang();
   }
