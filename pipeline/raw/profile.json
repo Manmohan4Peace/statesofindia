@@ -39,7 +39,9 @@
 "rajya_sabha": 11,
 "council": true,
 "high_court": "Andhra Pradesh High Court",
-"chief_justice": "Lisa Gill"
+"chief_justice": "Lisa Gill",
+"cm_title": "Shri",
+"governor_title": "Shri"
 },
 "arunachal-pradesh": {
 "cm": "Pema Khandu",
@@ -56,7 +58,9 @@
 "rajya_sabha": 1,
 "council": false,
 "high_court": "Gauhati High Court",
-"chief_justice": "Ashutosh Kumar"
+"chief_justice": "Ashutosh Kumar",
+"cm_title": "Shri",
+"governor_title": "Lt Gen (Retd)"
 },
 "assam": {
 "cm": "Himanta Biswa Sarma",
@@ -73,7 +77,9 @@
 "rajya_sabha": 7,
 "council": false,
 "high_court": "Gauhati High Court",
-"chief_justice": "Ashutosh Kumar"
+"chief_justice": "Ashutosh Kumar",
+"cm_title": "Shri",
+"governor_title": "Shri"
 },
 "bihar": {
 "cm": "Samrat Choudhary",
@@ -90,7 +96,9 @@
 "rajya_sabha": 16,
 "council": true,
 "high_court": "Patna High Court",
-"chief_justice": "Valluri Kameswar Rao"
+"chief_justice": "Valluri Kameswar Rao",
+"cm_title": "Shri",
+"governor_title": "Lt Gen (Retd)"
 },
 "chhattisgarh": {
 "cm": "Vishnu Deo Sai",
@@ -107,7 +115,9 @@
 "rajya_sabha": 5,
 "council": false,
 "high_court": "Chhattisgarh High Court",
-"chief_justice": "Krushna Ram Mohapatra"
+"chief_justice": "Krushna Ram Mohapatra",
+"cm_title": "Shri",
+"governor_title": "Shri"
 },
 "goa": {
 "cm": "Pramod Sawant",
@@ -124,7 +134,9 @@
 "rajya_sabha": 1,
 "council": false,
 "high_court": "Bombay High Court",
-"chief_justice": "Mahesh Chandra Tripathi"
+"chief_justice": "Mahesh Chandra Tripathi",
+"cm_title": "Shri",
+"governor_title": "Shri"
 },
 "gujarat": {
 "cm": "Bhupendrabhai Patel",
@@ -141,7 +153,9 @@
 "rajya_sabha": 11,
 "council": false,
 "high_court": "Gujarat High Court",
-"chief_justice": "Sunita Agarwal"
+"chief_justice": "Sunita Agarwal",
+"cm_title": "Shri",
+"governor_title": "Shri"
 },
 "haryana": {
 "cm": "Nayab Singh Saini",
@@ -158,7 +172,9 @@
 "rajya_sabha": 5,
 "council": false,
 "high_court": "Punjab and Haryana High Court",
-"chief_justice": "Ashwani Kumar Mishra"
+"chief_justice": "Ashwani Kumar Mishra",
+"cm_title": "Shri",
+"governor_title": "Shri"
 },
 "himachal-pradesh": {
 "cm": "Sukhvinder Singh Sukhu",
@@ -175,7 +191,9 @@
 "rajya_sabha": 3,
 "council": false,
 "high_court": "Himachal Pradesh High Court",
-"chief_justice": "Gurmeet Singh Sandhawalia"
+"chief_justice": "Gurmeet Singh Sandhawalia",
+"cm_title": "Shri",
+"governor_title": "Shri"
 },
 "jharkhand": {
 "cm": "Hemant Soren",
@@ -192,7 +210,9 @@
 "rajya_sabha": 6,
 "council": false,
 "high_court": "Jharkhand High Court",
-"chief_justice": "Mahesh Sharadchandra Sonak"
+"chief_justice": "Mahesh Sharadchandra Sonak",
+"cm_title": "Shri",
+"governor_title": "Shri"
 },
 "karnataka": {
 "cm": "D. K. Shivakumar",
@@ -209,7 +229,9 @@
 "rajya_sabha": 12,
 "council": true,
 "high_court": "Karnataka High Court",
-"chief_justice": "Vibhu Bakhru"
+"chief_justice": "Vibhu Bakhru",
+"cm_title": "Shri",
+"governor_title": "Smt."
 },
 "kerala": {
 "cm": "V. D. Satheesan",
@@ -226,7 +248,9 @@
 "rajya_sabha": 9,
 "council": false,
 "high_court": "Kerala High Court",
-"chief_justice": "Soumen Sen"
+"chief_justice": "Soumen Sen",
+"cm_title": "Shri",
+"governor_title": "Shri"
 },
 "madhya-pradesh": {
 "cm": "Mohan Yadav",
@@ -243,7 +267,9 @@
 "rajya_sabha": 11,
 "council": false,
 "high_court": "Madhya Pradesh High Court",
-"chief_justice": "Alpesh Yeshvant Kogje"
+"chief_justice": "Alpesh Yeshvant Kogje",
+"cm_title": "Shri",
+"governor_title": "Shri"
 },
 "maharashtra": {
 "cm": "Devendra Fadnavis",
@@ -260,7 +286,9 @@
 "rajya_sabha": 19,
 "council": true,
 "high_court": "Bombay High Court",
-"chief_justice": "Mahesh Chandra Tripathi"
+"chief_justice": "Mahesh Chandra Tripathi",
+"cm_title": "Shri",
+"governor_title": "Shri"
 },
 "manipur": {
 "cm": "Yumnam Khemchand Singh",
@@ -277,7 +305,9 @@
 "rajya_sabha": 1,
 "council": false,
 "high_court": "Manipur High Court",
-"chief_justice": "M. Sundar"
+"chief_justice": "M. Sundar",
+"cm_title": "Shri",
+"governor_title": "Shri"
 },
 "meghalaya": {
 "cm": "Conrad Sangma",
@@ -294,7 +324,9 @@
 "rajya_sabha": 1,
 "council": false,
 "high_court": "Meghalaya High Court",
-"chief_justice": "Revati Mohite Dere"
+"chief_justice": "Revati Mohite Dere",
+"cm_title": "Shri",
+"governor_title": "Shri"
 },
 "mizoram": {
 "cm": "Lalduhoma",
@@ -311,7 +343,9 @@
 "rajya_sabha": 1,
 "council": false,
 "high_court": "Gauhati High Court",
-"chief_justice": "Ashutosh Kumar"
+"chief_justice": "Ashutosh Kumar",
+"cm_title": "Pu",
+"governor_title": "Gen (Retd)"
 },
 "nagaland": {
 "cm": "Neiphiu Rio",
@@ -328,7 +362,9 @@
 "rajya_sabha": 1,
 "council": false,
 "high_court": "Gauhati High Court",
-"chief_justice": "Ashutosh Kumar"
+"chief_justice": "Ashutosh Kumar",
+"cm_title": "Shri",
+"governor_title": "Shri"
 },
 "odisha": {
 "cm": "Mohan Charan Majhi",
@@ -345,7 +381,9 @@
 "rajya_sabha": 10,
 "council": false,
 "high_court": "Orissa High Court",
-"chief_justice": "Harish Tandon"
+"chief_justice": "Harish Tandon",
+"cm_title": "Shri",
+"governor_title": "Shri"
 },
 "punjab": {
 "cm": "Bhagwant Mann",
@@ -362,7 +400,9 @@
 "rajya_sabha": 7,
 "council": false,
 "high_court": "Punjab and Haryana High Court",
-"chief_justice": "Ashwani Kumar Mishra"
+"chief_justice": "Ashwani Kumar Mishra",
+"cm_title": "Shri",
+"governor_title": "Shri"
 },
 "rajasthan": {
 "cm": "Bhajan Lal Sharma",
@@ -379,7 +419,9 @@
 "rajya_sabha": 10,
 "council": false,
 "high_court": "Rajasthan High Court",
-"chief_justice": "Sanjay Kumar Agrawal"
+"chief_justice": "Sanjay Kumar Agrawal",
+"cm_title": "Shri",
+"governor_title": "Shri"
 },
 "sikkim": {
 "cm": "Prem Singh Tamang",
@@ -396,7 +438,9 @@
 "rajya_sabha": 1,
 "council": false,
 "high_court": "Sikkim High Court",
-"chief_justice": "Muhamed Mustaque Aymantakath"
+"chief_justice": "Muhamed Mustaque Aymantakath",
+"cm_title": "Shri",
+"governor_title": "Shri"
 },
 "tamil-nadu": {
 "cm": "C. Joseph Vijay",
@@ -413,7 +457,9 @@
 "rajya_sabha": 18,
 "council": false,
 "high_court": "Madras High Court",
-"chief_justice": "Sushrut Arvind Dharmadhikari"
+"chief_justice": "Sushrut Arvind Dharmadhikari",
+"cm_title": "Thiru",
+"governor_title": "Thiru"
 },
 "telangana": {
 "cm": "A. Revanth Reddy",
@@ -430,7 +476,9 @@
 "rajya_sabha": 7,
 "council": true,
 "high_court": "Telangana High Court",
-"chief_justice": "Aparesh Kumar Singh"
+"chief_justice": "Aparesh Kumar Singh",
+"cm_title": "Shri",
+"governor_title": "Shri"
 },
 "tripura": {
 "cm": "Manik Saha",
@@ -447,7 +495,9 @@
 "rajya_sabha": 1,
 "council": false,
 "high_court": "Tripura High Court",
-"chief_justice": "Mamidanna Satyaratna Ramachandra Rao"
+"chief_justice": "Mamidanna Satyaratna Ramachandra Rao",
+"cm_title": "Shri",
+"governor_title": "Shri"
 },
 "uttar-pradesh": {
 "cm": "Yogi Adityanath",
@@ -464,7 +514,9 @@
 "rajya_sabha": 31,
 "council": true,
 "high_court": "Allahabad High Court",
-"chief_justice": "Arun Bhansali"
+"chief_justice": "Arun Bhansali",
+"cm_title": "Shri",
+"governor_title": "Smt."
 },
 "uttarakhand": {
 "cm": "Pushkar Singh Dhami",
@@ -481,7 +533,9 @@
 "rajya_sabha": 3,
 "council": false,
 "high_court": "Uttarakhand High Court",
-"chief_justice": "Manoj Kumar Gupta"
+"chief_justice": "Manoj Kumar Gupta",
+"cm_title": "Shri",
+"governor_title": "Shri"
 },
 "west-bengal": {
 "cm": "Suvendu Adhikari",
@@ -498,7 +552,9 @@
 "rajya_sabha": 16,
 "council": false,
 "high_court": "Calcutta High Court",
-"chief_justice": "Ravindra Vithalrao Ghuge"
+"chief_justice": "Ravindra Vithalrao Ghuge",
+"cm_title": "Shri",
+"governor_title": "Shri"
 },
 "andaman-nicobar": {
 "cm": null,
@@ -515,7 +571,8 @@
 "rajya_sabha": 0,
 "council": false,
 "high_court": "Calcutta High Court",
-"chief_justice": "Ravindra Vithalrao Ghuge"
+"chief_justice": "Ravindra Vithalrao Ghuge",
+"governor_title": "Shri"
 },
 "chandigarh": {
 "cm": null,
@@ -532,7 +589,8 @@
 "rajya_sabha": 0,
 "council": false,
 "high_court": "Punjab and Haryana High Court",
-"chief_justice": "Ashwani Kumar Mishra"
+"chief_justice": "Ashwani Kumar Mishra",
+"governor_title": "Shri"
 },
 "dnh-dd": {
 "cm": null,
@@ -549,7 +607,8 @@
 "rajya_sabha": 0,
 "council": false,
 "high_court": "Bombay High Court",
-"chief_justice": "Mahesh Chandra Tripathi"
+"chief_justice": "Mahesh Chandra Tripathi",
+"governor_title": "Shri"
 },
 "delhi": {
 "cm": "Rekha Gupta",
@@ -566,7 +625,9 @@
 "rajya_sabha": 3,
 "council": false,
 "high_court": "Delhi High Court",
-"chief_justice": "Devendra Kumar Upadhyaya"
+"chief_justice": "Devendra Kumar Upadhyaya",
+"cm_title": "Smt.",
+"governor_title": "Shri"
 },
 "jammu-kashmir": {
 "cm": "Omar Abdullah",
@@ -583,7 +644,9 @@
 "rajya_sabha": 4,
 "council": false,
 "high_court": "Jammu & Kashmir and Ladakh High Court",
-"chief_justice": "Pushpendra Singh Bhati"
+"chief_justice": "Pushpendra Singh Bhati",
+"cm_title": "Shri",
+"governor_title": "Shri"
 },
 "ladakh": {
 "cm": null,
@@ -600,7 +663,8 @@
 "rajya_sabha": 0,
 "council": false,
 "high_court": "Jammu & Kashmir and Ladakh High Court",
-"chief_justice": "Pushpendra Singh Bhati"
+"chief_justice": "Pushpendra Singh Bhati",
+"governor_title": "Shri"
 },
 "lakshadweep": {
 "cm": null,
@@ -617,7 +681,8 @@
 "rajya_sabha": 0,
 "council": false,
 "high_court": "Kerala High Court",
-"chief_justice": "Soumen Sen"
+"chief_justice": "Soumen Sen",
+"governor_title": "Shri"
 },
 "puducherry": {
 "cm": "N. Rangaswamy",
@@ -634,7 +699,10 @@
 "rajya_sabha": 1,
 "council": false,
 "high_court": "Madras High Court",
-"chief_justice": "Sushrut Arvind Dharmadhikari"
+"chief_justice": "Sushrut Arvind Dharmadhikari",
+"cm_title": "Thiru",
+"governor_title": "Thiru"
 }
-}
+},
+"titles_note": "Names carry the form of address each state's government uses: Shri or Smt. in most states, Thiru in Tamil Nadu and Puducherry, Pu in Mizoram, and military rank for retired officers. Office titles are prefixed Hon'ble."
 }

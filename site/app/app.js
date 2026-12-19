@@ -13,6 +13,14 @@
   const has = (id, k) => (D.values[id] || {})[k] != null;
   const v = (id, k) => (D.values[id] || {})[k];
   const scored = () => D.indicators.filter(i => i.dir !== 0);
+  const ICO = SOI_ICON, MAXSEC = SOI.MAXSEC;
+  const pilOf = s => (D.sectors.find(x => x.id === s) || {}).pillar;
+  // sectors chosen for a comparison: 'Key' alone, or up to four sector ids
+  const parseSecs = x => { const l = [...new Set(String(x || '').split(',').filter(s => D.secOrder.includes(s)))].slice(0, MAXSEC); return l.length ? l : ['Key']; };
+  const secPath = l => l[0] === 'Key' ? '' : '/' + encodeURIComponent(l.join(','));
+  const secChip = (s, on) => `<button class="chip sc${on ? ' on' : ''}" data-s="${esc(s)}" aria-pressed="${on}" style="--c:${s === 'Key' ? '#14274E' : SOI.PILD[pilOf(s)]}"><span class="sic">${ICO(s === 'Key' ? 'all' : s)}</span>${s === 'Key' ? 'Key measures' : esc(s)}</button>`;
+  // tap a sector: Key measures is on its own; other sectors add up to four
+  const toggleSec = (l, s) => s === 'Key' ? ['Key'] : (() => { const b = l.filter(x => x !== 'Key'); const n = b.includes(s) ? b.filter(x => x !== s) : b.length < MAXSEC ? [...b, s] : b; return n.length ? n : ['Key']; })();
 
   function stateSelect(id, cur, cls) {
     const g = {}; D.states.forEach(s => (g[s.type] = g[s.type] || []).push(s));
@@ -29,7 +37,7 @@
 
   /* ---------- Home ---------- */
   function home() {
-    head(); const [a, b] = lastPair();
+    head(); const [a, b] = lastPair(); let hs = parseSecs(store.get('secs', []).join(','));
     const k = id => { const i = D.indBy[id]; return i && i.india != null ? `<a class="kpi" href="#/measure/${id}"><b>${show(i.india, i)}${i.unit.startsWith('%') || i.unit === '₹' ? '' : ' <small style="font-size:.7rem;font-weight:600">' + esc(i.unit) + '</small>'}</b><span>${esc(i.label)}, ${esc(i.year)}</span></a>` : ''; };
     const recent = store.get('recent', []).filter(p => p.every(x => D.stateBy[x]));
     const pairs = [['bihar', 'kerala'], ['uttar-pradesh', 'tamil-nadu'], ['gujarat', 'maharashtra'], ['assam', 'west-bengal'], ['punjab', 'haryana']];
@@ -44,6 +52,8 @@
       <section class="card">
         <h2>Start a comparison</h2>
         <div class="pick"><label class="f">State A${stateSelect('pa', a, 'sa')}</label><button class="swap" id="sw" aria-label="Swap states">⇄</button><label class="f">State B${stateSelect('pb', b, 'sb')}</label></div>
+        <div class="lbl"><span>Sectors</span><small>Key measures, or up to four sectors</small></div>
+        <div class="secpick" id="hsec"></div>
         <button class="btn" id="go">Compare</button>
       </section>
       ${recent.length ? `<section class="card"><h3>Recent</h3><div class="pairs">${recent.map(p => `<a class="pill" href="#/compare/${p[0]}/${p[1]}">${esc(shortName(nm(p[0])))} and ${esc(shortName(nm(p[1])))}</a>`).join('')}</div></section>` : ''}
@@ -51,7 +61,9 @@
       ${standalone ? '' : `<section class="card flat"><h3>Keep it on your phone</h3><p class="small muted">${ios ? 'In Safari, tap Share, then Add to Home Screen.' : 'Use the Install app button at the top, or your browser menu, then Install or Add to Home Screen.'} The app works offline once installed.</p></section>`}`;
     const pa = V.querySelector('#pa'), pb = V.querySelector('#pb');
     V.querySelector('#sw').onclick = () => { const t = pa.value; pa.value = pb.value; pb.value = t; };
-    V.querySelector('#go').onclick = () => { location.hash = `#/compare/${pa.value}/${pb.value}`; };
+    const hsec = V.querySelector('#hsec'), drawH = () => { hsec.innerHTML = ['Key', ...D.secOrder].map(s => secChip(s, hs.includes(s))).join(''); };
+    drawH(); hsec.onclick = e => { const c = e.target.closest('.chip'); if (c) { hs = toggleSec(hs, c.dataset.s); drawH(); } };
+    V.querySelector('#go').onclick = () => { location.hash = `#/compare/${pa.value}/${pb.value}${secPath(hs)}`; };
   }
 
   /* ---------- Compare ---------- */
@@ -85,32 +97,41 @@
     const both = scored().filter(i => has(i.id, a) && has(i.id, b));
     const wa = both.filter(i => better(i, v(i.id, a), v(i.id, b)) === 1).length, wb = both.filter(i => better(i, v(i.id, a), v(i.id, b)) === -1).length;
     const secs = D.sectors.map(s => s.id).filter(s => D.indicators.some(i => i.sector === s && (has(i.id, a) || has(i.id, b))));
-    sec = secs.includes(sec) ? sec : 'Key';
+    let cur = parseSecs(sec).filter(s => s === 'Key' || secs.includes(s)); if (!cur.length) cur = ['Key'];
+    store.set('secs', cur[0] === 'Key' ? [] : cur);
     V.innerHTML = `<section class="card">
         <div class="pick"><label class="f">State A${stateSelect('pa', a, 'sa')}</label><button class="swap" id="sw" aria-label="Swap states">⇄</button><label class="f">State B${stateSelect('pb', b, 'sb')}</label></div>
+        <div class="locs"><span id="la"></span><span id="lb"></span></div>
       </section>
       <section class="score" aria-label="Score">
         <div class="a"><b>${wa}</b><span>measures where ${esc(nm(a))} does better</span></div>
         <div class="b"><b>${wb}</b><span>measures where ${esc(nm(b))} does better</span></div>
       </section>
       <p class="tiny muted" style="margin:8px 2px 14px">Out of ${both.length} measures with data for both and a clear better direction${both.length - wa - wb ? `; ${both.length - wa - wb} are tied` : ''}. The dot track shows where each state sits among all states; the grey mark is India.</p>
-      <div class="chips" role="tablist" aria-label="Sector">${['Key', ...secs].map(s => `<button class="chip${s === sec ? ' on' : ''}" role="tab" aria-selected="${s === sec}" data-s="${esc(s)}">${s === 'Key' ? 'Key measures' : esc(s)}</button>`).join('')}</div>
-      <section class="card" id="ms"></section>`;
+      <div class="chips" aria-label="Sectors, up to four">${['Key', ...secs].map(s => secChip(s, cur.includes(s))).join('')}</div>
+      <p class="tiny muted chipnote" id="cnote"></p>
+      <div id="ms"></div>`;
     const ms = V.querySelector('#ms');
-    const draw = s => {
-      const list = D.indicators.filter(i => (s === 'Key' ? i.core : i.sector === s) && (has(i.id, a) || has(i.id, b)));
-      const note = s !== 'Key' && D.gaps && D.gaps[s] ? `<p class="tiny muted">${esc(D.gaps[s])}</p>` : '';
-      ms.innerHTML = `<h2>${s === 'Key' ? 'Key measures' : esc(s)}</h2>${note}` + (list.length ? list.map(i => measRow(i, a, b)).join('') : '<p class="na">No data for these two.</p>');
+    const draw = () => {
+      V.querySelectorAll('.chips .chip').forEach(x => { const o = cur.includes(x.dataset.s); x.classList.toggle('on', o); x.setAttribute('aria-pressed', o); });
+      V.querySelector('#cnote').textContent = cur[0] === 'Key' ? 'Tap sectors to compare up to four together.' : `${cur.length} of ${MAXSEC} sectors. Tap a sector again to remove it.`;
+      ms.innerHTML = cur.map(s => {
+        const list = D.indicators.filter(i => (s === 'Key' ? i.core : i.sector === s) && (has(i.id, a) || has(i.id, b)));
+        const note = s !== 'Key' && D.gaps && D.gaps[s] ? `<p class="tiny muted">${esc(D.gaps[s])}</p>` : '';
+        return `<section class="card ms" style="--c:${s === 'Key' ? '#14274E' : SOI.PILD[pilOf(s)]}"><div class="msh"><span class="sic">${ICO(s === 'Key' ? 'all' : s)}</span><h2>${s === 'Key' ? 'Key measures' : esc(s)}</h2><span class="tiny muted">${list.length}</span></div>${note}` + (list.length ? list.map(i => measRow(i, a, b)).join('') : '<p class="na">No data for these two.</p>') + '</section>';
+      }).join('');
     };
-    draw(sec);
-    const on = V.querySelector('.chip.on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' });
+    draw();
+    const on = V.querySelector('.chips .chip.on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' });
     V.querySelector('.chips').onclick = e => {
       const c = e.target.closest('.chip'); if (!c) return;
-      V.querySelectorAll('.chip').forEach(x => { x.classList.toggle('on', x === c); x.setAttribute('aria-selected', x === c); });
-      history.replaceState(null, '', `#/compare/${a}/${b}/${encodeURIComponent(c.dataset.s)}`); draw(c.dataset.s);
+      cur = toggleSec(cur, c.dataset.s); store.set('secs', cur[0] === 'Key' ? [] : cur);
+      history.replaceState(null, '', `#/compare/${a}/${b}${secPath(cur)}`); draw();
     };
     ms.onclick = e => { const btn = e.target.closest('.meas > button'); if (btn) expand(btn.parentElement, btn.parentElement.dataset.id, a, b); };
-    const go = (x, y) => { location.hash = `#/compare/${x}/${y}${sec !== 'Key' ? '/' + encodeURIComponent(V.querySelector('.chip.on').dataset.s) : ''}`; };
+    SOI.locator(a, CA).then(h => { const x = V.querySelector('#la'); if (x) x.innerHTML = h; }).catch(() => { });
+    SOI.locator(b, CB).then(h => { const x = V.querySelector('#lb'); if (x) x.innerHTML = h; }).catch(() => { });
+    const go = (x, y) => { location.hash = `#/compare/${x}/${y}${secPath(cur)}`; };
     const pa = V.querySelector('#pa'), pb = V.querySelector('#pb');
     pa.onchange = pb.onchange = () => go(pa.value, pb.value);
     V.querySelector('#sw').onclick = () => go(b, a);
@@ -150,18 +171,19 @@
       }).join('') + '</ul></section>';
     }).join('');
     V.innerHTML = `<a class="back" href="#/states">‹ All states</a>
-      <section class="hero"><div class="kicker">${esc(s.type)}${s.group !== s.type ? ' · ' + esc(s.group) : ''}</div><h1>${esc(s.name)}</h1>
+      <section class="hero shero"><span class="hloc" id="hloc"></span><div class="kicker">${esc(s.type)}${s.group !== s.type ? ' · ' + esc(s.group) : ''}</div><h1>${esc(s.name)}</h1>
         <a class="btn" href="#/compare/${k}/${other === k ? 'kerala' : other}">Compare with ${esc(nm(other === k ? 'kerala' : other))}</a></section>
       <section class="card"><h2>Who runs it</h2><div class="facts">
-        ${f('Chief Minister', p.cm ? p.cm + (p.cm_party ? ` (${p.cm_party})` : '') : (s.type === 'Union Territory' ? 'None (administered by the Centre)' : null))}
-        ${f(s.type === 'Union Territory' ? 'Lieutenant Governor or Administrator' : 'Governor', p.governor)}
+        ${f(p.cm ? "Hon'ble Chief Minister" : 'Chief Minister', p.cm ? SOI.honour(p, 'cm') + (p.cm_party ? ` (${p.cm_party})` : '') : (s.type === 'Union Territory' ? 'None (administered by the Centre)' : null))}
+        ${f(s.type === 'Union Territory' ? "Hon'ble Lieutenant Governor or Administrator" : "Hon'ble Governor", SOI.honour(p, 'governor'))}
         ${f('Ruling party', p.ruling_party)}${f('Capital', p.capital)}
         ${f('Assembly seats', p.assembly_seats)}${f('Last election', p.last_election)}${f('Next election due by', p.next_election_due)}
         ${f('Seats in Parliament', p.lok_sabha != null ? `${p.lok_sabha} Lok Sabha, ${p.rajya_sabha ?? 0} Rajya Sabha` : null)}
         ${f('High Court', p.high_court)}${f('Chief Justice', p.chief_justice)}
-      </div><p class="tiny muted" style="margin:10px 0 0">As of ${esc(D.profile.as_of || '')}. ${esc(D.profile.note || '')}</p></section>
+      </div><p class="tiny muted" style="margin:10px 0 0">As of ${esc(D.profile.as_of || '')}. ${esc(D.profile.note || '')} ${esc(D.profile.titles_note || '')}</p></section>
       ${ranked.length ? `<section class="card"><h2>Ranks best</h2>${rl(top)}</section><section class="card"><h2>Ranks lowest</h2>${rl(low)}</section>` : ''}
       ${pillars}`;
+    SOI.locator(k, '#F08A24').then(h => { const x = V.querySelector('#hloc'); if (x) x.innerHTML = h; }).catch(() => { });
   }
 
   /* ---------- Measures ---------- */
@@ -170,7 +192,7 @@
     V.innerHTML = `<h1>All ${D.indicators.length} measures</h1><input type="search" id="q" placeholder="Search measures, e.g. literacy" aria-label="Search measures">` +
       SOI.PILLARS.map(pl => D.sectors.filter(s => s.pillar === pl).map(s => {
         const l = D.indicators.filter(i => i.sector === s.id); if (!l.length) return '';
-        return `<div class="sec-h"><h2>${esc(s.id)}</h2><span class="tiny muted">${esc(pl)}</span></div><section class="card" style="padding:4px 14px"><ul class="list">` +
+        return `<div class="sec-h"><span class="sic" style="--c:${SOI.PILD[pl]}">${ICO(s.id)}</span><h2>${esc(s.id)}</h2><span class="tiny muted">${esc(pl)}</span></div><section class="card" style="padding:4px 14px"><ul class="list">` +
           l.map(i => `<li data-n="${esc((i.label + ' ' + i.sector + ' ' + i.source).toLowerCase())}"><a class="row" href="#/measure/${i.id}"><span class="grow">${esc(i.label)}<small><span class="grade ${i.grade}">${i.grade}</span> ${esc(i.year)} · India ${i.india != null ? show(i.india, i) : '–'}</small></span><span class="chev"></span></a></li>`).join('') + '</ul></section>';
       }).join('')).join('');
     V.querySelector('#q').oninput = e => {

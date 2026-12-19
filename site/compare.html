@@ -7,48 +7,65 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css"></head>
 <body>
-<section class="controls" aria-label="Choose what to compare"><div class="wrap">
-  <h1 style="font-size:1.6rem;margin:0 0 10px" data-t="nav_compare"></h1>
-  <div class="chips" id="chips"></div>
-  <div class="sets" id="sets"></div>
-  <div class="line">
-    <div style="flex:1;min-width:280px"><label class="k" data-t="sector"></label><div class="sectabs" id="sectabs"></div></div>
+<section class="cmp-top" aria-label="Choose what to compare"><div class="wrap">
+  <div class="cmp-title">
+    <div><div class="kicker">Side by side</div><h1 data-t="nav_compare"></h1><p class="sub" id="cmpsub"></p></div>
+    <div class="cmp-actions"><button class="btn ghost" id="share" data-t="share"></button><button class="btn ghost" id="dl" data-t="csv"></button></div>
   </div>
-  <div class="line">
-    <span><label class="k" for="y0" data-t="period"></label><select id="y0"></select> – <select id="y1" aria-label="To"></select></span>
-    <span class="seg" id="view"><label class="k">Bars</label><button data-v="all" data-t="allst"></button> <button data-v="sel" data-t="onlysel"></button></span>
-    <span style="margin-left:auto"><button class="btn ghost" id="share" data-t="share"></button> <button class="btn ghost" id="dl" data-t="csv"></button></span>
+  <div class="panel">
+    <div class="prow"><div class="plabel"><span class="pic" id="ic-st"></span><span>States<small>up to 8</small></span></div>
+      <div class="pbody"><div class="chips" id="chips"></div><select id="sets" class="setsel" aria-label="Quick sets of states"></select></div></div>
+    <div class="prow"><div class="plabel"><span class="pic" id="ic-sec"></span><span>Sectors<small>up to 4</small></span></div>
+      <div class="pbody"><div class="chips" id="secchips"></div></div></div>
+    <div class="prow"><div class="plabel"><span class="pic" id="ic-yr"></span><span><label for="y0" data-t="period"></label><small>for trends</small></span></div>
+      <div class="pbody"><span class="yrs"><select id="y0"></select><span aria-hidden="true">to</span><select id="y1" aria-label="To"></select></span></div></div>
   </div>
 </div></section>
-<main class="wrap">
-  <section style="padding-top:24px"><h2 data-t="highlights"></h2><div class="hl" id="hl"></div><p class="small muted" id="leadline" style="margin-top:12px"></p></section>
-  <section class="reveal" style="padding-top:28px" id="trends">
-    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px"><h2 style="margin:0">How they changed over time</h2>
-      <span class="viewtog" id="tmode"><button data-m="abs">Actual values</button><button data-m="idx">Growth (first year = 100)</button></span>
-      <select id="tadd" style="margin-left:auto;max-width:280px" aria-label="Add a measure"></select></div>
-    <p class="small muted" style="margin:0 0 14px">One chart per measure, one line per state you chose, over the years set above. The dashed grey line is India. Hover a chart to read every state's figure for that year. "Growth" sets each state's first year to 100, so you can see who grew or fell fastest whatever their size.</p>
-    <div class="tgrid" id="tgrid"></div>
+<main class="wrap cmp">
+  <section class="blk">
+    <div class="shead"><span class="pic" id="ic-hl"></span><div><h2 data-t="highlights"></h2><p>Six headline figures for each choice. #n is the rank among all states and UTs.</p></div></div>
+    <div class="hl" id="hl"></div>
   </section>
-  <section style="padding-top:0"><div class="two">
-    <div class="card"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px"><h2 style="margin:0" data-t="map"></h2><select id="mapind" aria-label="Measure shown on the map" style="flex:1;min-width:200px"></select></div><div id="map"></div>
-      <p class="tiny muted">Click a state on the map to add or remove it.</p></div>
-    <div class="card" id="leader"></div>
-  </div></section>
-  <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:8px 0 14px"><h2 style="margin:0" id="dtitle"></h2><span class="viewtog" id="vt"><button data-m="dash">Dashboard</button><button data-m="detail">Charts for each measure</button></span></div>
-  <div id="dashv" class="dash">
-    <div class="card span12"><h3>Scorecard</h3><p class="small muted">Each cell is the state's figure, coloured by where it stands among all states and UTs. Blue is better than most, orange is worse than most. <b id="heatyr"></b></p><div id="heat"></div></div>
-    <div class="card span12"><h3>Sector by sector</h3><p class="small muted">Average position of each state across the measures in a sector, from 0 (worst of all states) to 100 (best), using the latest figures. It is a ranking, not a performance score: 50 means the middle of all states. The dashed line is the middle. Hover a dot for details.</p><div id="secdots"></div></div>
-  </div>
-  <div id="out"></div>
+  <section class="blk">
+    <div class="shead"><span class="pic" id="ic-dash"></span><div><h2 id="dtitle"></h2><p id="dsub">Every measure in the sectors you chose, for every state you chose.</p></div>
+      <div class="shctl"><span class="seg" id="view" hidden><button data-v="all" data-t="allst"></button><button data-v="sel" data-t="onlysel"></button></span>
+      <span class="viewtog" id="vt"><button data-m="dash">Scorecard</button><button data-m="detail">Chart per measure</button></span></div></div>
+    <div id="dashv" class="dash">
+      <div class="card span12"><h3>Scorecard</h3><p class="small muted">Each cell is the state's figure, shaded by where it stands among all states and UTs: blue is better than most, orange worse than most. <span id="heatyr"></span></p><div id="heat"></div></div>
+      <div class="card span12"><h3>Sector by sector</h3><p class="small muted">Average position across each sector's measures, from 0 (worst of all states) to 100 (best). 50 is the middle; it is a ranking, not a performance score. Hover a dot for details.</p><div id="secdots"></div></div>
+    </div>
+    <div id="out"></div>
+  </section>
+  <section class="blk">
+    <div class="shead"><span class="pic" id="ic-map"></span><div><h2>Where they stand</h2><p>On the map and in a head-to-head count.</p></div></div>
+    <div class="two">
+      <div class="card"><div class="cardbar"><h3 data-t="map"></h3><select id="mapind" aria-label="Measure shown on the map"></select></div><div id="map"></div>
+        <p class="tiny muted">Click a state on the map to add or remove it.</p></div>
+      <div class="card" id="leader"></div>
+    </div>
+  </section>
+  <section class="blk" id="trends">
+    <div class="shead"><span class="pic" id="ic-tr"></span><div><h2>How they changed over time</h2><p>One chart per measure, one line per choice; the dashed grey line is India. Hover to read each year.</p></div>
+      <div class="shctl"><span class="viewtog" id="tmode"><button data-m="abs">Actual values</button><button data-m="idx">Growth, first year = 100</button></span>
+      <select id="tadd" aria-label="Add a measure"></select></div></div>
+    <div class="tgrid" id="tgrid"></div>
+    <div class="tmore"><button class="btn ghost" id="tmore" hidden></button></div>
+  </section>
 </main>
-<script src="assets/i18n.js"></script><script src="assets/tr.js"></script><script src="assets/core.js"></script><script src="assets/dash.js"></script>
+<script src="assets/i18n.js"></script><script src="assets/tr.js"></script><script src="assets/icons.js"></script><script src="assets/core.js"></script><script src="assets/dash.js"></script>
 <script>
 (async () => {
   const D = await SOI.load(); SOI.header('compare');
-  const { T, esc, show, PAL, MAXSEL } = SOI;
+  const { T, esc, show, PAL, MAXSEL, MAXSEC, PILC, PILD } = SOI;
+  const ICO = SOI_ICON;
+  [['ic-st', 'states'], ['ic-sec', 'all'], ['ic-yr', 'trend'], ['ic-hl', 'cards'], ['ic-dash', 'grid'], ['ic-map', 'map'], ['ic-tr', 'trend']].forEach(([id, n]) => document.getElementById(id).innerHTML = ICO(n));
   let sel = (SOI.qs('s') || [SOI.qs('a'), SOI.qs('b')].filter(Boolean).join(',') || 'bihar,uttar-pradesh,maharashtra,tamil-nadu,kerala').split(',').filter(k => D.stateBy[k] || D.regionBy[k]).slice(0, MAXSEL);
-  let sector = SOI.qs('sector') || 'Health', view = SOI.qs('view') || 'all', mode = SOI.qs('mode') || 'dash';
-  if (sector !== 'all' && !D.secOrder.includes(sector)) sector = 'Health';
+  let secs = SOI.parseSectors(SOI.qs('sector') || 'Health'), view = SOI.qs('view') || 'all', mode = SOI.qs('mode') || 'dash';
+  if (!secs.length) secs = ['Health'];
+  const isAll = () => secs[0] === 'all';
+  const pil = s => (D.sectors.find(x => x.id === s) || {}).pillar;
+  const andList = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1];
+  const secTitle = () => isAll() ? T('all') : andList(secs.map(x => T(x)));
   let y0 = +(SOI.qs('from') || 2011), y1 = +(SOI.qs('to') || 2026);
   const YRS = []; for (let y = 2004; y <= 2026; y++) YRS.push(y);
   ['y0', 'y1'].forEach(id => { const s = document.getElementById(id); s.innerHTML = YRS.map(y => `<option>${y}</option>`).join(''); });
@@ -58,8 +75,9 @@
   const SETS = [['Southern states', ['andhra-pradesh', 'karnataka', 'kerala', 'tamil-nadu', 'telangana']], ['Hindi heartland', ['bihar', 'uttar-pradesh', 'madhya-pradesh', 'rajasthan', 'chhattisgarh', 'jharkhand']],
     ['North East', ['arunachal-pradesh', 'assam', 'manipur', 'meghalaya', 'mizoram', 'nagaland', 'sikkim', 'tripura']], ['Western states', ['gujarat', 'maharashtra', 'goa', 'rajasthan']],
     ['Eastern states', ['bihar', 'jharkhand', 'odisha', 'west-bengal']], ['Biggest economies', null], ['Richest and poorest', null], ['All six regions', ['r-north', 'r-central', 'r-east', 'r-west', 'r-south', 'r-ne']], ['South vs East', ['r-south', 'r-east']]];
-  document.getElementById('sets').innerHTML = '<span class="small muted" style="align-self:center">Quick sets:</span>' + SETS.map(([n], i) => `<button data-i="${i}">${n}</button>`).join('');
-  document.getElementById('sets').onclick = e => { const b = e.target.closest('button'); if (!b) return; const [n, l] = SETS[+b.dataset.i];
+  const setSel = document.getElementById('sets');
+  setSel.innerHTML = '<option value="">Quick sets…</option>' + SETS.map(([n], i) => `<option value="${i}">${n}</option>`).join('');
+  setSel.onchange = () => { if (setSel.value === '') return; const [n, l] = SETS[+setSel.value]; setSel.value = '';
     let list = l;
     const big = (id, f) => Object.entries(D.values[id]).filter(([k]) => D.stateBy[k].type === 'State').sort((a, b) => b[1] - a[1]).map(x => x[0]);
     if (n === 'Biggest economies') list = big('gsdp').slice(0, 6);
@@ -67,18 +85,25 @@
     sel = list.slice(0, MAXSEL); render(); };
   function chips() {
     const h = sel.map((k, i) => `<span class="chip"><i style="background:${PAL[i]}"></i>${esc(SOI.name(k))}<button data-k="${k}" aria-label="Remove ${esc(SOI.name(k))}">×</button></span>`).join('');
-    document.getElementById('chips').innerHTML = h + (sel.length < MAXSEL ? `<span class="chip add"><select id="addsel" aria-label="${T('add')}"></select></span>` : `<span class="small muted">Up to ${MAXSEL} states at a time. Bars still show every state.</span>`) + (sel.length ? ` <button class="btn ghost" id="clr" style="padding:5px 10px" data-t="clear"></button>` : '');
+    document.getElementById('chips').innerHTML = h + (sel.length < MAXSEL ? `<span class="chip add"><select id="addsel" aria-label="${T('add')}"></select></span>` : `<span class="small muted">That is the most at a time.</span>`) + (sel.length ? `<button class="linkbtn" id="clr" data-t="clear"></button>` : '');
     const a = document.getElementById('addsel'); if (a) { SOI.stateOptions(a, '', '+ ' + T('add') + ' or region', true); [...a.options].forEach(o => { if (sel.includes(o.value)) o.disabled = true; }); a.onchange = () => { if (a.value) { sel.push(a.value); render(); } }; }
     document.getElementById('clr')?.addEventListener('click', () => { sel = []; render(); });
   }
   document.getElementById('chips').onclick = e => { const b = e.target.closest('button[data-k]'); if (b) { sel = sel.filter(k => k !== b.dataset.k); render(); } };
   const counts = {}; D.indicators.forEach(i => counts[i.sector] = (counts[i.sector] || 0) + 1);
-  function tabs() {
-    document.getElementById('sectabs').innerHTML = [['all', T('all'), D.indicators.length], ...D.secOrder.map(s => [s, T(s), counts[s]])].map(([id, n, c]) => `<button data-s="${esc(id)}" class="${id === sector ? 'on' : ''}">${esc(n)}<span class="n">${c}</span></button>`).join('');
+  function secChips() {
+    const chip = id => { const all = id === 'all', p = all ? null : pil(id), c = all ? '#14274E' : PILD[p];
+      return `<span class="chip sec" style="--c:${c}"><span class="sic">${ICO(id)}</span>${esc(all ? T('all') : T(id))}<span class="n">${all ? D.indicators.length : counts[id]}</span>${secs.length > 1 || all ? `<button data-x="${esc(id)}" aria-label="Remove ${esc(all ? T('all') : T(id))}">×</button>` : ''}</span>`; };
+    const left = D.secOrder.filter(x => !secs.includes(x));
+    document.getElementById('secchips').innerHTML = secs.map(chip).join('') +
+      (isAll() ? '' : secs.length < MAXSEC ? `<span class="chip add"><select id="secadd" aria-label="Add a sector"><option value="">+ Add a sector</option>${left.map(x => `<option value="${esc(x)}">${esc(T(x))}</option>`).join('')}</select></span>` : '<span class="small muted">Four sectors is the most at a time.</span>') +
+      (isAll() ? '' : `<button class="linkbtn" id="secall">${esc(T('all'))}</button>`);
+    const a = document.getElementById('secadd'); if (a) a.onchange = () => { if (a.value) { secs = [...secs, a.value].slice(0, MAXSEC); render(); } };
+    document.getElementById('secall')?.addEventListener('click', () => { secs = ['all']; render(); });
   }
-  document.getElementById('sectabs').onclick = e => { const b = e.target.closest('button'); if (b) { sector = b.dataset.s; render(); b.scrollIntoView({ block: 'nearest', inline: 'center' }); } };
+  document.getElementById('secchips').onclick = e => { const b = e.target.closest('button[data-x]'); if (!b) return; secs = secs.filter(x => x !== b.dataset.x); if (!secs.length) secs = ['Health']; render(); };
   document.getElementById('view').onclick = e => { const b = e.target.closest('button'); if (b) { view = b.dataset.v; render(); } };
-  const inds = () => D.indicators.filter(i => sector === 'all' || i.sector === sector);
+  const inds = () => isAll() ? D.indicators : D.indicators.filter(i => secs.includes(i.sector)).sort((a, b) => secs.indexOf(a.sector) - secs.indexOf(b.sector));
   const mapSel = document.getElementById('mapind');
   function mapOptions() {
     const cur = mapSel.value; const list = inds();
@@ -92,10 +117,11 @@
     const H = [['pcinc', 'pcnsdp'], ['pop', 'pop'], ['Growth, 5 yrs', 'gsdp_cagr'], ['Infant mortality', 'imr'], ['Urban jobless', 'ur_urban'], ['Debt', 'debt']];
     document.getElementById('hl').innerHTML = sel.length ? sel.map((k, i) => {
       const R = SOI.isRegion(k), s = R ? D.regionBy[k] : D.stateBy[k];
-      return `<div class="card" style="--c:${PAL[i]}"><h3>${R ? esc(SOI.name(k)) : `<a href="state.html?s=${k}" style="text-decoration:none">${esc(s.name)}</a>`}</h3><div class="tiny muted">${R ? esc(s.members.length + ' states and UTs · ' + s.council) : esc(s.type) + ' · ' + esc(s.group)}</div><dl style="margin-top:8px">` +
+      return `<div class="card" style="--c:${PAL[i]}"><div class="hlh"><div><h3>${R ? esc(SOI.name(k)) : `<a href="state.html?s=${k}" style="text-decoration:none">${esc(s.name)}</a>`}</h3><div class="tiny muted">${R ? esc(s.members.length + ' states and UTs · ' + s.council) : esc(s.type) + ' · ' + esc(s.group)}</div></div><span class="loc" data-k="${k}" data-c="${PAL[i]}"></span></div><dl>` +
         H.map(([lab, id]) => { const ind = D.indBy[id], v = SOI.val(id, k), rk = R ? null : SOI.rank(id, k);
           return `<dt>${esc(T(lab))}</dt><dd>${v == null ? '–' : show(v, ind) + (id === 'pop' ? ' mn' : id === 'debt' ? ' <small>of GSDP</small>' : '')}${rk && id !== 'pop' ? ` <small>#${rk.r}</small>` : ''}</dd>`; }).join('') + '</dl></div>';
     }).join('') : '<p class="muted">Add states above or click them on the map.</p>';
+    document.querySelectorAll('#hl .loc').forEach(async el => { el.innerHTML = await SOI.locator(el.dataset.k, el.dataset.c); });
   }
   function insight(ind) {
     const v = Object.fromEntries(sel.map(k => [k, SOI.val(ind.id, k)])), have = sel.filter(k => v[k] != null);
@@ -119,10 +145,8 @@
       const b = have.sort((a, c) => i.dir === 1 ? v[c] - v[a] : v[a] - v[c])[0]; win[b]++; });
     const rows = sel.slice().sort((a, b) => win[b] - win[a]);
     const max = Math.max(1, ...Object.values(win));
-    document.getElementById('leader').innerHTML = `<h2>${sector === 'all' ? 'Who leads overall' : 'Who leads in ' + esc(T(sector))}</h2><p class="small muted">Number of indicators on which each state is the best of your choice (${n} indicators where higher or lower is clearly better).</p>` +
-      (sel.length < 2 ? '<p class="muted">Choose at least two states.</p>' : rows.map(k => `<div style="display:grid;grid-template-columns:150px 1fr 30px;gap:8px;align-items:center;margin:6px 0"><span style="font-weight:700">${esc(SOI.name(k))}</span><span style="background:var(--soft);border-radius:4px"><span style="display:block;height:14px;border-radius:4px;width:${win[k] / max * 100}%;background:${PAL[sel.indexOf(k)]}"></span></span><b>${win[k]}</b></div>`).join(''));
-    const lc = document.getElementById('leadline');
-    lc.textContent = n ? '' : '';
+    document.getElementById('leader').innerHTML = `<div class="cardbar"><h3>${isAll() ? 'Who leads overall' : 'Who leads in ' + esc(secTitle())}</h3><span class="pic sm">${ICO('trophy')}</span></div><p class="small muted">How many measures each choice is best on, out of ${n} where higher or lower is clearly better.</p>` +
+      (sel.length < 2 ? '<p class="muted">Choose at least two states.</p>' : rows.map(k => `<div class="lrow"><span>${esc(SOI.name(k))}</span><span style="background:var(--soft);border-radius:4px"><span style="display:block;height:14px;border-radius:4px;width:${win[k] / max * 100}%;background:${PAL[sel.indexOf(k)]}"></span></span><b>${win[k]}</b></div>`).join(''));
   }
   function table(ind) {
     const v = Object.fromEntries(sel.map(k => [k, SOI.val(ind.id, k)]));
@@ -136,7 +160,7 @@
     let lastSec = null;
     inds().forEach(ind => {
       if (ind.sector !== lastSec) { lastSec = ind.sector;
-        out.appendChild(SOI.el('div', { class: 'secttl' }, `<h2>${esc(T(ind.sector))}</h2><span class="pill">${esc(T(ind.pillar))}</span>`));
+        out.appendChild(SOI.el('div', { class: 'secttl' }, `<span class="pic sm">${ICO(ind.sector)}</span><h2>${esc(T(ind.sector))}</h2><span class="pill">${esc(T(ind.pillar))}</span>`));
         if (D.gaps[ind.sector]) out.appendChild(SOI.el('div', { class: 'gapnote' }, esc(D.gaps[ind.sector]))); }
       const c = SOI.el('div', { class: 'icard', 'data-ind': ind.id });
       const L = sel.map((k, i) => ({ k, name: SOI.name(k), color: PAL[i], pts: SOI.seriesPts(ind.id, k, y0, y1) })).filter(l => l.pts.length);
@@ -157,7 +181,10 @@
   /* ---------- timelines: one line chart per key measure ---------- */
   const TDEF = ['pop', 'pcnsdp', 'imr', 'mmr', 'w_sec', 'pcnsdp_k', 'ur_urban', 'tfr', 'power_pc'];
   const hasSeries = id => D.series[id] && Object.values(D.series[id]).some(o => Object.keys(o).length > 1);
-  const tdef = () => [...new Set([...D.indicators.filter(i => sector !== 'all' && i.sector === sector && hasSeries(i.id)).map(i => i.id), ...TDEF])].slice(0, Math.max(9, D.indicators.filter(i => i.sector === sector && hasSeries(i.id)).length));
+  const secSeries = () => isAll() ? [] : inds().filter(i => hasSeries(i.id)).map(i => i.id);
+  const tdef = () => [...new Set([...secSeries(), ...TDEF])].slice(0, Math.max(9, secSeries().length));
+  const TSHOW = 4; let tall = false;
+  document.getElementById('tmore').onclick = () => { tall = !tall; timelines(); if (!tall) document.getElementById('trends').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
   let tcustom = !!SOI.qs('t'), tlist = (SOI.qs('t') || tdef().join(',')).split(',').filter(id => D.indBy[id] && hasSeries(id)), tmode = SOI.qs('tm') || 'abs';
   document.getElementById('tmode').onclick = e => { const b = e.target.closest('button'); if (b) { tmode = b.dataset.m; render(); } };
   document.getElementById('tadd').onchange = e => { if (e.target.value) { tlist.push(e.target.value); tcustom = true; render(); } };
@@ -170,7 +197,9 @@
     document.getElementById('tadd').innerHTML = '<option value="">+ Add a measure</option>' + D.secOrder.map(sec => {
       const o = avail.filter(i => i.sector === sec); return o.length ? `<optgroup label="${esc(sec)}">${o.map(i => `<option value="${i.id}">${esc(i.label)}</option>`).join('')}</optgroup>` : ''; }).join('');
     if (!sel.length) { grid.innerHTML = '<p class="muted">Choose states above.</p>'; return; }
-    tlist.forEach(id => {
+    const tb = document.getElementById('tmore'); tb.hidden = tlist.length <= TSHOW;
+    tb.textContent = tall ? 'Show fewer charts' : `Show all ${tlist.length} charts`;
+    (tall ? tlist : tlist.slice(0, TSHOW)).forEach(id => {
       const ind = D.indBy[id];
       let L = sel.map((k, i) => ({ k, name: SOI.name(k), color: PAL[i], pts: SOI.seriesPts(id, k, y0, y1) })).filter(l => l.pts.length);
       const india = SOI.seriesPts(id, 'india', y0, y1);
@@ -195,10 +224,15 @@
     });
   }
   function render() {
-    SOI.setQs({ s: sel.join(','), sector, from: y0 !== 2011 ? y0 : '', to: y1 !== 2026 ? y1 : '', view: view !== 'all' ? view : '', mode: mode !== 'dash' ? mode : '', t: tcustom ? tlist.join(',') : '', tm: tmode !== 'abs' ? tmode : '', a: '', b: '' });
-    chips(); tabs(); document.querySelectorAll('#view button').forEach(b => b.classList.toggle('on', b.dataset.v === view));
+    SOI.setQs({ s: sel.join(','), sector: secs.join(','), from: y0 !== 2011 ? y0 : '', to: y1 !== 2026 ? y1 : '', view: view !== 'all' ? view : '', mode: mode !== 'dash' ? mode : '', t: tcustom ? tlist.join(',') : '', tm: tmode !== 'abs' ? tmode : '', a: '', b: '' });
+    chips(); secChips(); document.querySelectorAll('#view button').forEach(b => b.classList.toggle('on', b.dataset.v === view));
     highlights(); timelines(); mapOptions(); drawMap(); leader();
-    document.getElementById('dtitle').textContent = sector === 'all' ? T('all') : T(sector);
+    document.getElementById('dtitle').textContent = secTitle();
+    document.getElementById('ic-dash').innerHTML = ICO(isAll() ? 'all' : secs.length === 1 ? secs[0] : 'grid');
+    document.getElementById('view').hidden = mode === 'dash';
+    const nI = inds().length;
+    document.getElementById('cmpsub').textContent = `${sel.length} choice${sel.length === 1 ? '' : 's'} · ${isAll() ? 'all ' + D.secOrder.length + ' sectors' : secs.length + ' sector' + (secs.length === 1 ? '' : 's')} · ${nI} measures`;
+    document.getElementById('dsub').textContent = `${nI} measures${isAll() ? '' : ' in ' + secTitle()}, for every state you chose.`;
     document.querySelectorAll('#vt button').forEach(b => b.classList.toggle('on', b.dataset.m === mode));
     document.getElementById('dashv').hidden = mode !== 'dash'; document.getElementById('out').hidden = mode === 'dash';
     document.getElementById('heatyr').textContent = y1 < 2026 ? `Figures are for ${y1}, or the latest year before it; the year is under each measure.` : 'Figures are the latest published; the year is under each measure. Set an end year above to see an earlier year.';

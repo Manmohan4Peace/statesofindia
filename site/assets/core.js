@@ -5,6 +5,9 @@ const SOI = (() => {
   // Validated 8-slot categorical palette (dataviz reference instance). Colour follows the state, never its rank.
   const PAL = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647'];
   const MAXSEL = 8;
+  // Pillar colours for sector badges and tiles; PILD is the darker shade for white text (4.5:1).
+  const PILC = { Social: '#00b894', Economic: '#f47230', Political: '#6a4ce2', Infrastructure: '#257de0', Demography: '#ee7fac' };
+  const PILD = { Social: '#007a64', Economic: '#b4500f', Political: '#5a3fd0', Infrastructure: '#1b65c0', Demography: '#a83d70' };
   const SEQ = ['#cce3fd', '#9dc8f7', '#6aabf1', '#338ced', '#2370cd', '#1757ac', '#0e3d7e'];
   let DATA = null, MAP = null;
   const BASE = window.SOI_BASE || ''; // the app in /app/ sets '../'; website pages leave it empty
@@ -271,6 +274,27 @@ const SOI = (() => {
     if (onClick) { host.onclick = e => { const g = e.target.closest('.st'); if (g) onClick(g.dataset.k); }; host.onkeydown = e => { const g = e.target.closest('.st'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); onClick(g.dataset.k); } }; }
   }
 
+  // Small locator map: all of India in a pale tint, the chosen state (or a region's members) filled in its colour.
+  async function locator(k, color, cls = 'locmini') {
+    const M = await loadMap();
+    if (!document.getElementById('soi-india')) {
+      const d = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); d.setAttribute('aria-hidden', 'true'); d.style.cssText = 'position:absolute;width:0;height:0';
+      d.innerHTML = `<defs><g id="soi-india">${Object.values(M.states).map(g => `<path d="${g.d}"/>`).join('')}</g></defs>`; document.body.appendChild(d);
+    }
+    const ks = isRegion(k) ? (DATA.regionBy[k]?.members || []) : [k];
+    const hl = ks.map(x => M.states[x]).filter(Boolean).map(g => { const b = g.bb, small = (b[2] - b[0]) * (b[3] - b[1]) < 260;
+      return `<path d="${g.d}" fill="${color}"/>` + (small ? `<circle cx="${g.c[0]}" cy="${g.c[1]}" r="26" fill="${color}" fill-opacity=".35"/><circle cx="${g.c[0]}" cy="${g.c[1]}" r="12" fill="${color}"/>` : ''); }).join('');
+    return `<svg class="${cls}" viewBox="0 0 ${M.w} ${M.h}" aria-hidden="true"><use href="#soi-india" fill="${color}" fill-opacity=".2" stroke="#fff" stroke-width="2"/>${hl}</svg>`;
+  }
+  // Office holder with the form of address used by the state's government, e.g. "Shri X", "Thiru X", "Smt. X".
+  function honour(p, role) { const n = p && p[role]; if (!n) return ''; const t = p[role + '_title']; return t ? t + ' ' + n : n; }
+  // Sectors chosen for a comparison: up to MAXSEC sector ids, or ['all'].
+  const MAXSEC = 4;
+  function parseSectors(v) {
+    const l = [...new Set(String(v || '').split(',').map(x => x.trim()).filter(x => x === 'all' || DATA.secOrder.includes(x)))];
+    return l.includes('all') ? ['all'] : l.slice(0, MAXSEC);
+  }
+
   function spark(pts, color, proj) {
     if (!pts || pts.length < 3) return '';
     const all = pts.map(p => p.v).concat(proj ? proj.pts.flatMap(p => [p.v]) : []);
@@ -312,18 +336,16 @@ const SOI = (() => {
     document.addEventListener('click', e => { if (!e.target.closest('.gsearch')) res.hidden = true; });
     document.body.prepend(h);
     const f = el('footer', { class: 'site-foot' });
-    f.innerHTML = `<div class="wrap cols">
-      <div><img src="assets/logo-dark.svg" alt="StatesOfIndia" style="height:40px"><p style="margin-top:12px"><span data-t="strap"></span> A free tool to compare Indian states and union territories on public data, sector by sector and over time.</p>
-      <p class="small">Every figure cites its official source. Provided as is; check the original source before relying on a figure.</p>
-      <p class="small">District maps and data: <a href="https://github.com/DiagnoseYourDistrict/mapthegap" target="_blank" rel="noopener">MapTheGap</a> (CC BY-NC-SA 4.0).</p></div>
-      <div><b style="color:#fff">Explore</b><br><a href="compare.html" data-t="nav_compare"></a><br><a href="state.html" data-t="nav_know"></a><br><a href="indicators.html" data-t="nav_ind"></a></div>
-      <div><b style="color:#fff">About</b><br><a href="data.html" data-t="nav_data"></a><br><a href="about.html" data-t="nav_about"></a><br><a href="about.html#contact">Contact</a><br><a href="mailto:contact@statesofindia.org">contact@statesofindia.org</a><br><span class="small">Data updated ${DATA ? DATA.generated : ''}</span></div></div>`;
+    f.innerHTML = `<div class="wrap fbar">
+      <a class="fbrand" href="index.html"><img src="assets/logo-dark.svg" alt="StatesOfIndia"></a>
+      <nav class="flinks" aria-label="Footer"><a href="compare.html" data-t="nav_compare"></a><a href="state.html" data-t="nav_know"></a><a href="indicators.html" data-t="nav_ind"></a><a href="data.html" data-t="nav_data"></a><a href="about.html" data-t="nav_about"></a><a href="about.html#contact">Contact</a><a href="mailto:contact@statesofindia.org">contact@statesofindia.org</a></nav>
+      <p class="fnote">Public data, every figure cited. Provided as is; check the original source before relying on a figure. District maps and data: <a href="https://github.com/DiagnoseYourDistrict/mapthegap" target="_blank" rel="noopener">MapTheGap</a> (CC BY-NC-SA 4.0). Data updated ${DATA ? DATA.generated : ''}.</p></div>`;
     document.body.appendChild(f);
     applyLang();
   }
 
   return { isRegion, name, val, pctOf, load, loadMap, fmt, show, unit, rank, groupPool, pctile, better, yx, seriesPts, project, qs, setQs, el, esc, stateOptions, tip, csv,
-    bars, bindBarTips, lines, map, spark, header, T, applyLang, PILLARS, GROUPS, PAL, MAXSEL, get lang() { return LANG; }, get data() { return DATA; } };
+    bars, bindBarTips, lines, map, spark, header, locator, honour, parseSectors, MAXSEC, PILC, PILD, T, applyLang, PILLARS, GROUPS, PAL, MAXSEL, get lang() { return LANG; }, get data() { return DATA; } };
 })();
 /* Scroll reveal and count-up, applied to any .reveal element and [data-count] number. */
 (() => {

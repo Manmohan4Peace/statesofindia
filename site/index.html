@@ -21,10 +21,9 @@
       <div class="picker" style="display:block;margin-top:0">
         <div class="small" style="font-weight:800;color:var(--slate);margin-bottom:8px" data-t="choose"></div>
         <div class="chips" id="chips"></div>
-        <div style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-top:14px">
-          <label style="min-width:180px;flex:1"><span data-t="sector"></span><select id="sec"></select></label>
-          <a class="btn" id="go" href="compare.html" data-t="compare"></a>
-        </div>
+        <div class="pl"><span>Sectors</span><small>up to 4 · or tap + on a sector below</small></div>
+        <div class="chips" id="secchips"></div>
+        <div style="display:flex;justify-content:flex-end;margin-top:14px"><a class="btn" id="go" href="compare.html" data-t="compare"></a></div>
         <p class="small" style="margin:12px 0 0"><a href="districts.html">Find districts that need attention: all 640 districts on one map →</a></p>
       </div>
     </div>
@@ -50,29 +49,41 @@
   </section>
   <section class="wrap" style="padding-top:0">
     <h2 class="reveal">Compare by sector</h2>
-    <p class="small muted reveal">Pick a sector to see which states lead and which trail it. Scores are each state's average position across the sector's measures (0 worst, 100 best).</p>
+    <p class="small muted reveal">Pick a sector to see which states lead and which trail it, and tap + to add up to four sectors to your comparison. Scores are each state's average position across the sector's measures (0 worst, 100 best).</p>
+    <div class="cmpbar" id="cmpbar" hidden aria-live="polite"></div>
     <div class="secgrid reveal" id="sectors"></div>
     <div class="card secpanel reveal" id="secpanel"></div>
   </section>
-  <section class="wrap" style="padding-top:0"><div class="grid g3" id="stats"></div></section>
+  <section class="wrap" style="padding:0 clamp(14px,2.4vw,40px) 8px"><div class="statbar" id="stats" aria-label="What is in StatesOfIndia"></div></section>
 </main>
-<script src="assets/i18n.js"></script><script src="assets/tr.js"></script><script src="assets/core.js"></script><script src="assets/dash.js"></script>
+<script src="assets/i18n.js"></script><script src="assets/tr.js"></script><script src="assets/icons.js"></script><script src="assets/core.js"></script><script src="assets/dash.js"></script>
 <script>
 (async () => {
   const D = await SOI.load(); SOI.header('home');
-  const { T, esc, show, PAL } = SOI;
+  const { T, esc, show, PAL, MAXSEC, PILC, PILD } = SOI, ICO = SOI_ICON;
   let sel = ['bihar', 'uttar-pradesh', 'maharashtra', 'tamil-nadu', 'kerala'];
-  const secSel = document.getElementById('sec');
+  let secs = ['Health'];
+  const pilOf = s => D.sectors.find(x => x.id === s).pillar;
+  const secLabel = () => { const l = secs.map(x => T(x)); return l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1]; };
+  const cmpHref = () => `compare.html?s=${sel.join(',')}&sector=${encodeURIComponent(secs.join(','))}`;
+  // sectors chosen for the comparison, shared by the picker, the sector tiles and the bar under them
+  function setSecs(next) { secs = next.slice(0, MAXSEC); if (!secs.length) secs = ['Health']; secChips(); sectors(); }
+  function toggleSec(s) { setSecs(secs.includes(s) ? secs.filter(x => x !== s) : secs.length < MAXSEC ? [...secs, s] : secs); }
+  function secChips() {
+    const left = D.secOrder.filter(x => !secs.includes(x));
+    document.getElementById('secchips').innerHTML = secs.map(s => `<span class="chip sec" style="--c:${PILD[pilOf(s)]}"><span class="sic">${ICO(s)}</span>${esc(T(s))}${secs.length > 1 ? `<button data-x="${esc(s)}" aria-label="Remove ${esc(T(s))}">×</button>` : ''}</span>`).join('') +
+      (secs.length < MAXSEC ? `<span class="chip add"><select id="secadd" aria-label="Add a sector"><option value="">+ Add a sector</option>${left.map(x => `<option value="${esc(x)}">${esc(T(x))}</option>`).join('')}</select></span>` : '');
+    const a = document.getElementById('secadd'); if (a) a.onchange = () => { if (a.value) setSecs([...secs, a.value]); };
+    link();
+  }
+  document.getElementById('secchips').onclick = e => { const b = e.target.closest('button[data-x]'); if (b) setSecs(secs.filter(x => x !== b.dataset.x)); };
   function chips() {
     document.getElementById('chips').innerHTML = sel.map((k, i) => `<span class="chip"><i style="background:${PAL[i]}"></i>${esc(D.stateBy[k].name)}<button data-k="${k}" aria-label="Remove">×</button></span>`).join('') +
       (sel.length < SOI.MAXSEL ? `<span class="chip add"><select id="add" aria-label="Add a state"></select></span>` : '');
     const a = document.getElementById('add'); if (a) { SOI.stateOptions(a, '', '+ ' + T('add')); [...a.options].forEach(o => o.disabled = sel.includes(o.value)); a.onchange = () => { if (a.value) { sel.push(a.value); chips(); } }; }
-    const cur = secSel.value || 'Health';
-    secSel.innerHTML = `<option value="all">${esc(T('all'))}</option>` + D.secOrder.map(s => `<option value="${esc(s)}"${s === cur ? ' selected' : ''}>${esc(T(s))}</option>`).join('');
     link();
   }
-  const link = () => document.getElementById('go').href = `compare.html?s=${sel.join(',')}&sector=${encodeURIComponent(secSel.value || 'Health')}`;
-  secSel.onchange = link;
+  const link = () => { document.getElementById('go').href = cmpHref(); document.querySelectorAll('a[data-cmp]').forEach(a => a.href = cmpHref()); };
   document.getElementById('chips').onclick = e => { const b = e.target.closest('button[data-k]'); if (b) { sel = sel.filter(k => k !== b.dataset.k); chips(); } };
 
   // India pulse KPIs with sparklines
@@ -89,7 +100,7 @@
   const rk = large.filter(k => pc[k] != null).sort((a, b) => pc[b] - pc[a]);
   const top = rk.slice(0, 5), bot = rk.slice(-5);
   const short = n => n.replace('Pradesh', 'Pr.');
-  document.getElementById('poor').innerHTML = `<span class="tag poor">Poor</span><h3>Income per person, larger states</h3>
+  document.getElementById('poor').innerHTML = `<span class="tag poor">${ICO('poor')}Poor</span><h3>Income per person, larger states</h3>
     <div class="big">${(pc[top[0]] / pc[bot[bot.length - 1]]).toFixed(1)}×</div><p class="small muted">${esc(D.stateBy[top[0]].name)}'s average income is ${(pc[top[0]] / pc[bot[bot.length - 1]]).toFixed(1)} times ${esc(D.stateBy[bot[bot.length - 1]].name)}'s (2024-25, current prices).</p>` +
     DASH.hbars([...top.map(k => [short(D.stateBy[k].name), pc[k], '#1757ac']), ...bot.map(k => [short(D.stateBy[k].name), pc[k], '#E07B4F'])], v => '₹' + (v / 1e5).toFixed(2) + 'L', { w: 420, L: 110 });
   // unequal: richest/poorest ratio over time, constant prices
@@ -97,13 +108,13 @@
   const ratio = yrs.map(y => { const v = large.map(k => ser[k]?.[y]).filter(x => x); return v.length >= 15 ? { y, x: SOI.yx(y), v: Math.max(...v) / Math.min(...v) } : null; }).filter(Boolean);
   const r0 = ratio[0], r1 = ratio[ratio.length - 1];
   const ue = document.getElementById('unequal');
-  ue.innerHTML = `<span class="tag unequal">Unequal</span><h3>Gap between richest and poorest larger state</h3><div class="big">${r0.v.toFixed(1)}× → ${r1.v.toFixed(1)}×</div>
+  ue.innerHTML = `<span class="tag unequal">${ICO('unequal')}Unequal</span><h3>Gap between richest and poorest larger state</h3><div class="big">${r0.v.toFixed(1)}× → ${r1.v.toFixed(1)}×</div>
     <p class="small muted">Real income per person, richest large state divided by the poorest, ${r0.y} to ${r1.y}. ${r1.v > r0.v ? 'The gap has widened.' : 'The gap has narrowed.'}</p>`;
   ue.appendChild(SOI.lines({ id: 'ratio', label: 'Richest to poorest ratio', unit: 'times', dp: 1, dir: -1 }, [{ k: 'r', name: 'Gap', color: '#D9741A', pts: ratio }], { h: 200, w: 420, endLabels: false }));
   // volatile: std dev of yearly real growth in income per person
   const vol = large.map(k => { const p = SOI.seriesPts('pcnsdp_k', k); const g = []; for (let i = 1; i < p.length; i++) g.push((p[i].v / p[i - 1].v - 1) * 100);
     if (g.length < 6) return null; const m = g.reduce((a, b) => a + b) / g.length; return { k, sd: Math.sqrt(g.reduce((a, b) => a + (b - m) ** 2, 0) / (g.length - 1)), lo: Math.min(...g), hi: Math.max(...g) }; }).filter(Boolean).sort((a, b) => b.sd - a.sd);
-  document.getElementById('volatile').innerHTML = `<span class="tag volatile">Volatile</span><h3>How much growth swings from year to year</h3>
+  document.getElementById('volatile').innerHTML = `<span class="tag volatile">${ICO('volatile')}Volatile</span><h3>How much growth swings from year to year</h3>
     <div class="big">${vol[0].sd.toFixed(1)} pts</div><p class="small muted">Typical swing (standard deviation) in real income growth per person, 2012-13 to 2024-25, including the Covid year. ${esc(D.stateBy[vol[0].k].name)} swings most; ${esc(D.stateBy[vol[vol.length - 1].k].name)} least.</p>` +
     DASH.hbars([...vol.slice(0, 6), ...vol.slice(-4)].map((v, i) => [short(D.stateBy[v.k].name), v.sd, i < 6 ? '#338ced' : '#9DC8F7']), v => v.toFixed(1), { w: 420, L: 110 });
 
@@ -149,16 +160,16 @@
       [{ k: 'p42', name: '$4.20 a day', color: '#D9741A', pts: pts('4.20') }, { k: 'p3', name: '$3.00 a day', color: '#2F64B5', pts: pts('3.00') }], { h: 260, w: 640 }));
   }).catch(() => {});
   const counts = {}; D.indicators.forEach(i => counts[i.sector] = (counts[i.sector] || 0) + 1);
-  const PILC = { Social: '#00b894', Economic: '#f47230', Political: '#6a4ce2', Infrastructure: '#257de0', Demography: '#ee7fac' };
-  const PILD = { Social: '#007a64', Economic: '#b4500f', Political: '#5a3fd0', Infrastructure: '#1b65c0', Demography: '#a83d70' }; // darker, for white text (4.5:1)
   let curSec = 'Health';
   const secRank = sec => D.states.map(st => ({ k: st.slug, sc: DASH.sectorScore(sec, st.slug) })).filter(x => x.sc && x.sc.n >= Math.min(2, D.indicators.filter(i => i.sector === sec && i.dir).length)).sort((a, b) => b.sc.s - a.sc.s);
   const nd = sec => D.indicators.filter(i => i.sector === sec && i.dir).length, thin = sec => nd(sec) > 0 && nd(sec) < 3;
   function sectors() {
     document.getElementById('sectors').innerHTML = D.secOrder.map(s => { const pil = D.sectors.find(x => x.id === s).pillar, r = secRank(s), c = PILC[pil];
-      return `<button class="sectile${s === curSec ? ' on' : ''}" data-s="${esc(s)}" style="--c:${c};--cd:${PILD[pil]}"><span class="pil">${esc(T(pil))}</span><b>${esc(T(s))}</b><span class="cnt">${thin(s) ? `based on ${nd(s)} measure${nd(s) === 1 ? '' : 's'}` : counts[s] + ' measures'}</span>
-        ${thin(s) && r.length ? '<span class="ll"><span>Too few measures to name leaders</span></span>' : r.length ? `<span class="ll"><span>▲ ${esc(D.stateBy[r[0].k].name)}</span><span>▼ ${esc(D.stateBy[r[r.length - 1].k].name)}</span></span>` : '<span class="ll"><span>Context measures</span></span>'}</button>`; }).join('');
-    secPanel();
+      const inC = secs.includes(s), full = !inC && secs.length >= MAXSEC;
+      return `<div class="sectile${s === curSec ? ' on' : ''}" data-s="${esc(s)}" style="--c:${c};--cd:${PILD[pil]}"><span class="st-ic">${ICO(s)}</span><button class="st-open" aria-label="Show ${esc(T(s))}"><span class="pil">${esc(T(pil))}</span><b>${esc(T(s))}</b><span class="cnt">${thin(s) ? `based on ${nd(s)} measure${nd(s) === 1 ? '' : 's'}` : counts[s] + ' measures'}</span>
+        ${thin(s) && r.length ? '<span class="ll"><span>Too few measures to name leaders</span></span>' : r.length ? `<span class="ll"><span>▲ ${esc(D.stateBy[r[0].k].name)}</span><span>▼ ${esc(D.stateBy[r[r.length - 1].k].name)}</span></span>` : '<span class="ll"><span>Context measures</span></span>'}</button>
+        <button class="st-add" aria-pressed="${inC}"${full ? ' disabled' : ''} title="${inC ? 'Remove from comparison' : full ? 'Four sectors is the most at a time' : 'Add to comparison'}" aria-label="${inC ? 'Remove ' + esc(T(s)) + ' from comparison' : 'Add ' + esc(T(s)) + ' to comparison'}">${ICO(inC ? 'check' : 'plus')}</button></div>`; }).join('');
+    secPanel(); cmpbar();
   }
   function secPanel() {
     const s = curSec, pil = D.sectors.find(x => x.id === s).pillar, c = PILC[pil], r = secRank(s), list = D.indicators.filter(i => i.sector === s);
@@ -166,19 +177,27 @@
     const top = r.slice(0, 8), bot = r.slice(-5).reverse();
     const bar = (x, i) => `<a class="srow" href="state.html?s=${x.k}" style="animation-delay:${i * 40}ms"><span class="sn">${esc(D.stateBy[x.k].name)}</span><span class="sb"><i style="width:${x.sc.s}%;background:${DASH.heatColor(x.sc.s / 100)}"></i></span><b>${x.sc.s.toFixed(0)}</b></a>`;
     host.innerHTML = `<div class="sp-head"><div><span class="pil" style="background:${PILD[pil]}">${esc(T(pil))}</span><h2 style="margin:6px 0 0">${esc(T(s))}</h2></div>
-      <a class="btn" href="compare.html?s=${sel.join(',')}&sector=${encodeURIComponent(s)}">${T('compare')} ${esc(T(s)).toLowerCase()} →</a></div>
+      <div class="sp-acts"><button class="btn ghost" id="sp-add"${!secs.includes(s) && secs.length >= MAXSEC ? ' disabled' : ''}>${secs.includes(s) ? '✓ In your comparison' : '+ Add to comparison'}</button><a class="btn" data-cmp href="${cmpHref()}">${T('compare')} ${esc(secLabel()).toLowerCase()} →</a></div></div>
       ${thin(curSec) && r.length ? `<p class="tiny muted" style="margin:0 0 8px">This sector rests on only ${nd(curSec)} measure${nd(curSec) === 1 ? '' : 's'} so far, so read the order as indicative, not as a sector ranking.</p>` : ''}${r.length ? `<div class="sp-cols"><div><div class="dx-sub">Leading</div>${top.map(bar).join('')}</div><div><div class="dx-sub">Furthest behind</div>${bot.map(bar).join('')}</div></div>` : '<p class="muted">This sector holds context measures (higher is neither better nor worse), so states are not scored. Open the measures below.</p>'}
       ${D.gaps[s] ? `<p class="gapnote" style="margin-top:12px">${esc(D.gaps[s])}</p>` : ''}
       <div class="dx-sub" style="margin-top:14px">Measures in this sector</div><div class="sw">${list.map(i => `<a href="indicator.html?id=${i.id}">${esc(i.label)}</a>`).join('')}</div>`;
   }
-  document.getElementById('sectors').onclick = e => { const b = e.target.closest('.sectile'); if (!b) return; curSec = b.dataset.s; sectors(); document.getElementById('secpanel').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
+  function cmpbar() {
+    const b = document.getElementById('cmpbar'); b.hidden = false;
+    b.innerHTML = `<b>Comparing</b><div class="chips">${secs.map(s => `<span class="chip sec" style="--c:${PILD[pilOf(s)]}"><span class="sic">${ICO(s)}</span>${esc(T(s))}</span>`).join('')}</div><a class="btn" data-cmp href="${cmpHref()}">${T('compare')} →</a>`;
+  }
+  document.getElementById('sectors').onclick = e => {
+    const t = e.target.closest('.sectile'); if (!t) return;
+    if (e.target.closest('.st-add')) { toggleSec(t.dataset.s); return; }
+    curSec = t.dataset.s; sectors(); document.getElementById('secpanel').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
+  document.getElementById('secpanel').onclick = e => { if (e.target.closest('#sp-add')) toggleSec(curSec); };
   const n = D.indicators.length, cnt = Object.values(D.values).reduce((s, v) => s + Object.keys(v).length, 0) + Object.values(D.series).reduce((s, v) => s + Object.values(v).reduce((a, x) => a + Object.keys(x).length, 0), 0);
-  document.getElementById('stats').innerHTML = [[D.states.length, 'states and union territories'], [n, 'measures across ' + D.secOrder.length + ' sectors'], [cnt.toLocaleString('en-IN'), 'data points, each with its source']]
-    .map(([v, t]) => `<div class="card"><div style="font-size:2rem;font-weight:800;color:var(--navy)">${v}</div><div class="muted">${t}</div></div>`).join('');
+  document.getElementById('stats').innerHTML = [['states', D.states.length, 'states and union territories'], ['measures', n, 'measures across ' + D.secOrder.length + ' sectors'], ['points', cnt.toLocaleString('en-IN'), 'data points, each with its source']]
+    .map(([ic, v, t]) => `<span>${ICO(ic)}<b>${v}</b>${t}</span>`).join('');
   document.querySelectorAll('.kpi .v, .story .big').forEach(el => { const m = el.textContent.match(/[\d,.]+/); if (!m) return; const target = parseFloat(m[0].replace(/,/g, '')), dec = (m[0].split('.')[1] || '').length, t0 = performance.now();
     const step = t => { const f = Math.max(0, Math.min(1, (t - t0) / 900)), e = 1 - Math.pow(1 - f, 3); el.textContent = el.textContent.replace(/[\d,.]+/, (target * e).toLocaleString('en-IN', { minimumFractionDigits: dec, maximumFractionDigits: dec })); if (f < 1) requestAnimationFrame(step); else el.textContent = el.textContent.replace(/[\d,.]+/, m[0]); };
     requestAnimationFrame(step); });
-  chips(); sectors();
-  document.addEventListener('soi-lang', () => { chips(); sectors(); side(); });
+  chips(); secChips(); sectors();
+  document.addEventListener('soi-lang', () => { chips(); secChips(); sectors(); side(); });
 })();
 </script></body></html>
