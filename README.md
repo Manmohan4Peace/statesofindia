@@ -63,6 +63,10 @@ Host on Vercel, Netlify or Cloudflare Pages with the **output directory set to `
 
 Logo direction A ("Compare") from the brand kit. Navy `#14274E`, saffron `#F08A24`, green `#12855B`, cream `#FAF6EF`, Inter. Comparison colours: State A `#2F64B5`, State B `#D9741A` (checked for colour-blind separation and contrast).
 
+## Contact
+
+contact@statesofindia.org: corrections, data suggestions and questions. The address is in the site footer, on About (`about.html#contact`), under Known gaps on Data and methods, and on the app's Sources tab.
+
 ## Disclaimer
 
 Data compiled from publicly available official sources and provided as is. Verify figures with the original source before use.

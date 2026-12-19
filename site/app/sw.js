@@ -2,7 +2,7 @@
    App files: served from the saved copy at once and refreshed in the background.
    Data files: fetched fresh when online, the saved copy when offline.
    Bump VERSION when app files change so old copies are cleared. */
-const VERSION = 'soi-app-v1';
+const VERSION = 'soi-app-v2';
 const SHELL = ['./', 'index.html', 'app.js', 'app.css', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/apple-touch-icon.png',
   '../assets/core.js', '../assets/i18n.js', '../assets/icon.svg', '../assets/favicon.svg', '../assets/logo-dark.svg',
   '../data/states.json', '../data/map.json'];
