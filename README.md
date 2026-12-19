@@ -10,7 +10,7 @@ StatesOfIndia is a free site for comparing Indian states and union territories o
 | Page | File | What it does |
 |---|---|---|
 | Home | `site/index.html` | Short hook, pick many states and a sector, India map, gap at a glance, sector shortcuts |
-| Compare | `site/compare.html?s=bihar,kerala,punjab&sector=Health` | Up to 8 states; 16 sector tabs; year range; per-state highlight cards; map; who leads; for each measure, every state ranked with yours coloured, trend lines over the chosen years, and a plain-language insight; CSV |
+| Compare | `site/compare.html?s=bihar,kerala,punjab&sector=Health,Education` | Up to 8 states; up to 4 sectors at once (or all 16), also chosen from the home page; year range; per-state highlight cards; map; who leads; for each measure, every state ranked with yours coloured, trend lines over the chosen years, and a plain-language insight; CSV |
 | Know the state | `site/state.html?s=kerala` | Highlights with ranks; Chief Minister, Governor or LG, High Court Chief Justice, assembly, seats in Parliament; compared with its own past, with a projection to 2030 and an 80% range; full profile by Social, Economic, Political, Infrastructure, Demography |
 | Indicator | `site/indicator.html?id=imr` | Every state ranked, trend lines, source note, CSV |
 | Indicators | `site/indicators.html` | All measures by pillar and sector, searchable |
@@ -27,7 +27,7 @@ The interface can be switched to any of the 22 scheduled languages (`site/assets
 - **NFHS-5 (2019-21) and NFHS-4 (2015-16)**, state estimates via the DHS Program API.
 - **NCRB, Crime in India 2023**, from a public compilation (to be re-checked against NCRB tables).
 - **Census 2011**: urban share, and the map (district boundaries from SHRUG via MapTheGap, CC BY-NC-SA 4.0).
-- **Office holders** (`pipeline/raw/profile.json`): public lists checked on 18 December 2026.
+- **Office holders** (`pipeline/raw/profile.json`): public lists checked on 18 December 2026. Names carry each state's form of address (`cm_title`, `governor_title`: Shri, Smt., Thiru, Pu, or military rank).
 
 The pipeline is in `pipeline/`. `pipeline/raw/` holds the source extracts (text of each RBI table, DHS API output). To rebuild the data files:
 

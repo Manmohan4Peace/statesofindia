@@ -134,3 +134,29 @@ select:focus,input:focus{outline:none;border-color:var(--navy)}
 .tip{position:fixed;pointer-events:none;background:var(--navy);color:#fff;font-size:.8rem;padding:6px 9px;border-radius:6px;z-index:50;white-space:nowrap;opacity:0;transition:opacity .08s}
 table.g{width:100%;border-collapse:collapse;font-size:.85rem}
 table.g td,table.g th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+/* sectors with icons, up to four at a time; state locator maps (Dec 2026) */
+.ico{width:1em;height:1em;display:block}
+.sic{display:inline-grid;place-items:center;color:var(--c,var(--navy))}
+.sic .ico{width:16px;height:16px}
+.chip.sc{display:inline-flex;align-items:center;gap:6px}
+.chip.sc.on{background:var(--c);border-color:var(--c);color:#fff}
+.chip.sc.on .sic{color:#fff}
+.secpick{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 4px}
+.lbl{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.75rem;font-weight:700;color:var(--slate);margin:4px 0 8px}
+.lbl small{font-weight:500}
+.chipnote{margin:-4px 2px 10px}
+.locs{display:flex;justify-content:space-around;margin-top:10px}
+.locs span{width:64px;height:70px}
+.locmini{width:100%;height:100%;display:block}
+.card.ms{border-top:4px solid var(--c)}
+.msh{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.msh h2{margin:0;flex:1}
+.msh .sic{width:30px;height:30px;border-radius:9px;background:color-mix(in srgb,var(--c) 12%,#fff)}
+.sec-h .sic{width:26px;height:26px;border-radius:8px;background:color-mix(in srgb,var(--c) 14%,#fff);align-self:center}
+.sec-h h2{flex:1}
+.hero.shero{position:relative;overflow:hidden;padding-right:110px}
+.hloc{position:absolute;right:12px;top:12px;width:92px;height:102px;opacity:.95}
+.hloc use{fill:#fff;fill-opacity:.16}
+:root{--tabh:56px}
+.tabs svg{width:22px;height:22px}
+.tabs a{font-size:.68rem}

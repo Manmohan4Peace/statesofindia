@@ -98,13 +98,13 @@
     const P = D.profile.states[k] || {}, isUT = D.stateBy[k].type !== 'State';
     const card = (role, who, sub) => `<div class="card"><div class="role">${role}</div><div class="who">${who ? esc(who) : '<span class="muted">–</span>'}</div><div class="sub">${sub || ''}</div></div>`;
     let h = '';
-    h += card(T('cm'), P.cm || (isUT ? 'No elected government' : ''), P.cm ? `${esc(P.cm_party || '')}${P.cm_since ? ' · since ' + esc(P.cm_since) : ''}` : 'Run by the Administrator or Lieutenant Governor');
-    h += card(isUT ? T('lg') + ' / Administrator' : T('gov'), P.governor, P.governor_since ? 'since ' + esc(P.governor_since) : '');
+    h += card(P.cm ? "Hon'ble " + T('cm') : T('cm'), SOI.honour(P, 'cm') || (isUT ? 'No elected government' : ''), P.cm ? `${esc(P.cm_party || '')}${P.cm_since ? ' · since ' + esc(P.cm_since) : ''}` : 'Run by the Administrator or Lieutenant Governor');
+    h += card("Hon'ble " + (isUT ? T('lg') + ' / Administrator' : T('gov')), SOI.honour(P, 'governor'), P.governor_since ? 'since ' + esc(P.governor_since) : '');
     h += card(T('cj'), P.chief_justice, esc(P.high_court || ''));
     h += card(T('assembly'), P.assembly_seats ? `${P.assembly_seats} ${T('seats')}` : 'No legislature', P.assembly_seats ? `${T('ruling')}: ${esc(P.ruling_party)}<br>Last election ${P.last_election} · ${T('next')} ${P.next_election_due}${P.council ? '<br>Also has a Legislative Council' : ''}` : '');
     h += card('Seats in Parliament', `${P.lok_sabha} Lok Sabha · ${P.rajya_sabha} Rajya Sabha`, P.capital ? 'Capital: ' + esc(P.capital) : '');
     document.getElementById('leaders').innerHTML = h;
-    document.getElementById('lsrc').innerHTML = `As of ${esc(D.profile.as_of)}. ${esc(D.profile.note)} Sources: ` + D.profile.sources.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join(', ') + '.';
+    document.getElementById('lsrc').innerHTML = `As of ${esc(D.profile.as_of)}. ${esc(D.profile.note)} ${esc(D.profile.titles_note || '')} Sources: ` + D.profile.sources.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join(', ') + '.';
   }
   const withSeries = () => D.indicators.filter(i => SOI.seriesPts(i.id, k).length >= 4);
   function past() {
@@ -154,7 +154,7 @@
     SOI.setQs({ s: k, p: pil, d: firstD || '' });
     document.getElementById('name').textContent = s.name;
     document.getElementById('kind').textContent = `${s.type}${SOI.GROUPS[s.group] && SOI.GROUPS[s.group] !== s.type + 's' && SOI.GROUPS[s.group] !== 'Union Territories' ? ' · ' + SOI.GROUPS[s.group] : ''}${P.capital ? ' · Capital: ' + P.capital : ''}`;
-    document.getElementById('who').innerHTML = [P.cm ? `${T('cm')}: <b>${esc(P.cm)}</b> (${esc(P.cm_party || '')})` : '', P.governor ? `${s.type === 'State' ? T('gov') : T('lg')}: <b>${esc(P.governor)}</b>` : ''].filter(Boolean).join(' · ');
+    document.getElementById('who').innerHTML = [P.cm ? `${T('cm')}: <b>${esc(SOI.honour(P, 'cm'))}</b> (${esc(P.cm_party || '')})` : '', P.governor ? `${s.type === 'State' ? T('gov') : T('lg')}: <b>${esc(SOI.honour(P, 'governor'))}</b>` : ''].filter(Boolean).join(' · ');
     document.getElementById('tocmp').href = 'compare.html?s=' + k;
     document.title = s.name + ' · Know the state · StatesOfIndia';
     tiles(); leaders(); past(); profile();
