@@ -1,7 +1,7 @@
 """Per-state district maps and data for the district explorer: site/data/districts/<state>.json.
-Boundaries: Census 2011 districts (SHRUG via MapTheGap). Data: NFHS-5/4 district fact sheets, NITI MPI,
+Boundaries: Census 2011 districts (SHRUG via District Insights). Data: NFHS-5/4 district fact sheets, NITI MPI,
 Economic Census 2013, Mission Antyodaya 2020, Panchayat Advancement Index, night lights, as compiled by
-MapTheGap (CC BY-NC-SA 4.0)."""
+District Insights (CC BY-NC-SA 4.0)."""
 import json,os,math
 from shapely.geometry import shape
 HERE=os.path.dirname(os.path.abspath(__file__)); RAW=os.path.join(HERE,'..','raw','geo')+'/'; OUT=os.path.join(HERE,'..','..','site','data','districts')+'/'
@@ -82,5 +82,5 @@ for s,lst in by.items():
 json.dump(nat,open(OUT+'all.json','w'),separators=(',',':'))
 json.dump({i:[x['n'],x['s']] for i,x in nat['districts'].items()},open(OUT+'names.json','w'),separators=(',',':'),ensure_ascii=False)
 print('all.json',os.path.getsize(OUT+'all.json')//1024,'KB')
-json.dump(dict(indicators=inds,note='District boundaries are Census 2011 (640 districts); districts created since are inside their parent district. Data compiled by MapTheGap from NFHS, NITI Aayog, Economic Census, Mission Antyodaya and the Panchayat Advancement Index (CC BY-NC-SA 4.0).',sources=[[x['name'],x.get('original_url','')] for x in dd['sources'] if x.get('source_id') in ('nfhs','niti_mpi','ec','ma','pai','dmsp','boundaries')]),open(OUT+'index.json','w'),separators=(',',':'))
+json.dump(dict(indicators=inds,note='District boundaries are Census 2011 (640 districts); districts created since are inside their parent district. Data compiled by District Insights from NFHS, NITI Aayog, Economic Census, Mission Antyodaya and the Panchayat Advancement Index (CC BY-NC-SA 4.0).',sources=[[x['name'],x.get('original_url','')] for x in dd['sources'] if x.get('source_id') in ('nfhs','niti_mpi','ec','ma','pai','dmsp','boundaries')]),open(OUT+'index.json','w'),separators=(',',':'))
 print(len(by),'states',total//1024,'KB')

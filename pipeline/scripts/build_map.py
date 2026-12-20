@@ -1,7 +1,7 @@
 """State shapes for the map.
 Outer boundary: Survey of India outline as published by DataMeet (india-soi.geojson, CC BY 4.0), which
 shows all of Jammu and Kashmir and Ladakh as in the official map of India.
-Internal lines: Census 2011 districts (SHRUG via MapTheGap) dissolved into today's states and UTs.
+Internal lines: Census 2011 districts (SHRUG via District Insights) dissolved into today's states and UTs.
 Territory in the official outline that the census districts do not cover is assigned to Ladakh
 (Gilgit-Baltistan, Aksai Chin) or Jammu and Kashmir (the area south of about 35°N); small edge slivers go
 to the state they touch most. Writes simplified SVG paths to site/data/map.json."""
@@ -53,5 +53,5 @@ for s,gm in geoms.items():
     c=gm.representative_point(); cx,cy=P(c.x,c.y)
     b=gm.bounds; x0,y1=P(b[0],b[1]); x1,y0=P(b[2],b[3])
     res[s]=dict(d=d,c=[round(cx),round(cy)],bb=[round(x0),round(y0),round(x1),round(y1)])
-json.dump(dict(w=W,h=round(H),proj=dict(minx=minx,maxy=maxy,sx=sx,lat0=22),note='External boundary of India as per the Survey of India (outline from DataMeet, CC BY 4.0). State lines from Census 2011 districts (SHRUG via MapTheGap, CC BY-NC-SA 4.0), adjusted to today\'s states; they are approximate and not to scale.',states=res),open(OUT+'map.json','w'),separators=(',',':'))
+json.dump(dict(w=W,h=round(H),proj=dict(minx=minx,maxy=maxy,sx=sx,lat0=22),note='External boundary of India as per the Survey of India (outline from DataMeet, CC BY 4.0). State lines from Census 2011 districts (SHRUG via District Insights, CC BY-NC-SA 4.0), adjusted to today\'s states; they are approximate and not to scale.',states=res),open(OUT+'map.json','w'),separators=(',',':'))
 print(len(res),os.path.getsize(OUT+'map.json'),round(H))
