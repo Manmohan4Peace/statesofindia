@@ -38,7 +38,7 @@ main{max-width:760px;margin:0 auto;padding:16px 14px calc(var(--tabh) + env(safe
   .tabs a{flex:none;flex-direction:row;gap:6px;height:42px;padding:0 12px;color:#D8DEEA;font-size:.9rem}
   .tabs a.on{color:#fff}
   .tabs svg{width:18px;height:18px}
-  .install{margin-right:560px}
+  .install{margin-right:680px}
   main{padding-bottom:40px}
 }
 

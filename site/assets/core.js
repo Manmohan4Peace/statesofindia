@@ -308,7 +308,7 @@ const SOI = (() => {
   }
 
   function header(active) {
-    const items = [['index.html', 'nav_home', 'home'], ['compare.html', 'nav_compare', 'compare'], ['state.html', 'nav_know', 'state'], ['indicators.html', 'nav_ind', 'indicators'], ['data.html', 'nav_data', 'data']];
+    const items = [['index.html', 'nav_home', 'home'], ['compare.html', 'nav_compare', 'compare'], ['state.html', 'nav_know', 'state'], ['diagnose.html', 'nav_diag', 'diagnose'], ['indicators.html', 'nav_ind', 'indicators'], ['data.html', 'nav_data', 'data']];
     const h = el('header', { class: 'site-head' });
     h.innerHTML = `<div class="wrap"><a class="brand" href="index.html" aria-label="StatesOfIndia home"><img src="assets/logo-dark.svg" alt="StatesOfIndia"></a>
       <button class="menu-btn" aria-label="Menu">☰</button>
@@ -338,7 +338,7 @@ const SOI = (() => {
     const f = el('footer', { class: 'site-foot' });
     f.innerHTML = `<div class="wrap fbar">
       <a class="fbrand" href="index.html"><img src="assets/logo-dark.svg" alt="StatesOfIndia"></a>
-      <nav class="flinks" aria-label="Footer"><a href="compare.html" data-t="nav_compare"></a><a href="state.html" data-t="nav_know"></a><a href="indicators.html" data-t="nav_ind"></a><a href="data.html" data-t="nav_data"></a><a href="about.html" data-t="nav_about"></a><a href="about.html#contact">Contact</a><a href="mailto:contact@statesofindia.org">contact@statesofindia.org</a></nav>
+      <nav class="flinks" aria-label="Footer"><a href="compare.html" data-t="nav_compare"></a><a href="state.html" data-t="nav_know"></a><a href="diagnose.html" data-t="nav_diag"></a><a href="indicators.html" data-t="nav_ind"></a><a href="data.html" data-t="nav_data"></a><a href="about.html" data-t="nav_about"></a><a href="about.html#contact">Contact</a><a href="mailto:contact@statesofindia.org">contact@statesofindia.org</a></nav>
       <p class="fnote">Public data, every figure cited. Provided as is; check the original source before relying on a figure. District maps and data: <a href="https://github.com/DiagnoseYourDistrict/mapthegap" target="_blank" rel="noopener">MapTheGap</a> (CC BY-NC-SA 4.0). Data updated ${DATA ? DATA.generated : ''}.</p></div>`;
     document.body.appendChild(f);
     applyLang();

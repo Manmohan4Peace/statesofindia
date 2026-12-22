@@ -15,7 +15,7 @@ const SOI_FONTS = { hi: 'Noto+Sans+Devanagari', mr: 'Noto+Sans+Devanagari', ne: 
 
 const SOI_STR = {
   en: {
-    nav_home: 'Home', nav_compare: 'Compare', nav_know: 'Know the state', nav_ind: 'Indicators', nav_data: 'Data and methods', nav_dist: 'Districts', nav_about: 'About',
+    nav_home: 'Home', nav_compare: 'Compare', nav_know: 'Know the state', nav_diag: 'Diagnose', nav_ind: 'Indicators', nav_data: 'Data and methods', nav_dist: 'Districts', nav_about: 'About',
     hero_h: 'Why are states poor, unequal and volatile?', hero_sub: 'Compare every state, every sector, across time.', strap: 'The state of India, state by state.',
     choose: 'Choose states', add: 'Add a state', compare: 'Compare', sector: 'Sector', all: 'All sectors', period: 'Years', from: 'From', to: 'To',
     highlights: 'Highlights', map: 'Map', leaders: 'Who runs the state', cm: 'Chief Minister', gov: 'Governor', lg: 'Lieutenant Governor',
