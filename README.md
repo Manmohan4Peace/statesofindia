@@ -12,6 +12,7 @@ StatesOfIndia is a free site for comparing Indian states and union territories o
 | Home | `site/index.html` | Short hook, pick many states and a sector, India map, gap at a glance, sector shortcuts |
 | Compare | `site/compare.html?s=bihar,kerala,punjab&sector=Health,Education` | Up to 8 states; up to 4 sectors at once (or all 16), also chosen from the home page; year range; per-state highlight cards; map; who leads; for each measure, every state ranked with yours coloured, trend lines over the chosen years, and a plain-language insight; CSV |
 | Know the state | `site/state.html?s=kerala` | Highlights with ranks; Chief Minister, Governor or LG, High Court Chief Justice, assembly, seats in Parliament; compared with its own past, with a projection to 2030 and an 80% range; full profile by Social, Economic, Political, Infrastructure, Demography |
+| Diagnose | `site/diagnose.html?s=bihar&lens=poor` | Why a state is poor, unequal or volatile: likely binding constraint with evidence for and against, industry complexity, growth record, district gaps, first tests of H1 to H6 |
 | Indicator | `site/indicator.html?id=imr` | Every state ranked, trend lines, source note, CSV |
 | Indicators | `site/indicators.html` | All measures by pillar and sector, searchable |
 | Data and methods | `site/data.html` | Sources, rules, grades, projection method, caveats, downloads |
@@ -37,13 +38,14 @@ python3 scripts/parse_all.py raw/rbi_text raw/rbi.json
 python3 scripts/build_data.py      # writes site/data/states.json and states.csv (uses build_more.py)
 python3 scripts/build_map.py       # writes site/data/map.json (needs shapely)
 python3 scripts/build_districts.py # writes site/data/districts/*.json
+python3 scripts/build_diagnose.py  # writes site/data/diagnose.json for the Diagnose page (needs numpy, pandas; run after build_data and build_districts)
 python3 scripts/build_i18n.py     # writes site/assets/lang/<code>.js from pipeline/i18n (page translations)
 python3 scripts/build_wb.py       # writes site/data/wb_poverty.json (World Bank PIP, India at $3.00 and $4.20 a day)
 ```
 
 ## App (installable, works offline)
 
-`site/app/` is a phone-first app version of the site, served at `/app/` (for example statesofindia.org/app). It is a PWA: it installs to the home screen on Android, iPhone, iPad and desktop browsers, and works offline after the first visit. It has five tabs: Home, Compare (two states side by side by sector), States (profiles), Measures (every state ranked, trend, map) and Sources.
+`site/app/` is a phone-first app version of the site, served at `/app/` (for example statesofindia.org/app). It is a PWA: it installs to the home screen on Android, iPhone, iPad and desktop browsers, and works offline after the first visit. It has six tabs: Home, Compare (two states side by side by sector), States (profiles), Diagnose (the same tool as the website page, from `site/assets/diagnose.js`), Measures (every state ranked, trend, map) and Sources.
 
 It reads the same `site/data/*.json` files and uses the same helpers and charts in `site/assets/core.js`, so a data rebuild updates the app too. App files: `index.html`, `app.js`, `app.css`, `manifest.webmanifest`, `sw.js` (offline cache; bump `VERSION` when app files change), `icons/`.
 

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diagnose a state · StatesOfIndia</title>
+<meta name="description" content="Why is an Indian state poor, unequal or volatile? See the most likely binding constraint, with the evidence for and against, using growth diagnostics and economic complexity.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/diagnose.css">
+<style>.dgpage{padding-top:34px;padding-bottom:20px}.dgpage .dg-top,.dgpage .dg-top h1{color:#fff}.dgpage .dg-top p{color:#D8DEEA}</style></head>
+<body>
+<main class="wrap dgpage"><div id="dg"><p style="color:#fff">Loading data…</p></div></main>
+<script src="assets/i18n.js"></script><script src="assets/tr.js"></script><script src="assets/core.js"></script><script src="assets/diagnose.js"></script>
+<script>
+(async () => {
+  const host = document.getElementById('dg');
+  try { await DIAG.load(); } catch (e) { host.innerHTML = '<p style="color:#fff">The data could not load. Check your connection and reload the page.</p>'; return; }
+  SOI.header('diagnose');
+  const title = k => { document.title = `Diagnose ${SOI.name(k)} · StatesOfIndia`; };
+  DIAG.mount(host, { state: SOI.qs('s'), lens: SOI.qs('lens'), link: id => 'indicator.html?id=' + id, stateLink: k => 'diagnose.html?s=' + k,
+    compareLink: l => 'compare.html?s=' + l.join(','), onChange: (s, lens) => { SOI.setQs({ s, lens }); title(s); } });
+  title(document.getElementById('dg-sel').value);
+})();
+</script>
+</body></html>
