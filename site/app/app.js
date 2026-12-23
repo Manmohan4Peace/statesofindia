@@ -172,7 +172,7 @@
     }).join('');
     V.innerHTML = `<a class="back" href="#/states">‹ All states</a>
       <section class="hero shero"><span class="hloc" id="hloc"></span><div class="kicker">${esc(s.type)}${s.group !== s.type ? ' · ' + esc(s.group) : ''}</div><h1>${esc(s.name)}</h1>
-        <a class="btn" href="#/compare/${k}/${other === k ? 'kerala' : other}">Compare with ${esc(nm(other === k ? 'kerala' : other))}</a></section>
+        <a class="btn" href="#/compare/${k}/${other === k ? 'kerala' : other}">Compare with ${esc(nm(other === k ? 'kerala' : other))}</a><a class="btn ghost" href="#/diagnose/${k}">Diagnose ${esc(s.name)}</a></section>
       <section class="card"><h2>Who runs it</h2><div class="facts">
         ${f(p.cm ? "Hon'ble Chief Minister" : 'Chief Minister', p.cm ? SOI.honour(p, 'cm') + (p.cm_party ? ` (${p.cm_party})` : '') : (s.type === 'Union Territory' ? 'None (administered by the Centre)' : null))}
         ${f(s.type === 'Union Territory' ? "Hon'ble Lieutenant Governor or Administrator" : "Hon'ble Governor", SOI.honour(p, 'governor'))}
@@ -227,6 +227,18 @@
     SOI.map(V.querySelector('#mp'), id, sel, k => { location.hash = '#/state/' + k; }).catch(() => { V.querySelector('#mp').innerHTML = '<p class="na">The map could not load.</p>'; });
   }
 
+  /* ---------- Diagnose: the same tool as the website page ---------- */
+  function diagnose(k, lens) {
+    head('Diagnose'); const s = D.stateBy[k] ? k : store.get('diag', lastPair()[0]);
+    V.innerHTML = '<div id="dg"><p class="loading">Loading data…</p></div>';
+    const host = V.querySelector('#dg');
+    DIAG.load().then(() => {
+      if (!host.isConnected) return;
+      DIAG.mount(host, { state: s, lens, link: id => '#/measure/' + id + '?s=' + document.getElementById('dg-sel').value, stateLink: p => '#/diagnose/' + p, compareLink: l => '#/compare/' + l[0] + '/' + l[1],
+        onChange: (st, ln) => { store.set('diag', st); history.replaceState(null, '', '#/diagnose/' + st + '/' + ln); } });
+    }).catch(() => { host.innerHTML = '<section class="card"><h2>Could not load the diagnosis data</h2><p class="small">Connect to the internet once so the app can save it on this device, then try again.</p></section>'; });
+  }
+
   /* ---------- Sources ---------- */
   function sources() {
     head('Sources');
@@ -255,12 +267,13 @@
   function route() {
     const [path, q] = location.hash.replace(/^#\/?/, '').split('?'), parts = path.split('/').map(decodeURIComponent);
     const qs = new URLSearchParams(q || ''), t = parts[0] || 'home';
-    const tab = { compare: 'compare', state: 'states', states: 'states', measure: 'measures', measures: 'measures', sources: 'sources' }[t] || 'home';
+    const tab = { compare: 'compare', state: 'states', states: 'states', measure: 'measures', measures: 'measures', diagnose: 'diagnose', sources: 'sources' }[t] || 'home';
     document.querySelectorAll('.tabs a').forEach(a => { a.classList.toggle('on', a.dataset.tab === tab); a.toggleAttribute('aria-current', a.dataset.tab === tab); });
     SOI.tip(null, null);
     if (t === 'compare') { const [a, b] = parts[1] ? [parts[1], parts[2]] : lastPair(); compare(a, b, parts[3]); }
     else if (t === 'states') states();
     else if (t === 'state') profile(parts[1]);
+    else if (t === 'diagnose') diagnose(parts[1], parts[2]);
     else if (t === 'measures') measures();
     else if (t === 'measure') measure(parts[1], (qs.get('s') || '').split(',').filter(Boolean));
     else if (t === 'sources') sources();

@@ -18,6 +18,7 @@
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center">
           <select id="sel" aria-label="Choose a state" style="min-width:240px"></select>
           <a class="btn" id="tocmp" href="compare.html" data-t="compare"></a>
+          <a class="btn ghost noprint" id="todiag" href="diagnose.html">Diagnose</a>
           <button type="button" class="btn ghost noprint" id="printbrief">Print or save as PDF</button>
         </div>
       </div>
@@ -156,6 +157,7 @@
     document.getElementById('kind').textContent = `${s.type}${SOI.GROUPS[s.group] && SOI.GROUPS[s.group] !== s.type + 's' && SOI.GROUPS[s.group] !== 'Union Territories' ? ' · ' + SOI.GROUPS[s.group] : ''}${P.capital ? ' · Capital: ' + P.capital : ''}`;
     document.getElementById('who').innerHTML = [P.cm ? `${T('cm')}: <b>${esc(SOI.honour(P, 'cm'))}</b> (${esc(P.cm_party || '')})` : '', P.governor ? `${s.type === 'State' ? T('gov') : T('lg')}: <b>${esc(SOI.honour(P, 'governor'))}</b>` : ''].filter(Boolean).join(' · ');
     document.getElementById('tocmp').href = 'compare.html?s=' + k;
+    document.getElementById('todiag').href = 'diagnose.html?s=' + k;
     document.title = s.name + ' · Know the state · StatesOfIndia';
     tiles(); leaders(); past(); profile();
     document.getElementById('gauges').innerHTML = DASH.gauges(k);
