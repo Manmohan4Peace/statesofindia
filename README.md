@@ -27,7 +27,7 @@ The interface can be switched to any of the 22 scheduled languages (`site/assets
 - **RBI, Handbook of Statistics on Indian States 2025-26** (published 30 November 2026): state income, growth, sector shares, prices, exports, unemployment (PLFS), rural wages, irrigation, foodgrain yield, milk, power, rail, roads, banking, state finances, SRS mortality, birth rate, fertility and life expectancy, NITI MPI, UDISE+ enrolment, forest cover, SDG India Index.
 - **NFHS-5 (2019-21) and NFHS-4 (2015-16)**, state estimates via the DHS Program API.
 - **NCRB, Crime in India 2023**, from a public compilation (to be re-checked against NCRB tables).
-- **Census 2011**: urban share, and the map (district boundaries from SHRUG via MapTheGap, CC BY-NC-SA 4.0).
+- **Census 2011**: urban share, and the map (district boundaries from SHRUG via District Insights, CC BY-NC-SA 4.0).
 - **Office holders** (`pipeline/raw/profile.json`): public lists checked on 18 December 2026. Names carry each state's form of address (`cm_title`, `governor_title`: Shri, Smt., Thiru, Pu, or military rank).
 
 The pipeline is in `pipeline/`. `pipeline/raw/` holds the source extracts (text of each RBI table, DHS API output). To rebuild the data files:

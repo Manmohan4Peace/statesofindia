@@ -339,7 +339,7 @@ const SOI = (() => {
     f.innerHTML = `<div class="wrap fbar">
       <a class="fbrand" href="index.html"><img src="assets/logo-dark.svg" alt="StatesOfIndia"></a>
       <nav class="flinks" aria-label="Footer"><a href="compare.html" data-t="nav_compare"></a><a href="state.html" data-t="nav_know"></a><a href="diagnose.html" data-t="nav_diag"></a><a href="indicators.html" data-t="nav_ind"></a><a href="data.html" data-t="nav_data"></a><a href="about.html" data-t="nav_about"></a><a href="about.html#contact">Contact</a><a href="mailto:contact@statesofindia.org">contact@statesofindia.org</a></nav>
-      <p class="fnote">Public data, every figure cited. Provided as is; check the original source before relying on a figure. District maps and data: <a href="https://github.com/DiagnoseYourDistrict/mapthegap" target="_blank" rel="noopener">MapTheGap</a> (CC BY-NC-SA 4.0). Data updated ${DATA ? DATA.generated : ''}.</p></div>`;
+      <p class="fnote">Public data, every figure cited. Provided as is; check the original source before relying on a figure. District maps and data: <a href="https://www.districtinsights.org" target="_blank" rel="noopener">District Insights</a> (CC BY-NC-SA 4.0). Data updated ${DATA ? DATA.generated : ''}.</p></div>`;
     document.body.appendChild(f);
     applyLang();
   }
