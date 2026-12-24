@@ -488,3 +488,6 @@ main.cmp{padding-bottom:20px}
 .pbody .chip.add{max-width:100%;min-width:0}
 .pbody .chip.add select{max-width:100%;min-width:0;width:100%}
 @media (max-width:600px){.pbody .chip.add{flex:1 1 100%}.cmp-actions{width:100%}.cmp-actions .btn{flex:1;padding:9px 10px;font-size:.88rem}}
+/* phones: the search box gets its own row in the header */
+@media (max-width:900px){.site-head .wrap{flex-wrap:wrap;row-gap:0;padding-top:8px;padding-bottom:8px}.gsearch{margin-left:0}}
+@media (max-width:1090px){.nav{top:100%}}
