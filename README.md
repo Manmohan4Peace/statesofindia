@@ -2,14 +2,14 @@
 
 The state of India, state by state.
 
-**Why are states poor, unequal and volatile?** Compare every state, every sector, across time.
+**Better data for better lives in every state.** Compare every state, every sector, across time.
 StatesOfIndia is a free site for comparing Indian states and union territories on public data, sector by sector and over the years you choose. Every figure carries its source, year and a quality grade.
 
 ## What is live (release 0.2)
 
 | Page | File | What it does |
 |---|---|---|
-| Home | `site/index.html` | Short hook, pick many states and a sector, India map, gap at a glance, sector shortcuts |
+| Home | `site/index.html` | India's journey to 2047 (growth since 1960 and the Viksit Bharat aim, with a floating button that keeps it in reach), pick many states and a sector, India map, gap at a glance, sector shortcuts |
 | Compare | `site/compare.html?s=bihar,kerala,punjab&sector=Health,Education` | Up to 8 states; up to 4 sectors at once (or all 16), also chosen from the home page; year range; per-state highlight cards; map; who leads; for each measure, every state ranked with yours coloured, trend lines over the chosen years, and a plain-language insight; CSV |
 | Know the state | `site/state.html?s=kerala` | Highlights with ranks; Chief Minister, Governor or LG, High Court Chief Justice, assembly, seats in Parliament; compared with its own past, with a projection to 2030 and an 80% range; full profile by Social, Economic, Political, Infrastructure, Demography |
 | Diagnose | `site/diagnose.html?s=bihar&lens=poor` | Why a state is poor, unequal or volatile: likely binding constraint with evidence for and against, industry complexity, growth record, district gaps, first tests of H1 to H6 |
@@ -41,6 +41,7 @@ python3 scripts/build_districts.py # writes site/data/districts/*.json
 python3 scripts/build_diagnose.py  # writes site/data/diagnose.json for the Diagnose page (needs numpy, pandas; run after build_data and build_districts)
 python3 scripts/build_i18n.py     # writes site/assets/lang/<code>.js from pipeline/i18n (page translations)
 python3 scripts/build_wb.py       # writes site/data/wb_poverty.json (World Bank PIP, India at $3.00 and $4.20 a day)
+python3 scripts/build_india.py    # writes site/data/india_growth.json (World Bank WDI since 1960 and the 2047 aims; run after build_wb)
 ```
 
 ## App (installable, works offline)

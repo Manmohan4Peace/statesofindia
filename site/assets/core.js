@@ -129,7 +129,7 @@ const SOI = (() => {
     if (withRegions) groups['Region'] = DATA.regions.map(r => ({ slug: r.slug, name: r.name + ' region' }));
     DATA.states.forEach(s => (groups[s.type] = groups[s.type] || []).push(s));
     sel.innerHTML = (placeholder ? `<option value="">${esc(placeholder)}</option>` : '') + Object.entries(groups).map(([t, list]) =>
-      `<optgroup label="${t}s">` + list.map(s => `<option value="${s.slug}"${s.slug === current ? ' selected' : ''}>${esc(s.name)}</option>`).join('') + '</optgroup>').join('');
+      `<optgroup label="${t === 'Union Territory' ? 'Union Territories' : t + 's'}">` + list.map(s => `<option value="${s.slug}"${s.slug === current ? ' selected' : ''}>${esc(s.name)}</option>`).join('') + '</optgroup>').join('');
   }
   let tipEl;
   function tip(e, html) {

@@ -43,7 +43,7 @@
     const pairs = [['bihar', 'kerala'], ['uttar-pradesh', 'tamil-nadu'], ['gujarat', 'maharashtra'], ['assam', 'west-bengal'], ['punjab', 'haryana']];
     const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
     const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
-    V.innerHTML = `<section class="hero">
+    V.innerHTML = `<section id="journey"></section><section class="hero">
         <div class="kicker">The state of India, state by state</div>
         <h1>Compare any two states</h1>
         <p class="small">${D.indicators.length} public measures for ${D.states.length} states and union territories. Every figure cites its source.</p>
@@ -59,6 +59,7 @@
       ${recent.length ? `<section class="card"><h3>Recent</h3><div class="pairs">${recent.map(p => `<a class="pill" href="#/compare/${p[0]}/${p[1]}">${esc(shortName(nm(p[0])))} and ${esc(shortName(nm(p[1])))}</a>`).join('')}</div></section>` : ''}
       <section class="card"><h3>Try these</h3><div class="pairs">${pairs.map(p => `<a class="pill" href="#/compare/${p[0]}/${p[1]}">${esc(nm(p[0]))} and ${esc(nm(p[1]))}</a>`).join('')}</div></section>
       ${standalone ? '' : `<section class="card flat"><h3>Keep it on your phone</h3><p class="small muted">${ios ? 'In Safari, tap Share, then Add to Home Screen.' : 'Use the Install app button at the top, or your browser menu, then Install or Add to Home Screen.'} The app works offline once installed.</p></section>`}`;
+    const jy = V.querySelector('#journey'); SOI_JOURNEY.mount(jy, '../').catch(() => jy.remove());
     const pa = V.querySelector('#pa'), pb = V.querySelector('#pb');
     V.querySelector('#sw').onclick = () => { const t = pa.value; pa.value = pb.value; pb.value = t; };
     const hsec = V.querySelector('#hsec'), drawH = () => { hsec.innerHTML = ['Key', ...D.secOrder].map(s => secChip(s, hs.includes(s))).join(''); };

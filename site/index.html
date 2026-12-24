@@ -1,39 +1,42 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>StatesOfIndia · The state of India, state by state</title>
-<meta name="claude:search" content="StatesOfIndia: a free website that asks why Indian states are poor, unequal and volatile. Visitors compare many states at once, sector by sector (health, education, agriculture, industry, jobs, government budget, crime, exports), over a chosen span of years, with ranked bar charts, trend lines, a colour-coded India map and per-state highlight cards. A Know the state page shows the Chief Minister, Governor, High Court Chief Justice and assembly, a full profile, and projections from past trends. Navy and saffron design, available in 22 Indian languages.">
-<meta name="description" content="Why are states poor, unequal and volatile? Compare every Indian state, every sector, across time. Free, with every figure cited.">
+<meta name="claude:search" content="StatesOfIndia: a free website that helps people use public data to improve lives in every Indian state. It opens with India's growth since 1960 and the goal of a developed India by 2047 (Viksit Bharat). Visitors compare many states at once, sector by sector (health, education, agriculture, industry, jobs, government budget, crime, exports), over a chosen span of years, with ranked bar charts, trend lines, a colour-coded India map and per-state highlight cards. A Know the state page shows the Chief Minister, Governor, High Court Chief Justice and assembly, a full profile, and projections from past trends. Navy and saffron design, available in 22 Indian languages.">
+<meta name="description" content="Better data for better lives in every state. See how far India has come, then compare every Indian state, every sector, across time. Free, with every figure cited.">
 <meta property="og:title" content="StatesOfIndia · The state of India, state by state"><meta property="og:image" content="assets/social-card.svg">
 <link rel="icon" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css"></head>
+<link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/journey.css"></head>
 <body>
 <section class="hero dashhero" aria-label="Introduction">
   <img class="hero-mark" src="assets/icon.svg" alt="">
   <div class="wrap">
-    <div class="two" style="align-items:center">
+    <div class="hero-lead">
       <div>
         <div class="kicker" data-t="strap"></div>
         <h1 data-t="hero_h"></h1>
         <p class="sub" data-t="hero_sub"></p>
+        <a class="btn" href="#compare" data-t="choose"></a>
       </div>
-      <div class="picker" style="display:block;margin-top:0">
-        <div class="small" style="font-weight:800;color:var(--slate);margin-bottom:8px" data-t="choose"></div>
-        <div class="chips" id="chips"></div>
-        <div class="pl"><span>Sectors</span><small>up to 4 · or tap + on a sector below</small></div>
-        <div class="chips" id="secchips"></div>
-        <div style="display:flex;justify-content:flex-end;margin-top:14px"><a class="btn" id="go" href="compare.html" data-t="compare"></a></div>
-        <p class="small" style="margin:12px 0 0"><a href="districts.html">Find districts that need attention: all 640 districts on one map →</a></p>
-      </div>
+      <div id="journey"></div>
     </div>
+    <div class="picker wide" id="compare">
+      <div><div class="pl"><span data-t="choose"></span></div><div class="chips" id="chips"></div></div>
+      <div><div class="pl"><span>Sectors</span><small>up to 4 · or tap + on a sector below</small></div><div class="chips" id="secchips"></div></div>
+      <a class="btn" id="go" href="compare.html" data-t="compare"></a>
+      <p class="small pfoot"><a href="districts.html">Find districts that need attention: all 640 districts on one map →</a></p>
+    </div>
+    <h2 class="kpi-h">Progress across India</h2>
     <div class="kpis" id="kpis" aria-label="India at a glance"></div>
   </div>
 </section>
 <main>
   <section class="wrap">
+    <h2 class="reveal">Where states can close the gap</h2>
+    <p class="small muted reveal">Growth has not reached every state equally. These three measures show where support can help most.</p>
     <div class="dash">
-      <h2 class="sr">Three facts about India's states</h2><div class="card story reveal span4" id="poor"></div>
+      <div class="card story reveal span4" id="poor"></div>
       <div class="card story reveal span4" id="unequal"></div>
       <div class="card story reveal span4" id="volatile"></div>
     </div>
@@ -56,10 +59,12 @@
   </section>
   <section class="wrap" style="padding:0 clamp(14px,2.4vw,40px) 8px"><div class="statbar" id="stats" aria-label="What is in StatesOfIndia"></div></section>
 </main>
-<script src="assets/i18n.js"></script><script src="assets/tr.js"></script><script src="assets/icons.js"></script><script src="assets/core.js"></script><script src="assets/dash.js"></script>
+<script src="assets/i18n.js"></script><script src="assets/tr.js"></script><script src="assets/icons.js"></script><script src="assets/core.js"></script><script src="assets/dash.js"></script><script src="assets/journey.js"></script>
 <script>
 (async () => {
   const D = await SOI.load(); SOI.header('home');
+  const JY = document.getElementById('journey');
+  SOI_JOURNEY.mount(JY).then(() => SOI_JOURNEY.float(JY)).catch(() => JY.remove());
   const { T, esc, show, PAL, MAXSEC, PILC, PILD } = SOI, ICO = SOI_ICON;
   let sel = ['bihar', 'uttar-pradesh', 'maharashtra', 'tamil-nadu', 'kerala'];
   let secs = ['Health'];
@@ -90,17 +95,18 @@
   const kspark = (id) => { const p = SOI.seriesPts(id, 'india', 2011); if (p.length < 3) return '';
     const lo = Math.min(...p.map(x => x.v)), hi = Math.max(...p.map(x => x.v)), W = 140, H = 28, X = i => 2 + i / (p.length - 1) * (W - 4), Y = v => H - 3 - (v - lo) / ((hi - lo) || 1) * (H - 6);
     return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="#F08A24" stroke-width="2" vector-effect="non-scaling-stroke" points="${p.map((x, i) => X(i) + ',' + Y(x.v)).join(' ')}"/></svg>`; };
-  const K = [['imr', 'Infant mortality', 'per 1,000 births'], ['mmr', 'Maternal mortality', 'per 100,000 births'], ['mpi', 'Poor (multidimensional)', 'of people, 2019-21'], ['ur_urban', 'Urban unemployment', 'PLFS 2025'], ['exports', 'Exports', 'US$ billion'], ['cpi', 'Inflation', 'consumer prices'], ['crime_rate', 'Crimes registered', 'per 100,000, 2023']];
+// the opening strip shows measures that have improved; prices, jobs and crime are under Compare by sector
+  const K = [['imr', 'Infant mortality', 'per 1,000 births'], ['mmr', 'Maternal mortality', 'per 100,000 births'], ['mpi', 'Poor (multidimensional)', 'of people, 2019-21'], ['hh_san', 'Homes with an improved toilet', 'of homes, 2019-21'], ['hh_fuel', 'Homes using clean cooking fuel', 'of homes, 2019-21'], ['power_pc', 'Electricity available', 'kWh per person a year'], ['food_yield', 'Foodgrain yield', 'kg per hectare'], ['exports', 'Exports', 'US$ billion']];
   document.getElementById('kpis').innerHTML = K.map(([id, lab, sub]) => { const ind = D.indBy[id]; const p = SOI.seriesPts(id, 'india'); const first = p.find(x => x.x >= 2011);
-    return `<a class="kpi" href="indicator.html?id=${id}" style="text-decoration:none"><div class="k">${T('india')} · ${esc(lab)}</div><div class="v">${show(ind.india, ind)}</div><div class="s">${esc(sub)}${first && p.length > 2 ? ` · was ${show(first.v, ind)} in ${first.y}` : ''}</div>${kspark(id)}</a>`; }).join('');
+    return `<a class="kpi" href="indicator.html?id=${id}" style="text-decoration:none"><div class="k">${T('india')} · ${esc(lab)}</div><div class="v">${show(ind.india, ind)}</div><div class="s">${esc(sub)}${first && p.length > 1 ? ` · was ${show(first.v, ind)} in ${first.y}` : ''}</div>${kspark(id)}</a>`; }).join('');
 
-  // Poor, unequal, volatile
+  // Income, equality and stability across states
   const large = D.states.filter(s => s.group === 'Large').map(s => s.slug);
   const pc = D.values.pcnsdp, pcInd = D.indBy.pcnsdp;
   const rk = large.filter(k => pc[k] != null).sort((a, b) => pc[b] - pc[a]);
   const top = rk.slice(0, 5), bot = rk.slice(-5);
   const short = n => n.replace('Pradesh', 'Pr.');
-  document.getElementById('poor').innerHTML = `<span class="tag poor">${ICO('poor')}Poor</span><h3>Income per person, larger states</h3>
+  document.getElementById('poor').innerHTML = `<span class="tag poor">${ICO('poor')}Income</span><h3>Income per person, larger states</h3>
     <div class="big">${(pc[top[0]] / pc[bot[bot.length - 1]]).toFixed(1)}×</div><p class="small muted">${esc(D.stateBy[top[0]].name)}'s average income is ${(pc[top[0]] / pc[bot[bot.length - 1]]).toFixed(1)} times ${esc(D.stateBy[bot[bot.length - 1]].name)}'s (2024-25, current prices).</p>` +
     DASH.hbars([...top.map(k => [short(D.stateBy[k].name), pc[k], '#1757ac']), ...bot.map(k => [short(D.stateBy[k].name), pc[k], '#E07B4F'])], v => '₹' + (v / 1e5).toFixed(2) + 'L', { w: 420, L: 110 });
   // unequal: richest/poorest ratio over time, constant prices
@@ -108,13 +114,13 @@
   const ratio = yrs.map(y => { const v = large.map(k => ser[k]?.[y]).filter(x => x); return v.length >= 15 ? { y, x: SOI.yx(y), v: Math.max(...v) / Math.min(...v) } : null; }).filter(Boolean);
   const r0 = ratio[0], r1 = ratio[ratio.length - 1];
   const ue = document.getElementById('unequal');
-  ue.innerHTML = `<span class="tag unequal">${ICO('unequal')}Unequal</span><h3>Gap between richest and poorest larger state</h3><div class="big">${r0.v.toFixed(1)}× → ${r1.v.toFixed(1)}×</div>
+  ue.innerHTML = `<span class="tag unequal">${ICO('unequal')}Equality</span><h3>Gap between richest and poorest larger state</h3><div class="big">${r0.v.toFixed(1)}× → ${r1.v.toFixed(1)}×</div>
     <p class="small muted">Real income per person, richest large state divided by the poorest, ${r0.y} to ${r1.y}. ${r1.v > r0.v ? 'The gap has widened.' : 'The gap has narrowed.'}</p>`;
   ue.appendChild(SOI.lines({ id: 'ratio', label: 'Richest to poorest ratio', unit: 'times', dp: 1, dir: -1 }, [{ k: 'r', name: 'Gap', color: '#D9741A', pts: ratio }], { h: 200, w: 420, endLabels: false }));
   // volatile: std dev of yearly real growth in income per person
   const vol = large.map(k => { const p = SOI.seriesPts('pcnsdp_k', k); const g = []; for (let i = 1; i < p.length; i++) g.push((p[i].v / p[i - 1].v - 1) * 100);
     if (g.length < 6) return null; const m = g.reduce((a, b) => a + b) / g.length; return { k, sd: Math.sqrt(g.reduce((a, b) => a + (b - m) ** 2, 0) / (g.length - 1)), lo: Math.min(...g), hi: Math.max(...g) }; }).filter(Boolean).sort((a, b) => b.sd - a.sd);
-  document.getElementById('volatile').innerHTML = `<span class="tag volatile">${ICO('volatile')}Volatile</span><h3>How much growth swings from year to year</h3>
+  document.getElementById('volatile').innerHTML = `<span class="tag volatile">${ICO('volatile')}Stability</span><h3>How much growth swings from year to year</h3>
     <div class="big">${vol[0].sd.toFixed(1)} pts</div><p class="small muted">Typical swing (standard deviation) in real income growth per person, 2012-13 to 2024-25, including the Covid year. ${esc(D.stateBy[vol[0].k].name)} swings most; ${esc(D.stateBy[vol[vol.length - 1].k].name)} least.</p>` +
     DASH.hbars([...vol.slice(0, 6), ...vol.slice(-4)].map((v, i) => [short(D.stateBy[v.k].name), v.sd, i < 6 ? '#338ced' : '#9DC8F7']), v => v.toFixed(1), { w: 420, L: 110 });
 
